@@ -8,9 +8,8 @@ import crypto from "crypto";
  *
  */
 
-    }
 
-    res.json({
+  try {
     });
   } catch (error) {
   }
@@ -22,8 +21,8 @@ import crypto from "crypto";
     }
 
 
+    });
 
-    res.status(201).json({
     });
   } catch (error) {
   }
@@ -31,15 +30,12 @@ import crypto from "crypto";
 
 
   try {
-  } catch (error) {
-  }
-});
 
 
 
 
-    }
 
+  try {
     }
   }
 });
@@ -51,8 +47,6 @@ import crypto from "crypto";
   }
 });
 
-  try {
-  } catch (error) {
   }
 
 });
@@ -97,101 +91,3 @@ import crypto from "crypto";
   }
 });
 
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  }
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    }
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-    try {
-    } catch (error) {
-    }
-
-  try {
-
-  } catch (error) {
-  }
-});
-
-/**
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-/**
- */
-
-  try {
-  } catch (error) {
-  }
-});
-
-/**
- */
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-});
-
-  try {
-
-  } catch (error) {
-  }
-});
-
-  try {
-
-    }
-
-    });
-  } catch (error) {
-  }
-});
-
-});
