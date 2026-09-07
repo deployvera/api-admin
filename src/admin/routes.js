@@ -347,6 +347,7 @@ router.post(
   }
 });
 
+/** Ödenmiş bir faturayı iade edilmiş işaretler. */
   try {
   } catch (error) {
     if (error instanceof IyzicoError) {
