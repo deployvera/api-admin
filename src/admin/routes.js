@@ -3,133 +3,139 @@ import crypto from "crypto";
 
 
 
-
 /**
  *
  */
 
+/**
+ */
 
-  try {
+
+
   }
 
+
+  }
 
 
   }
 
 });
 
-});
-
-  }
-
-
-  try {
-  } catch (error) {
-  }
 
 
 });
-
-
-
-  try {
-    }
-
-
-
-
-  } catch (error) {
-  }
-});
-
-
-
-  }
-
-  try {
-
-  } catch (error) {
-  }
-});
-
-  try {
-
-    }
-
-
-    }
-
-    res.json({
-    });
-  } catch (error) {
-  }
-});
-
-
-
-  try {
-
-    res.json({
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    }
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-
 
 /**
  */
+
+
+
+  }
+
+
+
   try {
+  } catch (error) {
+  }
+
+  }
+
+});
+
+  try {
+
+    }
+
+
+    }
+
+  } catch (error) {
+  }
+});
+
+
+
+
+  try {
+
+
+
+
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+    }
+
+
+      });
+      });
+      });
+    }
+
+
+  } catch (error) {
+  }
+});
+
+/**
+ */
+
+  try {
+
+
+
+      });
+
+      });
+    }
+
+  } catch (error) {
+  }
+});
+
+/**
+ */
+
+
+      }
+      }
+    }
+
+/**
+ */
+
+  try {
+  } catch (error) {
+  }
+});
+
+    }
+  } catch (error) {
+  }
+});
+
+      });
+    }
+
+});
+
+  }
+
+  try {
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+  }
 
 });
 
@@ -154,12 +160,12 @@ import crypto from "crypto";
 
 
 
-
   try {
     });
 });
 
   try {
+
 
 });
 
@@ -286,8 +292,13 @@ import crypto from "crypto";
 });
 
 /** Fiyat, yayın durumu ve kaynak limitlerini günceller. */
+router.post(
+  "/admin/plans/:id",
   async (req, res) => {
     try {
+      const plan = await admin.updatePlan(req.params.id, req.body);
+      await admin.logAdmin(req, "PLAN_UPDATE", { targetType: "plan", targetId: req.params.id, detail: req.body });
+      res.json({ status: "Plan updated", plan });
     } catch (error) {
       res.status(400).json({ status: "Error", error: error.message });
     }
@@ -295,16 +306,53 @@ import crypto from "crypto";
 );
 
 /**
+ * Bir müşterinin hizmetini askıya alır / yeniden açar / kapatır.
+ *
+ * Askıya alınan bir konteyner hizmetinin çalışan dağıtımları varsa, en
+ * iyi çaba ile durduruluyor: müşteri askıdayken hizmeti kullanmaya devam
+ * edemesin. Coolify'a ulaşılamazsa işlem yine de tamamlanır — durum
+ * değişikliği veritabanında kalıcı olmalı, dış servisin o an ayakta
+ * olmasına bağlı olmamalı.
  */
+router.post(
+  "/admin/services/:id/status",
+  reqBody(["status"]),
+  async (req, res) => {
+    const status = String(req.body.status).toUpperCase();
+    try {
+      const service = await admin.setServiceStatus(req.params.id, status);
+
+      if (status === "SUSPENDED" || status === "TERMINATED") {
+      }
+
+      await admin.logAdmin(req, "SERVICE_STATUS", {
+        targetType: "service",
+        targetId: req.params.id,
+        detail: { status, userId: service.user_id },
+      });
+      res.json({ status: "Service status updated", service });
+    } catch (error) {
+      res.status(400).json({ status: "Error", error: error.message });
+    }
+  },
+);
+
+/** Ödenmemiş, hatalı kesilmiş bir faturayı iptal eder. */
   try {
+    const invoice = await admin.cancelInvoice(req.params.id);
+    await admin.logAdmin(req, "INVOICE_CANCEL", { targetType: "invoice", targetId: req.params.id });
+    res.json({ status: "Invoice cancelled", invoice });
   } catch (error) {
     res.status(400).json({ status: "Error", error: error.message });
   }
 });
 
-/** Ödenmiş bir faturayı iade edilmiş işaretler. */
   try {
   } catch (error) {
+    if (error instanceof IyzicoError) {
+      console.error("[iyzico] iade başarısız:", error.message);
+      return res.status(502).json({ status: "Sağlayıcı iadeyi reddetti", code: "PAYMENT_PROVIDER_ERROR" });
+    }
     res.status(400).json({ status: "Error", error: error.message });
   }
 });
@@ -387,15 +435,12 @@ router.post(
  * kilit yetmiyor.
  */
   try {
-    const summary = await runBillingCycle();
-    await admin.logAdmin(req, "BILLING_CRON_RUN", { detail: summary });
     res.json({ status: "ok", summary });
   } catch (error) {
   }
 });
 
   try {
-    });
   } catch (error) {
   }
 });
@@ -411,23 +456,28 @@ router.post(
 });
 
   try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    });
+    }
   } catch (error) {
   }
 });
 
   try {
     });
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
@@ -435,8 +485,7 @@ router.post(
 
 
 
-});
-});
+);
 });
 
   try {
@@ -444,13 +493,10 @@ router.post(
   }
 });
 
-    try {
-    } catch (error) {
-    }
-  });
 }
 
   }
+}
 
   try {
   } catch (error) {
@@ -462,7 +508,6 @@ router.post(
 });
 
   try {
-    });
   } catch (error) {
   }
 });
@@ -474,24 +519,12 @@ router.post(
 
 
 
-router.post(
-  async (req, res) => {
+
+
+
     try {
     } catch (error) {
-        return res.status(400).json({ status: error.message, code: error.code });
-      }
-      res.status(500).json({ status: "Error", error: error.message });
     }
-  },
-);
-
-  async (req, res) => {
-    try {
-    } catch (error) {
-      res.status(500).json({ status: "Error", error: error.message });
-    }
-  },
-);
 
   try {
   } catch (error) {
@@ -499,8 +532,13 @@ router.post(
 });
 
   try {
+  } catch (error) {
+  }
+});
 
+  try {
     res.json({
+      status: "ok",
     });
   } catch (error) {
   }
@@ -511,5 +549,8 @@ router.post(
   }
 });
 
+  try {
+  } catch (error) {
   }
 });
+}
