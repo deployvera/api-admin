@@ -13,11 +13,11 @@ import crypto from "crypto";
   }
 
 
-
   }
 
-});
 
+  }
+});
 
   try {
     });
@@ -80,12 +80,11 @@ import crypto from "crypto";
   }
 });
 
+
   try {
   } catch (error) {
   }
 });
-
-    }
 
   try {
   } catch (error) {
@@ -106,6 +105,7 @@ import crypto from "crypto";
 });
 
   try {
+
   } catch (error) {
   }
 });
@@ -118,11 +118,6 @@ import crypto from "crypto";
   try {
     });
   } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
@@ -132,7 +127,18 @@ import crypto from "crypto";
   }
 });
 
+router.post(
+  async (req, res) => {
+    try {
+    } catch (error) {
+      }
+    }
+  },
+);
 
+/**
+ */
+  try {
 
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
