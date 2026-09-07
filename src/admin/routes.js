@@ -9,33 +9,28 @@ import crypto from "crypto";
  */
 
 
-  try {
   }
 
 
 
+});
+
+});
+
   }
-
-});
-
-});
 
   try {
     });
   } catch (error) {
   }
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
 
   }
 
+});
 
+
+
+    }
 
     }
 
@@ -43,6 +38,7 @@ import crypto from "crypto";
   }
 });
 
+  try {
   } catch (error) {
   }
 });
@@ -53,9 +49,12 @@ import crypto from "crypto";
   }
 });
 
+  try {
   }
+});
 
 
+  try {
   } catch (error) {
   }
 });
@@ -82,6 +81,7 @@ import crypto from "crypto";
   } catch (error) {
   }
 });
+
 
   try {
   } catch (error) {
@@ -146,6 +146,7 @@ router.post(
   }
 });
 
+  try {
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
@@ -235,11 +236,6 @@ router.post(
   try {
     const services = await admin.listServices({
       limit: Number(req.query.limit) || 100,
-      offset: Number(req.query.offset) || 0,
-      status: req.query.status || null,
-    });
-    res.json({ status: "ok", services });
-  } catch (error) {
 
 /** Tüm faturalar — hangi müşteri ne almış, ödedi mi. */
   try {
@@ -532,6 +528,10 @@ router.post(
   }
 });
 
+  try {
+  } catch (error) {
   }
+});
 
+  }
 });
