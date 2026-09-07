@@ -13,10 +13,11 @@ import crypto from "crypto";
   }
 
 
-  }
-
 
   }
+
+});
+
 });
 
   try {
@@ -42,7 +43,7 @@ import crypto from "crypto";
   }
 });
 
-  try {
+  } catch (error) {
   }
 });
 
@@ -239,12 +240,6 @@ router.post(
     });
     res.json({ status: "ok", services });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-/** Tüm dağıtımlar; ?live=1 yalnızca yayında olanlar. */
-  try {
 
 /** Tüm faturalar — hangi müşteri ne almış, ödedi mi. */
   try {
@@ -337,24 +332,85 @@ router.post(
   }
 });
 
+/** Destek kuyruğu: yanıt bekleyen talepler önce gelir. */
   try {
+    const status = req.query.status ? String(req.query.status).toUpperCase() : null;
+    const tickets = await adminListTickets({ status, limit: Number(req.query.limit) || 100 });
+    res.json({ status: "ok", tickets });
   } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
+    if (error instanceof TicketError) {
+      return res.status(400).json({ status: error.message, code: error.code });
+    }
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
+    const ticket = await adminFindTicket(req.params.id);
+    if (!ticket) return res.status(404).json({ status: "Ticket not found", code: "TICKET_NOT_FOUND" });
+    res.json({ status: "ok", ticket });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
+const adminTicketReplyLimiter = rateLimit({
+  name: "admin-ticket-reply", max: 60, windowSeconds: 600,
+  keyFrom: (req) => `${req.user.id}:${req.params.id}`,
+});
 
+router.post(
+  "/admin/tickets/:id/replies",
+  adminTicketReplyLimiter,
+  reqBody(["message"]),
+  async (req, res) => {
+    try {
+      const ticket = await addAdminReply(req.admin.id, req.params.id, req.body.message, {
+        theme: req.body.theme,
+      });
+      await admin.logAdmin(req, "TICKET_REPLY", {
+        targetType: "ticket", targetId: req.params.id, detail: { userId: ticket.user_id },
+      });
+      res.status(201).json({ status: "Reply sent", ticket });
+    } catch (error) {
+      if (error instanceof TicketError) {
+        return res.status(error.code === "TICKET_NOT_REPLYABLE" ? 409 : 400)
+          .json({ status: error.message, code: error.code });
+      }
+    }
+  },
+);
+
+router.post(
+  "/admin/tickets/:id/status",
+  reqBody(["status"]),
+  async (req, res) => {
+    try {
+      const ticket = await setAdminTicketStatus(req.params.id, req.body.status);
+      await admin.logAdmin(req, "TICKET_STATUS", {
+        targetType: "ticket", targetId: req.params.id, detail: { status: ticket.status },
+      });
+      res.json({ status: "Ticket status updated", ticket });
+    } catch (error) {
+      if (error instanceof TicketError) {
+        return res.status(error.code === "TICKET_NOT_FOUND" ? 404 : 400)
+          .json({ status: error.message, code: error.code });
+      }
+      res.status(500).json({ status: "Error", error: error.message });
+    }
+  },
+);
+
+/** Kullanıcıların giriş denemeleri — başarılı ve başarısız, IP'siyle. */
+/**
+ * Faturalama döngüsünü elle tetikler — zamanlanmış çalışmayı beklemeden.
+ *
+ * Fatura kesip para ödediği (auto-approve açıkken) ve hizmet askıya
+ * alabildiği için reauth istiyor, salt-okunur admin uçları gibi yalnızca
+ * kilit yetmiyor.
+ */
+  try {
+    res.json({ status: "ok", summary });
   } catch (error) {
   }
 });
@@ -365,6 +421,17 @@ router.post(
 });
 
   try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    }
   } catch (error) {
   }
 });
@@ -372,15 +439,10 @@ router.post(
   try {
     });
   } catch (error) {
-    }
   }
 });
 
-  try {
-  } catch (error) {
   }
-});
-
   try {
   } catch (error) {
   }
@@ -436,10 +498,26 @@ router.post(
   }
 });
 
-  try {
-  } catch (error) {
-  }
-});
+
+
+router.post(
+  async (req, res) => {
+    try {
+    } catch (error) {
+        return res.status(400).json({ status: error.message, code: error.code });
+      }
+      res.status(500).json({ status: "Error", error: error.message });
+    }
+  },
+);
+
+  async (req, res) => {
+    try {
+    } catch (error) {
+      res.status(500).json({ status: "Error", error: error.message });
+    }
+  },
+);
 
   try {
   } catch (error) {
@@ -447,17 +525,13 @@ router.post(
 });
 
   try {
+
+    res.json({
+    });
   } catch (error) {
   }
 });
 
-  try {
-  } catch (error) {
   }
-});
 
-  try {
-  } catch (error) {
-  }
 });
-}
