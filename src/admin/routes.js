@@ -35,32 +35,26 @@ import crypto from "crypto";
   }
 
 
+
     }
 
-  }
-});
-
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-  try {
   } catch (error) {
   }
 });
 
   try {
   }
-
 });
 
+
   try {
+  } catch (error) {
+  }
+});
+
+  }
+
+
   } catch (error) {
   }
 });
@@ -80,6 +74,8 @@ import crypto from "crypto";
   }
 });
 
+  });
+}
 
   try {
   } catch (error) {
@@ -92,7 +88,12 @@ import crypto from "crypto";
   }
 });
 
+});
 
+  try {
+  } catch (error) {
+  }
+});
 
   try {
   } catch (error) {
@@ -105,7 +106,6 @@ import crypto from "crypto";
 });
 
   try {
-
   } catch (error) {
   }
 });
@@ -145,7 +145,6 @@ router.post(
   }
 });
 
-  try {
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
@@ -244,6 +243,8 @@ router.post(
   }
 });
 
+/** Tüm dağıtımlar; ?live=1 yalnızca yayında olanlar. */
+  try {
 
 /** Tüm faturalar — hangi müşteri ne almış, ödedi mi. */
   try {
@@ -330,10 +331,14 @@ router.post(
   }
 });
 
-/** Ödenmiş bir faturayı iade edilmiş işaretler. */
   try {
   } catch (error) {
     res.status(400).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+  } catch (error) {
   }
 });
 
@@ -431,7 +436,6 @@ router.post(
   }
 });
 
-
   try {
   } catch (error) {
   }
@@ -456,3 +460,4 @@ router.post(
   } catch (error) {
   }
 });
+}
