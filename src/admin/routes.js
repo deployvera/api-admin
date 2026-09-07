@@ -3,22 +3,21 @@ import crypto from "crypto";
 
 
 
+
 /**
  *
  */
 
-/**
- */
 
   try {
+  }
+
 
 
   }
-});
 
 });
 
-  }
 
   try {
     });
@@ -28,60 +27,65 @@ import crypto from "crypto";
 
 
   try {
+  } catch (error) {
+  }
+});
 
+
+  }
 
 
     }
 
+  }
+});
+
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  }
+
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
     }
-
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  }
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-/**
- */
-  try {
-  } catch (error) {
-  }
-});
-
 
   try {
   } catch (error) {
@@ -89,12 +93,7 @@ import crypto from "crypto";
   }
 });
 
-});
 
-  try {
-  } catch (error) {
-  }
-});
 
   try {
   } catch (error) {
@@ -119,6 +118,11 @@ import crypto from "crypto";
   try {
     });
   } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
@@ -128,38 +132,34 @@ import crypto from "crypto";
   }
 });
 
+
+
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
 
 /**
  */
   try {
+    const user = await admin.getUser(req.params.id);
+    if (!user) return res.status(404).json({ status: "User not found" });
+
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-/**
- */
-  try {
-
-  } catch (error) {
   }
 });
 
@@ -212,6 +212,32 @@ import crypto from "crypto";
       // Geçici şifre yalnızca bu yanıtta; hiçbir yere kaydedilmiyor.
       return res.json({ status: "Temporary password created", tempPassword });
     }
+
+    await requestReset(user.email, { ip: clientIp(req) });
+    await admin.logAdmin(req, "PASSWORD_RESET", {
+      targetType: "user",
+      targetId: user.id,
+      detail: { mode: "link" },
+    });
+    res.json({ status: "Reset link sent" });
+  } catch (error) {
+    console.error("[admin] şifre sıfırlanamadı:", error);
+    res.status(500).json({ status: "Error" });
+  }
+});
+
+  try {
+    const services = await admin.listServices({
+      limit: Number(req.query.limit) || 100,
+      offset: Number(req.query.offset) || 0,
+      status: req.query.status || null,
+    });
+    res.json({ status: "ok", services });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
 
 /** Tüm faturalar — hangi müşteri ne almış, ödedi mi. */
   try {
@@ -298,68 +324,26 @@ router.post(
   }
 });
 
-
-  try {
-});
-
-
-/**
- */
+/** Ödenmiş bir faturayı iade edilmiş işaretler. */
   try {
   } catch (error) {
+    res.status(400).json({ status: "Error", error: error.message });
   }
 });
 
   try {
   } catch (error) {
-    }
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
   } catch (error) {
-      return res.status(400).json({ status: error.message, code: error.code });
-    }
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-  try {
-  } catch (error) {
-  }
-});
 
-    }
-});
-
-/**
- *
- */
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
   } catch (error) {
   }
 });
@@ -377,6 +361,7 @@ router.post(
   try {
     });
   } catch (error) {
+    }
   }
 });
 
@@ -388,14 +373,23 @@ router.post(
   try {
   } catch (error) {
   }
+});
+
+  try {
+    });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
 
   try {
   } catch (error) {
   }
 });
 
-  } catch (error) {
-  }
+
+
+});
 });
 
   try {
@@ -403,17 +397,56 @@ router.post(
   }
 });
 
+    try {
+    } catch (error) {
+    }
+  });
+}
 
+  }
+
+  try {
+  } catch (error) {
+  }
+
+  try {
   } catch (error) {
   }
 });
 
   try {
-
-    res.json({
     });
   } catch (error) {
   }
 });
 
+  try {
+  } catch (error) {
+  }
+});
+
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
 });
