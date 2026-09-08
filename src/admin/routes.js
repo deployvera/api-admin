@@ -32,7 +32,10 @@ import crypto from "crypto";
 /**
  */
 
+
+
   }
+
 
 
   try {
@@ -42,18 +45,23 @@ import crypto from "crypto";
   }
 
 });
-
-  try {
-
-  } catch (error) {
-  }
-});
-
-  }
 
   try {
 
     }
+
+
+    }
+
+  } catch (error) {
+  }
+});
+
+
+
+
+  try {
+
 
 
 
@@ -62,42 +70,28 @@ import crypto from "crypto";
   }
 });
 
-
-
-
-  } catch (error) {
-  }
-});
-
-  try {
-    res.json({
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
   try {
     }
+
+
+      });
+      });
+      });
+    }
+
+
   } catch (error) {
   }
 });
 
+/**
+ */
+
   try {
+
+
+
+      });
 
       });
     }
@@ -106,41 +100,57 @@ import crypto from "crypto";
   }
 });
 
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
+/**
+ */
 
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
 
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
+      }
     }
+
+/**
+ */
+  try {
+  } catch (error) {
   }
 });
 
+  try {
+  } catch (error) {
+  }
+});
+
+    }
+});
 
 
+  try {
+    }
+      });
+    }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  }
 });
 
   try {
 });
 
   try {
+});
 
+  try {
+
+});
 
   }
+
+  try {
+});
 
   try {
 });
@@ -152,19 +162,19 @@ import crypto from "crypto";
   try {
 });
 
-  try {
-});
-
-  try {
-});
-
-});
-
-  try {
-});
 
   try {
     });
+});
+
+  try {
+});
+
+});
+
+  try {
+});
+
 });
 
   try {
@@ -364,14 +374,6 @@ router.post(
   }
 });
 
-  try {
-    const ticket = await adminFindTicket(req.params.id);
-    if (!ticket) return res.status(404).json({ status: "Ticket not found", code: "TICKET_NOT_FOUND" });
-    res.json({ status: "ok", ticket });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
 
 const adminTicketReplyLimiter = rateLimit({
   name: "admin-ticket-reply", max: 60, windowSeconds: 600,
@@ -440,6 +442,7 @@ router.post(
 });
 
   try {
+    ]);
   } catch (error) {
   }
 });
@@ -512,8 +515,7 @@ router.post(
 });
 
 
-
-
+    }
 
 
     try {
