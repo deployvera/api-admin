@@ -134,23 +134,21 @@ import crypto from "crypto";
   }
 });
 
-  }
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-
 });
 
   }
+});
 
   try {
 });
+
+});
+
+  try {
+});
+
+
+  }
 
   try {
 });
@@ -162,19 +160,19 @@ import crypto from "crypto";
   try {
 });
 
+  try {
+});
+
+  try {
+});
+
+});
+
+  try {
+});
 
   try {
     });
-});
-
-  try {
-});
-
-});
-
-  try {
-});
-
 });
 
   try {
@@ -374,6 +372,10 @@ router.post(
   }
 });
 
+  try {
+    const ticket = await adminFindTicket(req.params.id);
+    if (!ticket) return res.status(404).json({ status: "Ticket not found", code: "TICKET_NOT_FOUND" });
+    res.json({ status: "ok", ticket });
 
 const adminTicketReplyLimiter = rateLimit({
   name: "admin-ticket-reply", max: 60, windowSeconds: 600,
