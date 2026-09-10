@@ -9,8 +9,7 @@ import crypto from "crypto";
  *
  */
 
-/**
- */
+
   try {
   }
 
@@ -155,7 +154,6 @@ router.post(
 });
 
   try {
-
 
 });
 
@@ -361,10 +359,6 @@ router.post(
 );
 
 /**
- */
-  try {
-    });
-  } catch (error) {
   }
 });
 
@@ -482,7 +476,6 @@ router.post(
     } catch (error) {
         return res.status(400).json({ status: error.message, code: error.code });
       }
-      res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
