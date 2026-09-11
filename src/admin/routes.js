@@ -9,8 +9,11 @@ import crypto from "crypto";
  *
  */
 
+/**
+ */
 
-  try {
+
+
   }
 
 
@@ -18,17 +21,14 @@ import crypto from "crypto";
 
 
   }
-});
 
 });
-
-
-
 
 });
 
 
 
+});
 
 /**
  */
@@ -51,10 +51,13 @@ import crypto from "crypto";
   }
 });
 
-  }
+});
 
+    try {
+    } catch (error) {
     }
 
+  try {
   } catch (error) {
   }
 });
@@ -109,14 +112,14 @@ import crypto from "crypto";
 
     }
 
-/**
- */
   try {
-
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
+/**
+ */
   try {
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
