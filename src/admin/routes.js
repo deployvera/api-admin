@@ -32,6 +32,24 @@ import crypto from "crypto";
 
 /**
  */
+  }
+
+  try {
+  } catch (error) {
+  }
+
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+
+  }
+
   try {
   } catch (error) {
   }
@@ -42,18 +60,21 @@ import crypto from "crypto";
   }
 });
 
-});
 
+    }
+
+
+    }
+
+    res.json({
+    });
+  } catch (error) {
   }
 });
 
-  try {
-  }
-});
 
-});
 
-  try {
+
   } catch (error) {
   }
 });
@@ -65,6 +86,22 @@ import crypto from "crypto";
 
   try {
   } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+});
+
+  try {
+    }
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -74,44 +111,9 @@ import crypto from "crypto";
 });
 
     }
-  });
-}
 
-  try {
-  } catch (error) {
-  }
-});
-
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
+/**
+ */
   try {
 
   } catch (error) {
@@ -125,6 +127,7 @@ import crypto from "crypto";
 });
 
   try {
+    });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
@@ -135,8 +138,6 @@ import crypto from "crypto";
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
-
-
 
 /**
  */
@@ -158,6 +159,7 @@ router.post(
 });
 
   try {
+
 
 });
 
@@ -342,29 +344,45 @@ router.post(
   }
 });
 
+/** Banka hareketi yönetici tarafından görüldükten sonra faturayı kapatır. */
 router.post(
+  "/admin/invoices/:id/approve-transfer",
   async (req, res) => {
     try {
+      const reference = String(req.body.reference ?? "").trim();
+      const invoice = await admin.markInvoicePaid(req.admin.id, req.params.id, reference);
+      await admin.logAdmin(req, "INVOICE_TRANSFER_APPROVE", {
       });
+      res.json({ status: "Transfer approved", invoice });
     } catch (error) {
+      res.status(400).json({ status: "Error", error: error.message });
     }
   },
 );
 
+/** Seçilen müşteriye paket limitlerini koruyan ücretsiz hizmet tanımlar. */
 router.post(
+  "/admin/users/:id/complimentary-service",
+  reqBody(["planId", "duration"]),
   async (req, res) => {
     try {
+      const service = await admin.grantComplimentaryService(req.admin.id, req.params.id, {
+        planId: String(req.body.planId),
+        label: req.body.label == null ? null : String(req.body.label),
       });
+      await admin.logAdmin(req, "SERVICE_COMPLIMENTARY_GRANT", {
+        targetType: "service", targetId: service.id,
+      });
+      res.status(201).json({ status: "Complimentary service granted", service });
     } catch (error) {
+      res.status(400).json({ status: "Error", error: error.message });
     }
   },
 );
 
-/**
- */
   try {
-    });
   } catch (error) {
+    res.status(400).json({ status: "Error", error: error.message });
   }
 });
 
