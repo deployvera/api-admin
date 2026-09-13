@@ -26,20 +26,21 @@ import crypto from "crypto";
 
 });
 
-
-
-
   }
 
-/**
- */
+
+  });
+
+  try {
+  }
+});
+
   try {
   } catch (error) {
   }
 });
 
   try {
-  } catch (error) {
   }
 });
 
@@ -76,9 +77,17 @@ import crypto from "crypto";
 }
 
   try {
+  } catch (error) {
+  }
+});
 
-    }
+  try {
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
 
+  try {
   } catch (error) {
   }
 });
@@ -104,16 +113,7 @@ import crypto from "crypto";
 });
 
   try {
-  } catch (error) {
-  }
-});
 
-  try {
-    }
-  }
-});
-
-  try {
   } catch (error) {
   }
 });
@@ -135,32 +135,29 @@ import crypto from "crypto";
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
-
-
 
 /**
  */
 router.post(
   async (req, res) => {
     try {
+      }
 
     } catch (error) {
-      }
+      res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
 
-/**
- */
   try {
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
 
 
-  }
 });
 
 });
@@ -346,7 +343,6 @@ router.post(
   }
 });
 
-/** Ödenmiş bir faturayı iade edilmiş işaretler. */
   try {
   } catch (error) {
     if (error instanceof IyzicoError) {
@@ -422,38 +418,21 @@ router.post(
           .json({ status: error.message, code: error.code });
       }
       res.status(500).json({ status: "Error", error: error.message });
-    }
-  },
 );
 
-/** Kullanıcıların giriş denemeleri — başarılı ve başarısız, IP'siyle. */
-/**
- * Faturalama döngüsünü elle tetikler — zamanlanmış çalışmayı beklemeden.
- *
- * Fatura kesip para ödediği (auto-approve açıkken) ve hizmet askıya
- * alabildiği için reauth istiyor, salt-okunur admin uçları gibi yalnızca
- * kilit yetmiyor.
- */
   try {
   } catch (error) {
   }
 });
 
   try {
-    const logins = await admin.listLogins({
-      limit: Number(req.query.limit) || 100,
-      offset: Number(req.query.offset) || 0,
-      successOnly: req.query.success === "1",
     });
-    res.json({ status: "ok", logins });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -546,11 +525,14 @@ router.delete(
 });
 
   try {
+    });
   } catch (error) {
   }
 });
 
   try {
+    res.json({
+      status: "ok",
     });
   } catch (error) {
   }
