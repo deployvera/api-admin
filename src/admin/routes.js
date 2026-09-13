@@ -9,7 +9,8 @@ import crypto from "crypto";
  *
  */
 
-
+/**
+ */
   try {
   }
 
@@ -25,12 +26,15 @@ import crypto from "crypto";
 
 });
 
+
+
+
   }
 
-
-  });
-
+/**
+ */
   try {
+  } catch (error) {
   }
 });
 
@@ -39,10 +43,6 @@ import crypto from "crypto";
   }
 });
 
-  try {
-  }
-});
-
 });
 
   try {
@@ -50,7 +50,7 @@ import crypto from "crypto";
   }
 });
 
-  try {
+  }
 
 
   } catch (error) {
@@ -159,6 +159,8 @@ router.post(
 
   try {
 
+
+  }
 });
 
 });
@@ -167,6 +169,7 @@ router.post(
 });
 
   try {
+    });
 });
 
   try {
@@ -248,6 +251,7 @@ router.post(
   }
 });
 
+/** Tüm dağıtımlar; ?live=1 yalnızca yayında olanlar. */
   try {
       liveOnly: req.query.live === "1",
     });
@@ -342,33 +346,108 @@ router.post(
   }
 });
 
+/** Ödenmiş bir faturayı iade edilmiş işaretler. */
+  try {
+  } catch (error) {
+    if (error instanceof IyzicoError) {
+      console.error("[iyzico] iade başarısız:", error.message);
+      return res.status(502).json({ status: "Sağlayıcı iadeyi reddetti", code: "PAYMENT_PROVIDER_ERROR" });
+    }
+    res.status(400).json({ status: "Error", error: error.message });
+  }
+});
+
+/** Destek kuyruğu: yanıt bekleyen talepler önce gelir. */
+  try {
+    const status = req.query.status ? String(req.query.status).toUpperCase() : null;
+    const tickets = await adminListTickets({ status, limit: Number(req.query.limit) || 100 });
+    res.json({ status: "ok", tickets });
+  } catch (error) {
+    if (error instanceof TicketError) {
+      return res.status(400).json({ status: error.message, code: error.code });
+    }
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+    const ticket = await adminFindTicket(req.params.id);
+    if (!ticket) return res.status(404).json({ status: "Ticket not found", code: "TICKET_NOT_FOUND" });
+    res.json({ status: "ok", ticket });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+const adminTicketReplyLimiter = rateLimit({
+  name: "admin-ticket-reply", max: 60, windowSeconds: 600,
+  keyFrom: (req) => `${req.user.id}:${req.params.id}`,
+});
+
 router.post(
+  "/admin/tickets/:id/replies",
+  adminTicketReplyLimiter,
+  reqBody(["message"]),
   async (req, res) => {
     try {
-      }
+      const ticket = await addAdminReply(req.admin.id, req.params.id, req.body.message, {
+        theme: req.body.theme,
       });
+      await admin.logAdmin(req, "TICKET_REPLY", {
+        targetType: "ticket", targetId: req.params.id, detail: { userId: ticket.user_id },
+      });
+      res.status(201).json({ status: "Reply sent", ticket });
     } catch (error) {
+      if (error instanceof TicketError) {
+        return res.status(error.code === "TICKET_NOT_REPLYABLE" ? 409 : 400)
+          .json({ status: error.message, code: error.code });
+      }
     }
   },
 );
 
-  try {
+router.post(
+  "/admin/tickets/:id/status",
+  reqBody(["status"]),
+  async (req, res) => {
+    try {
+      const ticket = await setAdminTicketStatus(req.params.id, req.body.status);
+      await admin.logAdmin(req, "TICKET_STATUS", {
+        targetType: "ticket", targetId: req.params.id, detail: { status: ticket.status },
+      });
+      res.json({ status: "Ticket status updated", ticket });
+    } catch (error) {
+      if (error instanceof TicketError) {
+        return res.status(error.code === "TICKET_NOT_FOUND" ? 404 : 400)
+          .json({ status: error.message, code: error.code });
+      }
+      res.status(500).json({ status: "Error", error: error.message });
     }
+  },
+);
+
+/** Kullanıcıların giriş denemeleri — başarılı ve başarısız, IP'siyle. */
+/**
+ * Faturalama döngüsünü elle tetikler — zamanlanmış çalışmayı beklemeden.
+ *
+ * Fatura kesip para ödediği (auto-approve açıkken) ve hizmet askıya
+ * alabildiği için reauth istiyor, salt-okunur admin uçları gibi yalnızca
+ * kilit yetmiyor.
+ */
+  try {
+  } catch (error) {
+  }
 });
 
-
+  try {
+    const logins = await admin.listLogins({
+      limit: Number(req.query.limit) || 100,
+      offset: Number(req.query.offset) || 0,
+      successOnly: req.query.success === "1",
     });
+    res.json({ status: "ok", logins });
   } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -378,112 +457,84 @@ router.post(
   }
 });
 
+// --------------------------------------- veritabanı bağlantıları (Adminer) ---
+//
+// Sunucu adresi kullanıcıdan ASLA alınmaz — yalnız operatör, hizmeti kendi
+// doğruladıktan sonra kaydeder (bkz. db/031_database_connections.sql).
+// Kayıt/silme bu yüzden requireAdminReauth: kimlik bilgisi yazan her uç
+// gibi (bkz. reset-password) kısa ömürlü yeniden kimlik doğrulama ister.
+
+router.get(
+  "/admin/services/:id/database-connections",
+  admin.requireAdminUnlocked,
   async (req, res) => {
-
-    }
-
     try {
+      res.json({
+        status: "ok",
+        connections: await adminListDatabaseConnections(req.params.id),
+      });
     } catch (error) {
+      res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
-
-/**
- *
- */
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  } catch (error) {
-  }
-});
-
-    try {
-    } catch (error) {
-    }
-  });
-}
-
-  }
-
-  try {
-  } catch (error) {
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
 
 router.post(
+  "/admin/services/:id/database-connections",
+  reqBody(["engine", "host", "port", "databaseName", "username", "password"]),
   async (req, res) => {
     try {
+      const userId = await adminGetServiceOwner(req.params.id);
+      if (!userId) {
+        return res.status(404).json({ status: "Service not found", code: "SERVICE_NOT_FOUND" });
+      }
+
+      const connection = await adminCreateDatabaseConnection({
+        userId,
+        serviceId: req.params.id,
+        deploymentId: req.body.deploymentId ?? null,
+        label: req.body.label ?? null,
+        engine: req.body.engine,
+        host: req.body.host,
+        port: req.body.port,
+        databaseName: req.body.databaseName,
+        username: req.body.username,
+        password: req.body.password,
+      });
+
+      await admin.logAdmin(req, "DATABASE_CONNECTION_CREATE", {
+        targetType: "service",
+        targetId: req.params.id,
+        // Şifre/host BİLEREK kaydedilmiyor — audit log da hassas bağlantı
+        // bilgisini taşımamalı, yalnızca "ne yapıldığı" biliniyor olsun.
+        detail: { connectionId: connection.id, engine: connection.engine },
+      });
+
+      res.status(201).json({ status: "Database connection created", connection });
     } catch (error) {
+      if (error instanceof DatabaseConnectionError) {
         return res.status(400).json({ status: error.message, code: error.code });
       }
+      console.error("[admin] veritabanı bağlantısı oluşturulamadı:", error);
       res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
 
+router.delete(
+  "/admin/database-connections/:id",
   async (req, res) => {
     try {
+      const ok = await adminDeleteDatabaseConnection(req.params.id);
+      if (!ok) return res.status(404).json({ status: "Not found" });
+
+      await admin.logAdmin(req, "DATABASE_CONNECTION_DELETE", {
+        targetType: "database_connection",
+        targetId: req.params.id,
+      });
+      res.json({ status: "Database connection deleted" });
     } catch (error) {
+      console.error("[admin] veritabanı bağlantısı silinemedi:", error);
       res.status(500).json({ status: "Error", error: error.message });
     }
   },
@@ -495,8 +546,11 @@ router.post(
 });
 
   try {
+  } catch (error) {
+  }
+});
 
-    res.json({
+  try {
     });
   } catch (error) {
   }
@@ -507,5 +561,8 @@ router.post(
   }
 });
 
+  try {
+  } catch (error) {
   }
 });
+}
