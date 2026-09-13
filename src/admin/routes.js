@@ -24,97 +24,95 @@ import crypto from "crypto";
 
 });
 
-
-
-
-});
-
-/**
- */
-  }
-
-  try {
-  } catch (error) {
-  }
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-
-    }
-
-
-    }
-
-    res.json({
-    });
-  } catch (error) {
-  }
 });
 
 
 
-
-  } catch (error) {
   }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-    }
 
 /**
  */
   try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+  }
+});
+
+  try {
+  }
+});
+
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+    }
+  });
+}
+
+  try {
+  } catch (error) {
+  }
+});
+
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
 
   } catch (error) {
   }
@@ -127,7 +125,6 @@ import crypto from "crypto";
 });
 
   try {
-    });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
@@ -138,6 +135,8 @@ import crypto from "crypto";
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
+
+
 
 /**
  */
@@ -460,6 +459,14 @@ router.post(
   },
 );
 
+/** Kullanıcıların giriş denemeleri — başarılı ve başarısız, IP'siyle. */
+/**
+ * Faturalama döngüsünü elle tetikler — zamanlanmış çalışmayı beklemeden.
+ *
+ * Fatura kesip para ödediği (auto-approve açıkken) ve hizmet askıya
+ * alabildiği için reauth istiyor, salt-okunur admin uçları gibi yalnızca
+ * kilit yetmiyor.
+ */
   try {
   } catch (error) {
   }
