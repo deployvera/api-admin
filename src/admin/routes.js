@@ -76,16 +76,14 @@ import crypto from "crypto";
 }
 
   try {
+
+    }
+
   } catch (error) {
   }
 });
 
   try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
   } catch (error) {
   }
 });
@@ -117,7 +115,11 @@ import crypto from "crypto";
 
   try {
   } catch (error) {
-    }
+  }
+});
+
+  try {
+  } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
@@ -165,7 +167,6 @@ router.post(
 });
 
   try {
-    });
 });
 
   try {
@@ -247,7 +248,6 @@ router.post(
   }
 });
 
-/** Tüm dağıtımlar; ?live=1 yalnızca yayında olanlar. */
   try {
       liveOnly: req.query.live === "1",
     });
@@ -345,6 +345,7 @@ router.post(
 router.post(
   async (req, res) => {
     try {
+      }
       });
     } catch (error) {
     }
