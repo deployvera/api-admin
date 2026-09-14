@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
 
-
+}
 
 
       }
@@ -77,7 +77,6 @@ import crypto from "crypto";
 
 
 
-  try {
   } catch (error) {
   }
 });
@@ -94,8 +93,6 @@ import crypto from "crypto";
   }
 });
 
-  try {
-  } catch (error) {
   }
 
   try {
@@ -104,6 +101,7 @@ import crypto from "crypto";
 });
 
   try {
+    }
   } catch (error) {
   }
 });
@@ -130,10 +128,9 @@ import crypto from "crypto";
   }
 });
 
-/**
- */
   try {
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -163,6 +160,7 @@ router.post(
 
 /**
  */
+  try {
   }
 });
 
@@ -179,7 +177,6 @@ router.post(
 });
 
   try {
-
 });
 
   const status = String(req.body.status).toUpperCase();
@@ -477,11 +474,9 @@ router.post(
  * kilit yetmiyor.
  */
   try {
-  } catch (error) {
-  }
-});
-
-  try {
+    const summary = await runBillingCycle();
+    await admin.logAdmin(req, "BILLING_CRON_RUN", { detail: summary });
+    res.json({ status: "ok", summary });
     });
   } catch (error) {
   }
