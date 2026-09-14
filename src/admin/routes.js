@@ -56,11 +56,13 @@ import crypto from "crypto";
 });
 
   try {
-
-
-    }
-
   } catch (error) {
+  }
+});
+
+});
+
+
   }
 });
 
@@ -75,6 +77,10 @@ import crypto from "crypto";
 
 
 
+  try {
+  } catch (error) {
+  }
+});
 
   try {
     res.json({
@@ -91,7 +97,6 @@ import crypto from "crypto";
   try {
   } catch (error) {
   }
-});
 
   try {
   } catch (error) {
@@ -125,9 +130,10 @@ import crypto from "crypto";
   }
 });
 
+/**
+ */
   try {
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
