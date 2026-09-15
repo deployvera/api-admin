@@ -187,13 +187,16 @@ import crypto from "crypto";
 });
 
 
-
   try {
     });
 });
 
   try {
+});
 
+});
+
+  try {
 });
 
 });
@@ -202,9 +205,7 @@ import crypto from "crypto";
 });
 
   try {
-});
 
-  try {
 });
 
   const status = String(req.body.status).toUpperCase();
@@ -291,6 +292,38 @@ import crypto from "crypto";
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
+
+/** Teknik destek için müşteri dağıtımının çalışma kayıtlarını okur. */
+  try {
+    const userId = await admin.getDeploymentOwner(req.params.id);
+    if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+    const lines = Math.min(Number(req.query.lines) || 300, 1000);
+    const logs = await deploymentLogs(userId, req.params.id, lines);
+    await admin.logAdmin(req, "DEPLOYMENT_LOG_VIEW", {
+      targetType: "deployment", targetId: req.params.id, detail: { userId, lines },
+    });
+    res.json({ status: "ok", logs });
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+/** Yeniden dağıtım ile başlat/durdur/yeniden başlat işlemleri taze yönetici onayı ister. */
+for (const action of ["deploy", "start", "stop", "restart"]) {
+    try {
+      const userId = await admin.getDeploymentOwner(req.params.id);
+      if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+      const deployment = action === "deploy"
+        ? await runDeploy(userId, req.params.id, { force: req.body?.force === true })
+      await admin.logAdmin(req, `DEPLOYMENT_${action.toUpperCase()}`, {
+        targetType: "deployment", targetId: req.params.id, detail: { userId },
+      });
+      res.json({ status: `Deployment ${action}`, deployment });
+    } catch (error) {
+      deployErrorResponse(res, error);
+    }
+  });
+}
 
 /** Tüm faturalar — hangi müşteri ne almış, ödedi mi. */
   try {
@@ -535,6 +568,8 @@ router.post(
   }
 });
 
+});
+
   try {
   } catch (error) {
   }
@@ -551,31 +586,31 @@ router.post(
   }
 });
 
+
+  try {
+  } catch (error) {
+  }
+}
+
+  try {
+  } catch (error) {
+  }
 });
 
   try {
   } catch (error) {
   }
+});
+
+  try {
+    }
+  } catch (error) {
+  }
+});
+
 
       });
     }
-  }
-
-  try {
-  } catch (error) {
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    }
-  } catch (error) {
-    }
-  }
-});
 
 router.post(
   async (req, res) => {
