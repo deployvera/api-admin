@@ -84,169 +84,111 @@ import crypto from "crypto";
   }
 });
 
-});
-
   }
-
 });
 
+  try {
+    }
+    });
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+      });
+      });
+        });
+      }
+      ]);
+    }
+
+/**
+ */
+  try {
+
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+/**
+ */
+  try {
+    });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+/**
+ * Şifreli kimlik/vergi bilgisini yalnız doğrulanmış bir resmi talep veya
+ * hukuki yükümlülük için, yeniden doğrulama ve zorunlu referansla çözer.
+ * Hassas değer denetim kaydına asla yazılmaz.
+ */
 router.post(
+  "/admin/users/:id/identity-disclosure",
+  reqBody(["legalReference"]),
   async (req, res) => {
     try {
+      const legalReference = String(req.body.legalReference || "").trim().slice(0, 500);
+      if (legalReference.length < 10) {
+        return res.status(400).json({
+          status: "A specific legal request reference is required",
+          code: "LEGAL_REFERENCE_REQUIRED",
+        });
+      }
+
+      const user = await admin.getUser(req.params.id, { includeSensitiveIdentity: true });
+      if (!user) return res.status(404).json({ status: "User not found" });
+
+      await admin.logAdmin(req, "IDENTITY_DISCLOSURE", {
+        targetType: "user",
+        targetId: user.id,
+        detail: { legalReference },
+      });
+
+      res.json({
+        status: "ok",
+        identity: {
+          type: isTurkeyCountry(user.country) ? "TCKN" : "IDENTITY_OR_TAX_ID",
+          value: user.social_security_number,
+        },
+      });
     } catch (error) {
+      res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
 
-
-  }
-
+/** Müşterinin hizmet, dağıtım, ödeme ve erişim geçmişini tek ekranda toplar. */
   try {
+    const user = await admin.getUser(req.params.id);
+    if (!user) return res.status(404).json({ status: "User not found" });
+
+    await admin.logAdmin(req, "USER_WORKSPACE_VIEW", { targetType: "user", targetId: user.id });
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-/**
- */
-
-
-      });
 
       });
     }
 
 
-  } catch (error) {
-  }
-});
-
 /**
  */
-
-
-      }
-      }
-    }
-
-/**
- */
-    }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-    }
-});
-
-
-  try {
-    }
-      });
-    }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  }
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-
-});
-
-  }
-
-  try {
-});
-
-  try {
-});
-
-  try {
-    });
-});
-
-  try {
-
-});
-
-});
-
-  try {
-});
-
-  try {
-    });
-});
-
-  try {
-
-});
-
-  try {
-
-});
-
-  const status = String(req.body.status).toUpperCase();
-
-  try {
-    // Yönetici kendi hesabını askıya alıp kendini kilitlemesin.
-    if (req.params.id === req.admin.id && status !== "ACTIVE") {
-      return res.status(400).json({
-        status: "You cannot suspend your own account",
-        code: "SELF_SUSPEND",
-      });
-    }
-
-    const ok = await admin.setUserStatus(req.params.id, status);
-    if (!ok) return res.status(404).json({ status: "User not found" });
-
-    await admin.logAdmin(req, "USER_STATUS", {
-      targetType: "user",
-      targetId: req.params.id,
-    });
-  } catch (error) {
-    res.status(400).json({ status: "Error", error: error.message });
-  }
-});
-
-/**
- * Yöneticiden şifre sıfırlama — iki yol:
- *   `link`  : kullanıcıya standart sıfırlama bağlantısı gider (önerilen;
- *             hiçbir yerde düz metin şifre durmaz)
- *   `temp`  : geçici şifre atanır, YALNIZCA yöneticiye bir kez gösterilir,
- *             kullanıcı ilk girişte değiştirmek zorunda kalır
- *
- * İkisinde de kullanıcının tüm oturumları düşüyor ve kendisine bildirim
- * e-postası gidiyor.
- */
-  const mode = req.body?.mode === "temp" ? "temp" : "link";
 
   try {
     const user = await admin.getUser(req.params.id);
@@ -639,34 +581,6 @@ router.post(
   }
 });
 
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    }
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
   try {
     });
   } catch (error) {
@@ -678,38 +592,55 @@ router.post(
   }
 });
 
-
-  }
-}
-
-  try {
-  } catch (error) {
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    }
-  } catch (error) {
-  }
-});
-
-  try {
-    }
-  } catch (error) {
-  }
-});
-
-router.post(
-  async (req, res) => {
-
     }
 
-    try {
+      const connection = await adminCreateDatabaseConnection({
+        userId,
+        serviceId: req.params.id,
+        deploymentId: req.body.deploymentId ?? null,
+        label: req.body.label ?? null,
+        engine: req.body.engine,
+        host: req.body.host,
+        port: req.body.port,
+        databaseName: req.body.databaseName,
+        username: req.body.username,
+        password: req.body.password,
+      });
+
+      await admin.logAdmin(req, "DATABASE_CONNECTION_CREATE", {
+        targetType: "service",
+        targetId: req.params.id,
+        // Şifre/host BİLEREK kaydedilmiyor — audit log da hassas bağlantı
+        // bilgisini taşımamalı, yalnızca "ne yapıldığı" biliniyor olsun.
+        detail: { connectionId: connection.id, engine: connection.engine },
+      });
+
+      res.status(201).json({ status: "Database connection created", connection });
     } catch (error) {
+      if (error instanceof DatabaseConnectionError) {
+        return res.status(400).json({ status: error.message, code: error.code });
+      }
+      console.error("[admin] veritabanı bağlantısı oluşturulamadı:", error);
+      res.status(500).json({ status: "Error", error: error.message });
+    }
+  },
+);
+
+router.delete(
+  "/admin/database-connections/:id",
+  async (req, res) => {
+    try {
+      const ok = await adminDeleteDatabaseConnection(req.params.id);
+      if (!ok) return res.status(404).json({ status: "Not found" });
+
+      await admin.logAdmin(req, "DATABASE_CONNECTION_DELETE", {
+        targetType: "database_connection",
+        targetId: req.params.id,
+      });
+      res.json({ status: "Database connection deleted" });
+    } catch (error) {
+      console.error("[admin] veritabanı bağlantısı silinemedi:", error);
+      res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
