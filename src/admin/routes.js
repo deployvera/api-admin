@@ -288,7 +288,6 @@ router.post(
   }
 });
 
-/** Tüm dağıtımlar; ?live=1 yalnızca yayında olanlar. */
   try {
       liveOnly: req.query.live === "1",
     });
@@ -297,6 +296,67 @@ router.post(
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
+
+async function adminDeploymentContext(deploymentId) {
+  const userId = await admin.getDeploymentOwner(deploymentId);
+  if (!userId) return null;
+  const workspace = await admin.getUserWorkspace(userId);
+  const deployment = workspace.deployments.find((item) => item.id === deploymentId);
+  if (!deployment) return null;
+  return {
+    userId,
+    deployment,
+    service: workspace.services.find((item) => item.id === deployment.service_id) ?? null,
+    tickets: workspace.tickets.filter((item) => item.deployment_id === deploymentId),
+  };
+}
+
+  try {
+    const context = await adminDeploymentContext(req.params.id);
+    if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+    await admin.logAdmin(req, "DEPLOYMENT_DETAIL_VIEW", {
+      targetType: "deployment", targetId: req.params.id, detail: { userId: context.userId },
+    });
+    res.json({ status: "ok", ...context });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+/** Teknik destek mesajı; içerik HTML olarak yorumlanmaz ve denetim kaydı tutulur. */
+router.post(
+  "/admin/deployments/:id/contact",
+  reqBody(["subject", "message"]),
+  async (req, res) => {
+    const subject = String(req.body.subject ?? "").replace(/[\r\n]+/g, " ").trim();
+    const message = String(req.body.message ?? "").trim();
+    if (subject.length < 3 || subject.length > 160 || message.length < 10 || message.length > 4000) {
+      return res.status(400).json({ status: "Invalid message", code: "INVALID_SUPPORT_MESSAGE" });
+    }
+
+    try {
+      const context = await adminDeploymentContext(req.params.id);
+      if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+      const result = await sendDeploymentSupportMail({
+        to: context.deployment.user_email,
+        deployment: context.deployment,
+        subject,
+        message,
+      });
+      await admin.logAdmin(req, "DEPLOYMENT_CUSTOMER_EMAIL", {
+        targetType: "deployment", targetId: req.params.id,
+        detail: { userId: context.userId, subject, delivered: result.delivered },
+      });
+      if (!result.delivered) {
+        return res.status(503).json({ status: "Mail delivery unavailable", code: "MAIL_DELIVERY_UNAVAILABLE" });
+      }
+      res.json({ status: "sent", delivered: true });
+    } catch (error) {
+      console.error(`[admin] teknik destek e-postası gönderilemedi: ${error.message}`);
+      res.status(502).json({ status: "Mail delivery failed", code: "MAIL_DELIVERY_FAILED" });
+    }
+  },
+);
 
 /** Teknik destek için müşteri dağıtımının çalışma kayıtlarını okur. */
   try {
@@ -480,6 +540,7 @@ router.post(
   },
 );
 
+/** Ödenmiş bir faturayı iade edilmiş işaretler. */
   try {
   } catch (error) {
     if (error instanceof IyzicoError) {
@@ -578,74 +639,77 @@ router.post(
   }
 });
 
-  try {
-    const logins = await admin.listLogins({
-      limit: Number(req.query.limit) || 100,
-      offset: Number(req.query.offset) || 0,
-      successOnly: req.query.success === "1",
     });
-    res.json({ status: "ok", logins });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-//
-
-);
-
-        userId,
-        serviceId: req.params.id,
-        deploymentId: req.body.deploymentId ?? null,
-        label: req.body.label ?? null,
-        engine: req.body.engine,
-        host: req.body.host,
-        port: req.body.port,
-        databaseName: req.body.databaseName,
-        username: req.body.username,
-        password: req.body.password,
-      });
-
-      await admin.logAdmin(req, "DATABASE_CONNECTION_CREATE", {
-        targetType: "service",
-        targetId: req.params.id,
-        // Şifre/host BİLEREK kaydedilmiyor — audit log da hassas bağlantı
-        // bilgisini taşımamalı, yalnızca "ne yapıldığı" biliniyor olsun.
-        detail: { connectionId: connection.id, engine: connection.engine },
-      });
-
-      res.status(201).json({ status: "Database connection created", connection });
-    } catch (error) {
-      if (error instanceof DatabaseConnectionError) {
-        return res.status(400).json({ status: error.message, code: error.code });
-      }
-      console.error("[admin] veritabanı bağlantısı oluşturulamadı:", error);
-      res.status(500).json({ status: "Error", error: error.message });
+  try {
     }
-  },
-);
+  } catch (error) {
+  }
+});
 
-router.delete(
-  "/admin/database-connections/:id",
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+  }
+}
+
+  try {
+  } catch (error) {
+  }
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    }
+  } catch (error) {
+  }
+});
+
+  try {
+    }
+  } catch (error) {
+  }
+});
+
+router.post(
   async (req, res) => {
-    try {
-      const ok = await adminDeleteDatabaseConnection(req.params.id);
-      if (!ok) return res.status(404).json({ status: "Not found" });
 
-      await admin.logAdmin(req, "DATABASE_CONNECTION_DELETE", {
-        targetType: "database_connection",
-        targetId: req.params.id,
-      });
-      res.json({ status: "Database connection deleted" });
+    }
+
+    try {
     } catch (error) {
-      console.error("[admin] veritabanı bağlantısı silinemedi:", error);
-      res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
