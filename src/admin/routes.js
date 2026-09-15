@@ -48,14 +48,13 @@ import crypto from "crypto";
   }
 
 
-  }
-
   try {
   } catch (error) {
   }
 });
 
   try {
+
   } catch (error) {
   }
 });
@@ -161,6 +160,7 @@ router.post(
 /**
  */
   try {
+  } catch (error) {
   }
 });
 
@@ -477,8 +477,21 @@ router.post(
     const summary = await runBillingCycle();
     await admin.logAdmin(req, "BILLING_CRON_RUN", { detail: summary });
     res.json({ status: "ok", summary });
-    });
   } catch (error) {
+    console.error("[billing] cron elle tetiklenemedi", error);
+    res.status(500).json({ status: "Error", code: "BILLING_CRON_FAILED" });
+  }
+});
+
+  try {
+    const logins = await admin.listLogins({
+      limit: Number(req.query.limit) || 100,
+      offset: Number(req.query.offset) || 0,
+      successOnly: req.query.success === "1",
+    });
+    res.json({ status: "ok", logins });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
