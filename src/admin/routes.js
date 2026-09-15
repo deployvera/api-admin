@@ -313,6 +313,34 @@ router.post(
   }
 });
 
+/** Teknik destek için müşterinin derleme denemelerini listeler. */
+  try {
+    const userId = await admin.getDeploymentOwner(req.params.id);
+    if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+    await admin.logAdmin(req, "DEPLOYMENT_BUILD_HISTORY_VIEW", {
+      targetType: "deployment", targetId: req.params.id, detail: { userId, count: builds.length },
+    });
+    res.json({ status: "ok", builds });
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+/** Tek denemenin sırları maskelenmiş derleme logunu döndürür. */
+  try {
+    const userId = await admin.getDeploymentOwner(req.params.id);
+    if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+    const build = await getBuild(userId, req.params.id, req.params.buildId);
+    await admin.logAdmin(req, "DEPLOYMENT_BUILD_LOG_VIEW", {
+      targetType: "deployment", targetId: req.params.id,
+      detail: { userId, buildId: build.id },
+    });
+    res.json({ status: "ok", build });
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
 /** Yeniden dağıtım ile başlat/durdur/yeniden başlat işlemleri taze yönetici onayı ister. */
 for (const action of ["deploy", "start", "stop", "restart"]) {
     try {
@@ -452,7 +480,6 @@ router.post(
   },
 );
 
-/** Ödenmiş bir faturayı iade edilmiş işaretler. */
   try {
   } catch (error) {
     if (error instanceof IyzicoError) {
@@ -571,7 +598,10 @@ router.post(
 
 //
 
+);
 
+        userId,
+        serviceId: req.params.id,
         deploymentId: req.body.deploymentId ?? null,
         label: req.body.label ?? null,
         engine: req.body.engine,
