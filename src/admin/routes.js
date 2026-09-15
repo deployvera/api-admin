@@ -324,6 +324,7 @@ import crypto from "crypto";
 /** Fiyat, yayın durumu ve kaynak limitlerini günceller. */
 router.post(
   "/admin/plans/:id",
+  reqBody(["monthlyPrice", "yearlyPrice", "monthlyPriceUsd", "yearlyPriceUsd", "active"]),
   async (req, res) => {
     try {
       const plan = await admin.updatePlan(req.params.id, req.body);
