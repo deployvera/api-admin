@@ -2,134 +2,140 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
 
+}
+
+
+      }
+    }
+
+/**
+ */
 
 
 
+
+  try {
+  }
+
+  }
+
+
+  }
+
+});
+
+});
+
+
+    try {
+    } catch (error) {
+    }
+
+  try {
+      }
+    }
+  }
+});
+
+/**
+ */
+
+
+
+  }
+
+
+
+  try {
+  } catch (error) {
+  }
+
+  }
+});
+
+});
+
+  try {
+  }
+
+
+  }
+
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+
+  try {
+  }
+
+  }
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+  }
+
+});
+
+router.post(
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
+
+
+  }
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+/**
+ */
+
+
+      });
+
+      });
+    }
+
+
+  } catch (error) {
+  }
+});
+
+/**
+ */
+
+
+      }
       }
     }
 
 /**
  */
-
-
-
-
-  try {
-  }
-
-  }
-
-
-  }
-
-});
-
-});
-
-
-
-  }
-
-/**
- */
-  try {
-  } catch (error) {
-  }
-
-  }
-});
-
-});
-
-  }
-
-  try {
-  } catch {
-  }
-
-
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
-  }
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-  try {
-
-
-
-
-  } catch (error) {
-  }
-});
-
-});
-
-  }
-});
-
-
-    });
-  }
-
-  try {
-    }
-    });
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-
-      });
-      });
-      });
-    }
-
-
-
-  } catch (error) {
-  }
-});
-
-/**
- */
-  try {
-
-
-
-      });
-
-      });
-    }
-
-  } catch (error) {
-  }
-});
-
-/**
- */
-
-
-      }
-      }
-    }
-
-/**
     }
 
   try {
@@ -172,8 +178,11 @@ import crypto from "crypto";
 
   try {
 
+});
 
   }
+
+  try {
 });
 
   try {
@@ -184,24 +193,20 @@ import crypto from "crypto";
 });
 
   try {
+
 });
 
+});
+
+  try {
+});
 
   try {
     });
 });
 
   try {
-});
 
-});
-
-  try {
-});
-
-});
-
-  try {
 });
 
   try {
@@ -547,78 +552,70 @@ router.post(
 });
 
   try {
+    const logins = await admin.listLogins({
+      limit: Number(req.query.limit) || 100,
+      offset: Number(req.query.offset) || 0,
+      successOnly: req.query.success === "1",
     });
+    res.json({ status: "ok", logins });
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-  try {
-    }
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
+//
 
 
-  try {
-  } catch (error) {
-  }
-}
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    }
-  } catch (error) {
-  }
-});
-
-
+        deploymentId: req.body.deploymentId ?? null,
+        label: req.body.label ?? null,
+        engine: req.body.engine,
+        host: req.body.host,
+        port: req.body.port,
+        databaseName: req.body.databaseName,
+        username: req.body.username,
+        password: req.body.password,
       });
-    }
 
-router.post(
-  async (req, res) => {
+      await admin.logAdmin(req, "DATABASE_CONNECTION_CREATE", {
+        targetType: "service",
+        targetId: req.params.id,
+        // Şifre/host BİLEREK kaydedilmiyor — audit log da hassas bağlantı
+        // bilgisini taşımamalı, yalnızca "ne yapıldığı" biliniyor olsun.
+        detail: { connectionId: connection.id, engine: connection.engine },
+      });
 
-    }
-
-    try {
+      res.status(201).json({ status: "Database connection created", connection });
     } catch (error) {
+      if (error instanceof DatabaseConnectionError) {
+        return res.status(400).json({ status: error.message, code: error.code });
+      }
+      console.error("[admin] veritabanı bağlantısı oluşturulamadı:", error);
+      res.status(500).json({ status: "Error", error: error.message });
+    }
+  },
+);
+
+router.delete(
+  "/admin/database-connections/:id",
+  async (req, res) => {
+    try {
+      const ok = await adminDeleteDatabaseConnection(req.params.id);
+      if (!ok) return res.status(404).json({ status: "Not found" });
+
+      await admin.logAdmin(req, "DATABASE_CONNECTION_DELETE", {
+        targetType: "database_connection",
+        targetId: req.params.id,
+      });
+      res.json({ status: "Database connection deleted" });
+    } catch (error) {
+      console.error("[admin] veritabanı bağlantısı silinemedi:", error);
+      res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
