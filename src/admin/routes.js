@@ -253,6 +253,10 @@ async function adminDeploymentContext(deploymentId) {
   };
 }
 
+/**
+ * Tek dağıtımın yönetici operasyon ekranı.
+ *
+ */
   try {
     const context = await adminDeploymentContext(req.params.id);
     if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
@@ -594,8 +598,6 @@ router.post(
 
     }
 
-      const connection = await adminCreateDatabaseConnection({
-        userId,
         serviceId: req.params.id,
         deploymentId: req.body.deploymentId ?? null,
         label: req.body.label ?? null,
