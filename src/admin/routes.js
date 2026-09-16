@@ -96,7 +96,6 @@ import crypto from "crypto";
 });
 
   try {
-  } catch (error) {
   }
 });
 
@@ -116,6 +115,8 @@ import crypto from "crypto";
   }
 });
 
+/**
+ */
   try {
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
@@ -189,6 +190,7 @@ router.post(
 
 /**
  */
+  const mode = req.body?.mode === "temp" ? "temp" : "link";
 
   try {
     const user = await admin.getUser(req.params.id);
@@ -598,7 +600,6 @@ router.post(
 
     }
 
-        serviceId: req.params.id,
         deploymentId: req.body.deploymentId ?? null,
         label: req.body.label ?? null,
         engine: req.body.engine,
