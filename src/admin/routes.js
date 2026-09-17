@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
 
-}
+
 
 
       }
@@ -21,9 +21,9 @@ import crypto from "crypto";
 
 
   }
-
 });
 
+});
 });
 
 
@@ -40,10 +40,7 @@ import crypto from "crypto";
 /**
  */
 
-
-
   }
-
 
 
   try {
@@ -55,19 +52,7 @@ import crypto from "crypto";
 
 });
 
-  try {
   }
-
-
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
 
   try {
   }
@@ -79,32 +64,61 @@ import crypto from "crypto";
   }
 });
 
+
+  try {
+  }
+
+
   try {
   } catch (error) {
   }
 });
 
+
+
+  try {
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
   }
 });
 
   try {
     }
     });
-    });
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
+  } catch (error) {
   }
 });
 
-      });
-      });
-        });
+router.post(
+  async (req, res) => {
+    try {
       }
-      ]);
     }
+  },
+);
 
 /**
  */
@@ -115,8 +129,6 @@ import crypto from "crypto";
   }
 });
 
-/**
- */
   try {
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
@@ -126,7 +138,6 @@ import crypto from "crypto";
 /**
  */
   try {
-    });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
@@ -190,14 +201,6 @@ router.post(
 
 /**
  */
-  const mode = req.body?.mode === "temp" ? "temp" : "link";
-
-  try {
-    const user = await admin.getUser(req.params.id);
-    if (!user) return res.status(404).json({ status: "User not found" });
-
-    if (mode === "temp") {
-      const { tempPassword } = await assignTempPassword(user.id);
       await admin.logAdmin(req, "PASSWORD_RESET", {
         targetType: "user",
         targetId: user.id,
@@ -232,6 +235,7 @@ router.post(
   }
 });
 
+/** Tüm dağıtımlar; ?live=1 yalnızca yayında olanlar. */
   try {
       liveOnly: req.query.live === "1",
     });
@@ -600,6 +604,14 @@ router.post(
 
     }
 
+      const userId = await adminGetServiceOwner(req.params.id);
+      if (!userId) {
+        return res.status(404).json({ status: "Service not found", code: "SERVICE_NOT_FOUND" });
+      }
+
+      const connection = await adminCreateDatabaseConnection({
+        userId,
+        serviceId: req.params.id,
         deploymentId: req.body.deploymentId ?? null,
         label: req.body.label ?? null,
         engine: req.body.engine,
