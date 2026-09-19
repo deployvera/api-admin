@@ -46,7 +46,19 @@ import crypto from "crypto";
   }
 
 
+
+  try {
   }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+});
 
   try {
   } catch (error) {
@@ -54,21 +66,8 @@ import crypto from "crypto";
 });
 
   try {
-  } catch (error) {
-  }
-});
-
-});
-
-  }
-});
-
-  try {
-  }
-});
 
 
-  try {
   } catch (error) {
   }
 });
@@ -168,7 +167,6 @@ router.post(
 });
 
 /**
- */
   try {
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
@@ -324,6 +322,10 @@ async function adminDeploymentContext(deploymentId) {
     tickets: workspace.tickets.filter((item) => item.deployment_id === deploymentId),
   };
 }
+
+/**
+ * Tek dağıtımın yönetici operasyon ekranı.
+ *
  */
   try {
     const context = await adminDeploymentContext(req.params.id);
@@ -372,22 +374,14 @@ router.post(
   },
 );
 
-/** Teknik destek için müşteri dağıtımının çalışma kayıtlarını okur. */
   try {
     const userId = await admin.getDeploymentOwner(req.params.id);
     if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
-    const lines = Math.min(Number(req.query.lines) || 300, 1000);
-    const logs = await deploymentLogs(userId, req.params.id, lines);
-    await admin.logAdmin(req, "DEPLOYMENT_LOG_VIEW", {
-      targetType: "deployment", targetId: req.params.id, detail: { userId, lines },
-    });
-    res.json({ status: "ok", logs });
   } catch (error) {
     deployErrorResponse(res, error);
   }
 });
 
-/** Teknik destek için müşterinin derleme denemelerini listeler. */
   try {
     const userId = await admin.getDeploymentOwner(req.params.id);
     if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
@@ -512,7 +506,6 @@ router.post(
   try {
     const invoice = await admin.cancelInvoice(req.params.id);
     await admin.logAdmin(req, "INVOICE_CANCEL", { targetType: "invoice", targetId: req.params.id });
-    res.json({ status: "Invoice cancelled", invoice });
   } catch (error) {
   }
 });
@@ -520,7 +513,6 @@ router.post(
 
   try {
 });
-
 
   try {
   } catch (error) {
@@ -541,7 +533,6 @@ router.post(
   } catch (error) {
   }
 });
-
 
 });
 
@@ -596,24 +587,17 @@ router.post(
 
 });
 });
-});
 
   try {
   } catch (error) {
   }
 });
 
-
   }
 
   try {
   } catch (error) {
   }
-
-  try {
-  } catch (error) {
-  }
-});
 
   try {
   } catch (error) {
@@ -625,6 +609,10 @@ router.post(
   }
 });
 
+  try {
+  } catch (error) {
+  }
+});
 
   async (req, res) => {
     try {
@@ -634,7 +622,6 @@ router.post(
 );
 
 router.post(
-  async (req, res) => {
     try {
       });
     } catch (error) {
