@@ -57,19 +57,6 @@ import crypto from "crypto";
   }
 });
 
-  try {
-  } catch (error) {
-  }
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  }
 });
 
 });
@@ -77,6 +64,10 @@ import crypto from "crypto";
   try {
   } catch (error) {
   }
+});
+
+  try {
+
 });
 
   try {
@@ -94,6 +85,12 @@ import crypto from "crypto";
   }
 });
 
+  try {
+  } catch (error) {
+  }
+});
+
+    }
   });
 }
 
@@ -101,6 +98,7 @@ import crypto from "crypto";
   } catch (error) {
   }
 });
+
 
   try {
   } catch (error) {
@@ -136,7 +134,6 @@ import crypto from "crypto";
 });
 
   try {
-    }
     });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
@@ -281,6 +278,13 @@ router.post(
       return res.json({ status: "Temporary password created", tempPassword });
     }
 
+    await requestReset(user.email, { ip: clientIp(req) });
+    await admin.logAdmin(req, "PASSWORD_RESET", {
+      targetType: "user",
+      targetId: user.id,
+      detail: { mode: "link" },
+    });
+    res.json({ status: "Reset link sent" });
   }
 });
 
@@ -514,6 +518,7 @@ router.post(
   async (req, res) => {
     try {
       const reference = String(req.body.reference ?? "").trim();
+      }
 
 });
 
@@ -547,6 +552,7 @@ router.post(
   }
 });
 
+  try {
   } catch (error) {
   }
 });
