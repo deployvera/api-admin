@@ -68,6 +68,7 @@ import crypto from "crypto";
 
   try {
 
+});
 
   try {
   } catch (error) {
@@ -132,7 +133,6 @@ import crypto from "crypto";
 });
 
   try {
-    }
     });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
@@ -278,6 +278,10 @@ router.post(
     }
 
     await requestReset(user.email, { ip: clientIp(req) });
+    await admin.logAdmin(req, "PASSWORD_RESET", {
+      targetType: "user",
+      targetId: user.id,
+      detail: { mode: "link" },
   }
 });
 
