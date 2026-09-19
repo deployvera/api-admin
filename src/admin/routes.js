@@ -46,9 +46,10 @@ import crypto from "crypto";
   }
 
 
+  }
 
   try {
-    }
+  } catch (error) {
   }
 });
 
@@ -59,16 +60,13 @@ import crypto from "crypto";
 
 });
 
-});
-
-  try {
-  } catch (error) {
   }
 });
 
   try {
-
+  }
 });
+
 
   try {
   } catch (error) {
@@ -98,6 +96,7 @@ import crypto from "crypto";
   } catch (error) {
   }
 });
+
 
   try {
   } catch (error) {
@@ -282,10 +281,24 @@ router.post(
       targetType: "user",
       targetId: user.id,
       detail: { mode: "link" },
+    });
+    res.json({ status: "Reset link sent" });
+  } catch (error) {
+    console.error("[admin] şifre sıfırlanamadı:", error);
+    res.status(500).json({ status: "Error" });
   }
 });
 
   try {
+    const services = await admin.listServices({
+      limit: Number(req.query.limit) || 100,
+      offset: Number(req.query.offset) || 0,
+      status: req.query.status || null,
+    });
+    res.json({ status: "ok", services });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
 });
 
 /** Tüm dağıtımlar; ?live=1 yalnızca yayında olanlar. */
@@ -311,10 +324,6 @@ async function adminDeploymentContext(deploymentId) {
     tickets: workspace.tickets.filter((item) => item.deployment_id === deploymentId),
   };
 }
-
-/**
- * Tek dağıtımın yönetici operasyon ekranı.
- *
  */
   try {
     const context = await adminDeploymentContext(req.params.id);
@@ -505,18 +514,11 @@ router.post(
     await admin.logAdmin(req, "INVOICE_CANCEL", { targetType: "invoice", targetId: req.params.id });
     res.json({ status: "Invoice cancelled", invoice });
   } catch (error) {
-    res.status(400).json({ status: "Error", error: error.message });
   }
 });
 
-/** Banka hareketi yönetici tarafından görüldükten sonra faturayı kapatır. */
-router.post(
-  "/admin/invoices/:id/approve-transfer",
-  async (req, res) => {
-    try {
-      const reference = String(req.body.reference ?? "").trim();
-      }
 
+  try {
 });
 
 
@@ -543,10 +545,9 @@ router.post(
 
 });
 
-
-  try {
-  } catch (error) {
-  }
+/**
+ *
+ */
 });
 
   try {
@@ -555,17 +556,6 @@ router.post(
 });
 
   try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    }
   } catch (error) {
   }
 });
@@ -586,29 +576,11 @@ router.post(
   }
 });
 
+  }
   try {
   } catch (error) {
   }
 });
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-    try {
-    } catch (error) {
-    }
-  });
-}
-
-  }
-
-  try {
-  } catch (error) {
-  }
 
   try {
   } catch (error) {
@@ -616,7 +588,34 @@ router.post(
 });
 
   try {
-    });
+  } catch (error) {
+  }
+});
+
+
+
+});
+});
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+  }
+
+  try {
+  } catch (error) {
+  }
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
   } catch (error) {
   }
 });
