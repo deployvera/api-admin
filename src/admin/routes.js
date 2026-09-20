@@ -1,90 +1,70 @@
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
-//
+
+}
 
 
 /**
  *
  */
+  async (req, res) => {
+    try {
 
-
-  try {
-  }
-
-
-
-  }
-
-});
-
-  }
-
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  }
-});
-});
-
-
-
-  try {
-      }
+    } catch (error) {
     }
-  }
-});
+  },
+);
 
   try {
   } catch (error) {
   }
 });
 
-  try {
-  } catch (error) {
+
+
+
+
+});
+
+
+
+
+
   }
-});
-
-});
-
-  }
-});
-
-  try {
-  }
-});
 
 
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-    }
   });
-}
+
+
+  try {
+  } catch (error) {
+  }
+
+  }
+});
+
+});
+
+  }
+
+  try {
+  } catch {
+  }
+
+
+  }
+
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+  try {
+  }
+
 
   try {
   } catch (error) {
@@ -93,22 +73,9 @@ import crypto from "crypto";
 
 
   try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-
-});
-
-
-  try {
-  } catch (error) {
-  }
 });
 
   try {
-    res.json({
     });
   } catch (error) {
   }
@@ -116,370 +83,116 @@ import crypto from "crypto";
 
   try {
   } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    const users = await admin.listUsers({
-      limit: Math.min(Number(req.query.limit) || 50, 200),
-      offset: Number(req.query.offset) || 0,
-      search: req.query.q ? String(req.query.q).slice(0, 100) : null,
-    });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
 /**
- * Tek kullanıcının operasyon profili. Kimlik/vergi numarası bu rutin
- * yanıtta çözülmez veya tarayıcıya gönderilmez.
  */
   try {
-    const user = await admin.getUser(req.params.id);
-    if (!user) return res.status(404).json({ status: "User not found" });
-
-    await admin.logAdmin(req, "USER_VIEW", { targetType: "user", targetId: user.id });
-    res.json({ status: "ok", user });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-/**
- * Şifreli kimlik/vergi bilgisini yalnız doğrulanmış bir resmi talep veya
- * hukuki yükümlülük için, yeniden doğrulama ve zorunlu referansla çözer.
- * Hassas değer denetim kaydına asla yazılmaz.
- */
-router.post(
-  "/admin/users/:id/identity-disclosure",
-  reqBody(["legalReference"]),
-  async (req, res) => {
-    try {
-      const legalReference = String(req.body.legalReference || "").trim().slice(0, 500);
-      if (legalReference.length < 10) {
-        return res.status(400).json({
-          status: "A specific legal request reference is required",
-          code: "LEGAL_REFERENCE_REQUIRED",
-        });
-      }
-
-      const user = await admin.getUser(req.params.id, { includeSensitiveIdentity: true });
-      if (!user) return res.status(404).json({ status: "User not found" });
-
-      await admin.logAdmin(req, "IDENTITY_DISCLOSURE", {
-        targetType: "user",
-        targetId: user.id,
-        detail: { legalReference },
-      });
-
-      res.json({
-        status: "ok",
-        identity: {
-          type: isTurkeyCountry(user.country) ? "TCKN" : "IDENTITY_OR_TAX_ID",
-          value: user.social_security_number,
-        },
-      });
-    } catch (error) {
-      res.status(500).json({ status: "Error", error: error.message });
-    }
-  },
-);
-
-/** Müşterinin hizmet, dağıtım, ödeme ve erişim geçmişini tek ekranda toplar. */
-  try {
-    const user = await admin.getUser(req.params.id);
-    if (!user) return res.status(404).json({ status: "User not found" });
-
-    await admin.logAdmin(req, "USER_WORKSPACE_VIEW", { targetType: "user", targetId: user.id });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  const status = String(req.body.status).toUpperCase();
-
-  try {
-    // Yönetici kendi hesabını askıya alıp kendini kilitlemesin.
-    if (req.params.id === req.admin.id && status !== "ACTIVE") {
-      return res.status(400).json({
-        status: "You cannot suspend your own account",
-        code: "SELF_SUSPEND",
-      });
-    }
-
-    const ok = await admin.setUserStatus(req.params.id, status);
-    if (!ok) return res.status(404).json({ status: "User not found" });
-
-    await admin.logAdmin(req, "USER_STATUS", {
-      targetType: "user",
-      targetId: req.params.id,
     });
   } catch (error) {
-    res.status(400).json({ status: "Error", error: error.message });
   }
-});
-
-/**
- * Yöneticiden şifre sıfırlama — iki yol:
- *   `link`  : kullanıcıya standart sıfırlama bağlantısı gider (önerilen;
- *             hiçbir yerde düz metin şifre durmaz)
- *   `temp`  : geçici şifre atanır, YALNIZCA yöneticiye bir kez gösterilir,
- *             kullanıcı ilk girişte değiştirmek zorunda kalır
- *
- * İkisinde de kullanıcının tüm oturumları düşüyor ve kendisine bildirim
- * e-postası gidiyor.
- */
-  const mode = req.body?.mode === "temp" ? "temp" : "link";
 
   try {
-    const user = await admin.getUser(req.params.id);
-    if (!user) return res.status(404).json({ status: "User not found" });
-
-    if (mode === "temp") {
-      const { tempPassword } = await assignTempPassword(user.id);
-      await admin.logAdmin(req, "PASSWORD_RESET", {
-        targetType: "user",
-        targetId: user.id,
-        detail: { mode: "temp" },
-      });
-      // Geçici şifre yalnızca bu yanıtta; hiçbir yere kaydedilmiyor.
-      return res.json({ status: "Temporary password created", tempPassword });
-    }
-
-    await requestReset(user.email, { ip: clientIp(req) });
-    await admin.logAdmin(req, "PASSWORD_RESET", {
-      targetType: "user",
-      targetId: user.id,
-      detail: { mode: "link" },
-    });
-    res.json({ status: "Reset link sent" });
-  } catch (error) {
-    console.error("[admin] şifre sıfırlanamadı:", error);
-    res.status(500).json({ status: "Error" });
   }
 });
 
   try {
-    const services = await admin.listServices({
-      limit: Number(req.query.limit) || 100,
-      offset: Number(req.query.offset) || 0,
-      status: req.query.status || null,
-    });
-    res.json({ status: "ok", services });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
 });
 
   try {
-      liveOnly: req.query.live === "1",
-    });
-    res.json({ status: "ok", deployments });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-async function adminDeploymentContext(deploymentId) {
-  const userId = await admin.getDeploymentOwner(deploymentId);
-  if (!userId) return null;
-  const workspace = await admin.getUserWorkspace(userId);
-  const deployment = workspace.deployments.find((item) => item.id === deploymentId);
-  if (!deployment) return null;
-  return {
-    userId,
-    deployment,
-    service: workspace.services.find((item) => item.id === deployment.service_id) ?? null,
-    tickets: workspace.tickets.filter((item) => item.deployment_id === deploymentId),
-  };
-}
-
-/**
- * Tek dağıtımın yönetici operasyon ekranı.
  *
  */
   try {
-    const context = await adminDeploymentContext(req.params.id);
-    if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
-    await admin.logAdmin(req, "DEPLOYMENT_DETAIL_VIEW", {
-      targetType: "deployment", targetId: req.params.id, detail: { userId: context.userId },
     });
-    res.json({ status: "ok", ...context });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-/** Teknik destek mesajı; içerik HTML olarak yorumlanmaz ve denetim kaydı tutulur. */
 router.post(
-  "/admin/deployments/:id/contact",
-  reqBody(["subject", "message"]),
   async (req, res) => {
-    const subject = String(req.body.subject ?? "").replace(/[\r\n]+/g, " ").trim();
-    const message = String(req.body.message ?? "").trim();
-    if (subject.length < 3 || subject.length > 160 || message.length < 10 || message.length > 4000) {
-      return res.status(400).json({ status: "Invalid message", code: "INVALID_SUPPORT_MESSAGE" });
     }
 
     try {
-      const context = await adminDeploymentContext(req.params.id);
-      if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
-      const result = await sendDeploymentSupportMail({
-        to: context.deployment.user_email,
-        deployment: context.deployment,
-        subject,
-        message,
-      });
-      await admin.logAdmin(req, "DEPLOYMENT_CUSTOMER_EMAIL", {
-        targetType: "deployment", targetId: req.params.id,
-        detail: { userId: context.userId, subject, delivered: result.delivered },
-      });
-      if (!result.delivered) {
-        return res.status(503).json({ status: "Mail delivery unavailable", code: "MAIL_DELIVERY_UNAVAILABLE" });
-      }
-      res.json({ status: "sent", delivered: true });
     } catch (error) {
-      console.error(`[admin] teknik destek e-postası gönderilemedi: ${error.message}`);
-      res.status(502).json({ status: "Mail delivery failed", code: "MAIL_DELIVERY_FAILED" });
     }
   },
 );
 
-/** Teknik destek için müşteri dağıtımının çalışma kayıtlarını okur. */
+  }
+
+  }
+
   try {
-    const userId = await admin.getDeploymentOwner(req.params.id);
-    if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
-    const lines = Math.min(Number(req.query.lines) || 300, 1000);
-    const logs = await deploymentLogs(userId, req.params.id, lines);
-    await admin.logAdmin(req, "DEPLOYMENT_LOG_VIEW", {
-      targetType: "deployment", targetId: req.params.id, detail: { userId, lines },
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
     });
-    res.json({ status: "ok", logs });
   } catch (error) {
-    deployErrorResponse(res, error);
   }
 });
 
-/** Teknik destek için müşterinin derleme denemelerini listeler. */
   try {
-    const userId = await admin.getDeploymentOwner(req.params.id);
-    if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
-    await admin.logAdmin(req, "DEPLOYMENT_BUILD_HISTORY_VIEW", {
-      targetType: "deployment", targetId: req.params.id, detail: { userId, count: builds.length },
     });
-    res.json({ status: "ok", builds });
-
-/** Yeniden dağıtım ile başlat/durdur/yeniden başlat işlemleri taze yönetici onayı ister. */
-for (const action of ["deploy", "start", "stop", "restart"]) {
-    try {
-      const userId = await admin.getDeploymentOwner(req.params.id);
-      if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
-      const deployment = action === "deploy"
-        ? await runDeploy(userId, req.params.id, { force: req.body?.force === true })
-      await admin.logAdmin(req, `DEPLOYMENT_${action.toUpperCase()}`, {
-        targetType: "deployment", targetId: req.params.id, detail: { userId },
-      });
-      res.json({ status: `Deployment ${action}`, deployment });
-    } catch (error) {
-      deployErrorResponse(res, error);
-    }
-  });
-}
-
-/** Tüm faturalar — hangi müşteri ne almış, ödedi mi. */
-  try {
-    const invoices = await admin.listInvoices({
-      limit: Number(req.query.limit) || 100,
-      offset: Number(req.query.offset) || 0,
-      status: req.query.status || null,
-    });
-    res.json({ status: "ok", invoices });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-/** Aylık ciro dökümü. */
+});
+
   try {
-    res.json({ status: "ok", months: await admin.revenueMonths(Number(req.query.months) || 12) });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-/** Paketleri (aktif olmayanlar dahil) listeler — yönetim ekranı için. */
   try {
-    res.json({ status: "ok", plans: await admin.listPlansAll() });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-/** Fiyat, yayın durumu ve kaynak limitlerini günceller. */
-router.post(
-  "/admin/plans/:id",
-  reqBody(["monthlyPrice", "yearlyPrice", "monthlyPriceUsd", "yearlyPriceUsd", "active"]),
   async (req, res) => {
     try {
-      const plan = await admin.updatePlan(req.params.id, req.body);
-      await admin.logAdmin(req, "PLAN_UPDATE", { targetType: "plan", targetId: req.params.id, detail: req.body });
-      res.json({ status: "Plan updated", plan });
     } catch (error) {
-      res.status(400).json({ status: "Error", error: error.message });
     }
   },
 );
 
-/**
- * Bir müşterinin hizmetini askıya alır / yeniden açar / kapatır.
- *
- * Askıya alınan bir konteyner hizmetinin çalışan dağıtımları varsa, en
- * iyi çaba ile durduruluyor: müşteri askıdayken hizmeti kullanmaya devam
- * edemesin. Coolify'a ulaşılamazsa işlem yine de tamamlanır — durum
- * değişikliği veritabanında kalıcı olmalı, dış servisin o an ayakta
- * olmasına bağlı olmamalı.
- */
-router.post(
-  "/admin/services/:id/status",
-  reqBody(["status"]),
   async (req, res) => {
-    const status = String(req.body.status).toUpperCase();
     try {
-      const service = await admin.setServiceStatus(req.params.id, status);
-
-      if (status === "SUSPENDED" || status === "TERMINATED") {
-        await Promise.all([
-          stopAllForService(service.user_id, service.id),
-          stopAllManagedDatabasesForService(service.user_id, service.id),
-        ]);
-      }
-
-      await admin.logAdmin(req, "SERVICE_STATUS", {
-        targetType: "service",
-        targetId: req.params.id,
-        detail: { status, userId: service.user_id },
-      });
-      res.json({ status: "Service status updated", service });
     } catch (error) {
-      res.status(400).json({ status: "Error", error: error.message });
     }
   },
 );
 
-/** Ödenmemiş, hatalı kesilmiş bir faturayı iptal eder. */
+router.post(
+  async (req, res) => {
+    try {
+      });
+    } catch (error) {
+    }
+  },
+);
+
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
+
   try {
-    const invoice = await admin.cancelInvoice(req.params.id);
-    await admin.logAdmin(req, "INVOICE_CANCEL", { targetType: "invoice", targetId: req.params.id });
   } catch (error) {
   }
 });
