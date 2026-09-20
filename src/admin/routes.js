@@ -1,53 +1,49 @@
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
-
-}
+//
 
 
 /**
  *
  */
-  async (req, res) => {
-    try {
 
-    } catch (error) {
+
+  try {
+  }
+
+
+
+  }
+
+});
+
+  }
+
+});
+
+
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+  }
+});
+});
+
+
+
+  try {
+      }
     }
-  },
-);
+  }
+});
 
   try {
   } catch (error) {
-  }
-});
-
-
-
-
-});
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  }
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  }
-
-
-
-  try {
   }
 });
 
@@ -58,16 +54,15 @@ import crypto from "crypto";
 
 });
 
-});
-
-  try {
-  } catch (error) {
   }
 });
 
   try {
+  }
+});
 
 
+  try {
   } catch (error) {
   }
 });
@@ -103,9 +98,18 @@ import crypto from "crypto";
   }
 });
 
+
+});
+
+
+  try {
+  } catch (error) {
+  }
 });
 
   try {
+    res.json({
+    });
   } catch (error) {
   }
 });
@@ -126,48 +130,26 @@ import crypto from "crypto";
 });
 
   try {
-  } catch (error) {
-  }
-});
-
-  try {
+    const users = await admin.listUsers({
+      limit: Math.min(Number(req.query.limit) || 50, 200),
+      offset: Number(req.query.offset) || 0,
+      search: req.query.q ? String(req.query.q).slice(0, 100) : null,
     });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-  try {
-  } catch (error) {
-  }
-});
-
-router.post(
-  async (req, res) => {
-    try {
-    } catch (error) {
-      }
-    }
-  },
-);
-
 /**
+ * Tek kullanıcının operasyon profili. Kimlik/vergi numarası bu rutin
+ * yanıtta çözülmez veya tarayıcıya gönderilmez.
  */
   try {
+    const user = await admin.getUser(req.params.id);
+    if (!user) return res.status(404).json({ status: "User not found" });
 
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-/**
-  try {
+    await admin.logAdmin(req, "USER_VIEW", { targetType: "user", targetId: user.id });
+    res.json({ status: "ok", user });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
@@ -299,7 +281,6 @@ router.post(
   }
 });
 
-/** Tüm dağıtımlar; ?live=1 yalnızca yayında olanlar. */
   try {
       liveOnly: req.query.live === "1",
     });
@@ -374,14 +355,22 @@ router.post(
   },
 );
 
+/** Teknik destek için müşteri dağıtımının çalışma kayıtlarını okur. */
   try {
     const userId = await admin.getDeploymentOwner(req.params.id);
     if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+    const lines = Math.min(Number(req.query.lines) || 300, 1000);
+    const logs = await deploymentLogs(userId, req.params.id, lines);
+    await admin.logAdmin(req, "DEPLOYMENT_LOG_VIEW", {
+      targetType: "deployment", targetId: req.params.id, detail: { userId, lines },
+    });
+    res.json({ status: "ok", logs });
   } catch (error) {
     deployErrorResponse(res, error);
   }
 });
 
+/** Teknik destek için müşterinin derleme denemelerini listeler. */
   try {
     const userId = await admin.getDeploymentOwner(req.params.id);
     if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
@@ -389,25 +378,6 @@ router.post(
       targetType: "deployment", targetId: req.params.id, detail: { userId, count: builds.length },
     });
     res.json({ status: "ok", builds });
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-/** Tek denemenin sırları maskelenmiş derleme logunu döndürür. */
-  try {
-    const userId = await admin.getDeploymentOwner(req.params.id);
-    if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
-    const build = await getBuild(userId, req.params.id, req.params.buildId);
-    await admin.logAdmin(req, "DEPLOYMENT_BUILD_LOG_VIEW", {
-      targetType: "deployment", targetId: req.params.id,
-      detail: { userId, buildId: build.id },
-    });
-    res.json({ status: "ok", build });
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
 
 /** Yeniden dağıtım ile başlat/durdur/yeniden başlat işlemleri taze yönetici onayı ister. */
 for (const action of ["deploy", "start", "stop", "restart"]) {
@@ -488,6 +458,10 @@ router.post(
       const service = await admin.setServiceStatus(req.params.id, status);
 
       if (status === "SUSPENDED" || status === "TERMINATED") {
+        await Promise.all([
+          stopAllForService(service.user_id, service.id),
+          stopAllManagedDatabasesForService(service.user_id, service.id),
+        ]);
       }
 
       await admin.logAdmin(req, "SERVICE_STATUS", {
