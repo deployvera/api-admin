@@ -3,22 +3,23 @@ import crypto from "crypto";
 
 //
 
+
 /**
  *
  */
 
-/**
- */
+
+  try {
+  }
 
 
 
   }
 
-
-  }
 });
 
   }
+
 });
 
 
@@ -30,6 +31,7 @@ import crypto from "crypto";
 });
 
   }
+});
 });
 
 
@@ -58,11 +60,8 @@ import crypto from "crypto";
 });
 
   try {
-  }
-});
 
 
-  try {
   } catch (error) {
   }
 });
@@ -91,10 +90,10 @@ import crypto from "crypto";
   }
 });
 
+    }
 
   try {
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -119,9 +118,6 @@ import crypto from "crypto";
   }
 });
 
-  try {
-  } catch (error) {
-  }
 });
 
   try {
@@ -444,6 +440,14 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
   }
 });
 
+/** Fiyat, yayın durumu ve kaynak limitlerini günceller. */
+router.post(
+  "/admin/plans/:id",
+  reqBody(["monthlyPrice", "yearlyPrice", "monthlyPriceUsd", "yearlyPriceUsd", "active"]),
+  async (req, res) => {
+    try {
+      const plan = await admin.updatePlan(req.params.id, req.body);
+      await admin.logAdmin(req, "PLAN_UPDATE", { targetType: "plan", targetId: req.params.id, detail: req.body });
     } catch (error) {
       res.status(400).json({ status: "Error", error: error.message });
     }
@@ -564,9 +568,13 @@ router.post(
   }
 });
 
-  try {
-  } catch (error) {
-  }
+
+});
+
+
+/**
+ *
+ */
 });
 
   try {
@@ -585,11 +593,16 @@ router.post(
 });
 
   try {
-    }
   } catch (error) {
   }
 });
 
+  try {
+  } catch (error) {
+  }
+});
+
+  }
   try {
   } catch (error) {
   }
@@ -601,28 +614,19 @@ router.post(
 });
 
   try {
-    });
   } catch (error) {
   }
+});
+
+
+
+});
 });
 
   try {
   } catch (error) {
   }
 });
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-    try {
-    } catch (error) {
-    }
-  });
-}
 
   }
 
