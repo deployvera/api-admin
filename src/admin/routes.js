@@ -1,27 +1,47 @@
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
+//
 
+/**
+ *
+ */
+
+/**
+ */
+
+
+
+  try {
+  }
+
+});
+
+  }
+});
+});
+
+
+    try {
     } catch (error) {
     }
-  },
-);
-
-/**
- */
-  try {
-    });
-  } catch (error) {
-  }
-});
 
   try {
-
-
+      }
     }
+  } catch (error) {
   }
 });
 
+
+
+
+});
+
+
+  try {
+  } catch (error) {
+  }
 });
 
   try {
@@ -32,184 +52,145 @@ import crypto from "crypto";
   }
 });
 
+  try {
+  }
+
 
   try {
   } catch (error) {
   }
 });
 
-});
-});
-
-
-
-    }
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  }
-});
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-    }
-
-/**
- */
-  try {
-  } catch (error) {
-  }
-});
-
-    }
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-});
-
-
-  try {
-  } catch (error) {
-  }
-
-  try {
-    res.json({
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    const users = await admin.listUsers({
-      limit: Math.min(Number(req.query.limit) || 50, 200),
-      offset: Number(req.query.offset) || 0,
-      search: req.query.q ? String(req.query.q).slice(0, 100) : null,
-    });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-/**
- * Tek kullanıcının operasyon profili. Kimlik/vergi numarası bu rutin
- * yanıtta çözülmez veya tarayıcıya gönderilmez.
- */
-  try {
-    const user = await admin.getUser(req.params.id);
-    if (!user) return res.status(404).json({ status: "User not found" });
-
-    await admin.logAdmin(req, "USER_VIEW", { targetType: "user", targetId: user.id });
-    res.json({ status: "ok", user });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-/**
- * Şifreli kimlik/vergi bilgisini yalnız doğrulanmış bir resmi talep veya
- * hukuki yükümlülük için, yeniden doğrulama ve zorunlu referansla çözer.
- * Hassas değer denetim kaydına asla yazılmaz.
- */
-router.post(
-  "/admin/users/:id/identity-disclosure",
-  admin.requireAdminActionReauth,
-  reqBody(["legalReference"]),
   async (req, res) => {
     try {
-      const legalReference = String(req.body.legalReference || "").trim().slice(0, 500);
-      if (legalReference.length < 10) {
-        return res.status(400).json({
-          status: "A specific legal request reference is required",
-          code: "LEGAL_REFERENCE_REQUIRED",
-        });
+    } catch (error) {
+    }
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+
+});
+
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+      ]);
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    }
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+    }
+
+  try {
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+/**
+ */
+  try {
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+router.post(
+  async (req, res) => {
+    try {
       }
 
-      const user = await admin.getUser(req.params.id, { includeSensitiveIdentity: true });
-      if (!user) return res.status(404).json({ status: "User not found" });
 
-      await admin.logAdmin(req, "IDENTITY_DISCLOSURE", {
-        targetType: "user",
-        targetId: user.id,
-        detail: { legalReference },
-      });
-
-      res.json({
-        status: "ok",
-        identity: {
-          type: isTurkeyCountry(user.country) ? "TCKN" : "IDENTITY_OR_TAX_ID",
-          value: user.social_security_number,
-        },
-      });
     } catch (error) {
-      res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
 
-/** Müşterinin hizmet, dağıtım, ödeme ve erişim geçmişini tek ekranda toplar. */
   try {
-    const user = await admin.getUser(req.params.id);
-    if (!user) return res.status(404).json({ status: "User not found" });
 
-    await admin.logAdmin(req, "USER_WORKSPACE_VIEW", { targetType: "user", targetId: user.id });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+/**
+ */
+router.post(
+  async (req, res) => {
+    try {
+
+    } catch (error) {
+    }
+  },
+);
+
+
+    }
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+  try {
+  } catch (error) {
+  }
+});
+
+router.post(
+  admin.requireAdminActionReauth,
+  async (req, res) => {
+    try {
+      });
+    } catch (error) {
+    }
+  },
+);
+
+  try {
+
+  } catch (error) {
   }
 });
 
@@ -472,6 +453,8 @@ router.post(
   async (req, res) => {
     try {
       const plan = await admin.updatePlan(req.params.id, req.body);
+      await admin.logAdmin(req, "PLAN_UPDATE", { targetType: "plan", targetId: req.params.id, detail: req.body });
+      res.json({ status: "Plan updated", plan });
     } catch (error) {
       res.status(400).json({ status: "Error", error: error.message });
     }
@@ -574,139 +557,108 @@ router.post(
   },
 );
 
-/**
- */
+/** Ödenmiş bir faturayı iade edilmiş işaretler. */
+router.post("/admin/invoices/:id/refund", admin.requireAdminActionReauth, async (req, res) => {
   try {
   } catch (error) {
+    if (error instanceof IyzicoError) {
+      console.error("[iyzico] iade başarısız:", error.message);
+      return res.status(502).json({ status: "Sağlayıcı iadeyi reddetti", code: "PAYMENT_PROVIDER_ERROR" });
+    }
+    res.status(400).json({ status: "Error", error: error.message });
   }
 });
 
+/** Destek kuyruğu: yanıt bekleyen talepler önce gelir. */
   try {
+    const status = req.query.status ? String(req.query.status).toUpperCase() : null;
+    const tickets = await adminListTickets({ status, limit: Number(req.query.limit) || 100 });
+    res.json({ status: "ok", tickets });
   } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-});
-
-/**
- *
- */
-});
-
-  try {
-  } catch (error) {
+    if (error instanceof TicketError) {
+      return res.status(400).json({ status: error.message, code: error.code });
+    }
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
+    const ticket = await adminFindTicket(req.params.id);
+    if (!ticket) return res.status(404).json({ status: "Ticket not found", code: "TICKET_NOT_FOUND" });
+    res.json({ status: "ok", ticket });
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-  try {
-  } catch (error) {
-  }
+const adminTicketReplyLimiter = rateLimit({
+  name: "admin-ticket-reply", max: 60, windowSeconds: 600,
+  keyFrom: (req) => `${req.user.id}:${req.params.id}`,
 });
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-  }
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-
-});
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  }
-
-  try {
-  } catch (error) {
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
 
 router.post(
+  "/admin/tickets/:id/replies",
+  adminTicketReplyLimiter,
+  reqBody(["message"]),
   async (req, res) => {
     try {
+      const ticket = await addAdminReply(req.admin.id, req.params.id, req.body.message, {
+        theme: req.body.theme,
+      });
+      await admin.logAdmin(req, "TICKET_REPLY", {
+        targetType: "ticket", targetId: req.params.id, detail: { userId: ticket.user_id },
+      });
+      res.status(201).json({ status: "Reply sent", ticket });
     } catch (error) {
-        return res.status(400).json({ status: error.message, code: error.code });
+      if (error instanceof TicketError) {
+        return res.status(error.code === "TICKET_NOT_REPLYABLE" ? 409 : 400)
+          .json({ status: error.message, code: error.code });
       }
+      res.status(500).json({ status: "Error", code: "TICKET_CREATE_FAILED" });
     }
   },
 );
 
+router.post(
+  "/admin/tickets/:id/status",
+  reqBody(["status"]),
   async (req, res) => {
     try {
+      const ticket = await setAdminTicketStatus(req.params.id, req.body.status);
+      await admin.logAdmin(req, "TICKET_STATUS", {
+        targetType: "ticket", targetId: req.params.id, detail: { status: ticket.status },
       });
+      res.json({ status: "Ticket status updated", ticket });
     } catch (error) {
+      if (error instanceof TicketError) {
+        return res.status(error.code === "TICKET_NOT_FOUND" ? 404 : 400)
+          .json({ status: error.message, code: error.code });
+      }
       res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
 
+/** Kullanıcıların giriş denemeleri — başarılı ve başarısız, IP'siyle. */
+/**
+ * Faturalama döngüsünü elle tetikler — zamanlanmış çalışmayı beklemeden.
+ *
+ * Fatura kesip para ödediği (auto-approve açıkken) ve hizmet askıya
+ * alabildiği için reauth istiyor, salt-okunur admin uçları gibi yalnızca
+ * kilit yetmiyor.
+ */
+router.post("/admin/cron/run", admin.requireAdminActionReauth, async (req, res) => {
   try {
+    const summary = await runBillingCycle();
+    await admin.logAdmin(req, "BILLING_CRON_RUN", { detail: summary });
+    res.json({ status: "ok", summary });
   } catch (error) {
+    console.error("[billing] cron elle tetiklenemedi", error);
+    res.status(500).json({ status: "Error", code: "BILLING_CRON_FAILED" });
   }
 });
 
   try {
-
-    res.json({
     });
   } catch (error) {
   }
@@ -717,5 +669,117 @@ router.post(
   }
 });
 
+    }
+  } catch (error) {
   }
 });
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+
+});
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+      });
+    }
+
+
+  try {
+  } catch (error) {
+  }
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+    }
+  } catch (error) {
+  }
+});
+
+
+router.get(
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
+
+router.post(
+  async (req, res) => {
+    try {
+      }
+      });
+    } catch (error) {
+    }
+  },
+);
+
+router.delete(
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+}
