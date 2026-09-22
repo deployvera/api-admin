@@ -143,7 +143,6 @@ router.post(
       return res.status(400).json({ status: "Invalid message", code: "INVALID_SUPPORT_MESSAGE" });
     }
 
-    try {
       });
     } catch (error) {
     }
@@ -257,6 +256,7 @@ router.post(
 );
 
   try {
+    }
 });
 
     }
@@ -282,6 +282,7 @@ router.post(
   } catch (error) {
   }
 });
+
 
 });
 
@@ -312,6 +313,7 @@ router.post(
 
   try {
     });
+  } catch (error) {
   }
 });
 
