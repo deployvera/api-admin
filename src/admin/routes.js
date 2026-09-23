@@ -36,7 +36,6 @@ import crypto from "crypto";
 
   });
 
-
   try {
   } catch (error) {
   }
@@ -84,7 +83,7 @@ import crypto from "crypto";
 
 
 
-  try {
+
 
     res.json({
     });
@@ -166,6 +165,7 @@ router.post(
   async (req, res) => {
     try {
 
+    } catch (error) {
       }
     }
   },
@@ -286,6 +286,7 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   }
 });
 
+/** Tüm dağıtımlar; ?live=1 yalnızca yayında olanlar. */
   try {
       liveOnly: req.query.live === "1",
     });
@@ -534,6 +535,9 @@ router.post(
       }
       const invoice = await admin.markInvoicePaid(req.admin.id, req.params.id, reference);
       await admin.logAdmin(req, "INVOICE_TRANSFER_APPROVE", {
+        // Banka referansı ve açıklaması denetim akışına kopyalanmaz; hedef
+        // fatura ile eşleşmenin başarılı olması operasyon kanıtı için yeterli.
+        targetType: "invoice", targetId: req.params.id, detail: { descriptionMatched: true },
       });
       res.json({ status: "Transfer approved", invoice });
     } catch (error) {
@@ -675,6 +679,7 @@ router.post("/admin/cron/run", admin.requireAdminActionReauth, async (req, res) 
   }
 });
 
+// --------------------------------------- veritabanı bağlantıları (Adminer) ---
 //
 // Sunucu adresi kullanıcıdan ASLA alınmaz — yalnız operatör, hizmeti kendi
 // doğruladıktan sonra kaydeder (bkz. db/031_database_connections.sql).
@@ -765,6 +770,7 @@ router.delete(
 });
 
   try {
+    });
   } catch (error) {
   }
 });
