@@ -16,7 +16,6 @@ import crypto from "crypto";
   },
 );
 
-  try {
   } catch (error) {
   }
 });
@@ -59,10 +58,13 @@ import crypto from "crypto";
   }
 });
 
-});
-
   try {
   }
+
+  try {
+  } catch (error) {
+  }
+});
 
 
   try {
@@ -75,16 +77,16 @@ import crypto from "crypto";
     } catch (error) {
     }
 
-  try {
     });
-  } catch (error) {
+  }
+
+
+
+
   }
 });
 
-
-
-
-
+  try {
     res.json({
     });
   } catch (error) {
@@ -104,9 +106,9 @@ import crypto from "crypto";
   try {
   } catch (error) {
   }
+});
 
   try {
-    }
   } catch (error) {
   }
 });
@@ -174,12 +176,6 @@ router.post(
 /**
  */
     }
-
-  try {
-  } catch (error) {
-  }
-});
-
 
   try {
   } catch (error) {
@@ -196,7 +192,24 @@ router.post(
   },
 );
 
+  try {
+  } catch (error) {
+  }
+});
 
+router.post(
+  admin.requireAdminActionReauth,
+  async (req, res) => {
+    try {
+      });
+    } catch (error) {
+    }
+  },
+);
+
+  try {
+
+  } catch (error) {
   }
 });
 
@@ -669,13 +682,20 @@ router.post("/admin/cron/run", admin.requireAdminActionReauth, async (req, res) 
 });
 
   try {
+    const logins = await admin.listLogins({
+      limit: Number(req.query.limit) || 100,
+      offset: Number(req.query.offset) || 0,
+      successOnly: req.query.success === "1",
     });
+    res.json({ status: "ok", logins });
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -776,6 +796,8 @@ router.delete(
 });
 
   try {
+    res.json({
+      status: "ok",
     });
   } catch (error) {
   }
