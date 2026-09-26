@@ -36,10 +36,10 @@ import crypto from "crypto";
   });
 
   try {
-  } catch (error) {
   }
 
   }
+
 });
 
 });
@@ -176,12 +176,8 @@ router.post(
 
 /**
  */
-  }
-});
 
-  try {
-
-
+  } catch (error) {
     }
   }
 });
@@ -189,9 +185,17 @@ router.post(
 });
 
   try {
+  } catch (error) {
   }
 });
 
+  try {
+    });
+  }
+});
+
+
+  try {
 });
 
   try {
@@ -386,10 +390,12 @@ router.post(
   }
 });
 
-  try {
-  } catch (error) {
-  }
-});
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
 
   async (req, res) => {
     try {
@@ -402,10 +408,9 @@ router.post(
     } catch (error) {
     }
 
+router.post(
   async (req, res) => {
     try {
-    } catch (error) {
-    }
   },
 );
 
