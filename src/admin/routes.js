@@ -183,16 +183,14 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 }
 
   try {
-    // Ciro rakamları da counts içinde: ayrı bir sorgu RLS yüzünden sıfır
-    // dönüyordu (bkz. lib/invoices.js'teki not).
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-  try {
+    }
     });
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -333,6 +331,21 @@ router.post(
   }
 });
 
+/**
+ * Destek ekibi müşterinin etkin konteyner hizmetine, onun hesabına geçmeden
+ * yalnız public/kurum içi bir kaynaktan yeni uygulama ekleyebilir.
+ * GitHub/GitLab özel kaynakları müşterinin kendi bağlantısıyla kalır.
+ */
+router.post(
+  "/admin/users/:id/deployments",
+  admin.requireAdminActionReauth,
+  reqBody(["serviceId", "repoUrl"]),
+  async (req, res) => {
+    try {
+      const user = await admin.getUser(req.params.id);
+      if (!user) return res.status(404).json({ status: "User not found", code: "USER_NOT_FOUND" });
+
+
   try {
 });
 
@@ -418,12 +431,12 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   }
 });
 
+  try {
+});
 
   try {
 });
 
-
-  try {
 });
 
   try {
