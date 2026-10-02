@@ -7,6 +7,7 @@ import crypto from "crypto";
 // 404 alıyor: 403, "burada bir yönetim ucu var" bilgisini doğrulardı.
 
 const unlockLimiter = rateLimit({ name: "admin-unlock", max: 10, windowSeconds: 900, keyFrom: clientIp });
+const mobilePairLimiter = rateLimit({ name: "admin-mobile-pair", max: 8, windowSeconds: 900, keyFrom: clientIp });
 
 /**
  * Hassas bir değişiklik öncesi tazelenmiş kanıt: şifre + TOTP birlikte.
@@ -77,25 +78,128 @@ router.post("/admin/lock", admin.requireAdmin, async (req, res) => {
   res.json({ status: "Locked" });
 });
 
+/** Tek kullanımlık kod, mevcut yönetici doğrulamasından sonra telefona verilir. */
+router.post("/admin/mobile-devices/pairing", admin.requireAdminActionReauth, async (req, res) => {
   try {
+    await admin.logAdmin(req, "MOBILE_DEVICE_PAIRING_CREATED", { detail: { expiresAt: pairing.expiresAt } });
+    res.status(201).json({ status: "Mobile pairing created", pairing });
+  } catch (error) {
+    console.error("[mobile-admin] eşleme kodu oluşturulamadı:", error.message);
+    res.status(503).json({ status: "Mobile pairing unavailable", code: "MOBILE_PAIRING_UNAVAILABLE" });
+  }
+});
+
+/** Kod tek kullanımda cihaz belirtecine dönüşür. */
+  try {
+    if (!result) return res.status(400).json({ status: "Pairing code is invalid or expired", code: "PAIRING_INVALID" });
+    res.status(201).json({
+      status: "Mobile device paired",
+      device: { id: result.device.id, label: result.device.label, createdAt: result.device.created_at },
+      token: result.token,
+    });
+  } catch (error) {
+    console.error("[mobile-admin] telefon eşlemesi başarısız:", error.message);
+    res.status(503).json({ status: "Mobile pairing unavailable", code: "MOBILE_PAIRING_UNAVAILABLE" });
+  }
+});
+
+const mobileAdmin = [adminMobile.requireMobileAdmin];
+const mobileAudit = (req, action, targetType, targetId, detail = {}) =>
+  admin.logAdmin(req, action, { targetType, targetId, detail: { ...detail, mobileDeviceId: req.mobileDevice.id } });
+
+router.get("/mobile/admin/session", ...mobileAdmin, async (req, res) => {
+  res.json({ status: "ok", device: { id: req.mobileDevice.id, label: req.mobileDevice.label }, admin: { email: req.admin.email } });
+});
+
+  await adminMobile.revokeOwnDevice(req);
+  await mobileAudit(req, "MOBILE_DEVICE_REVOKED", "mobile_device", req.mobileDevice.id);
+  res.json({ status: "Mobile device revoked" });
+});
+
+router.get("/mobile/admin/overview", ...mobileAdmin, async (req, res) => {
+  try {
+    const [counts, deployments] = await Promise.all([
+      admin.counts(),
+      admin.listDeployments({ limit: 12 }),
+    ]);
+    await mobileAudit(req, "MOBILE_OVERVIEW_VIEW", "mobile_device", req.mobileDevice.id);
+    res.json({ status: "ok", counts, deployments });
+  } catch (error) {
+    console.error("[mobile-admin] özet yüklenemedi:", error.message);
+    res.status(503).json({ status: "Mobile administration unavailable", code: "MOBILE_OVERVIEW_UNAVAILABLE" });
+  }
+});
+
+router.get("/mobile/admin/deployments", ...mobileAdmin, async (req, res) => {
+  try {
+    const deployments = await admin.listDeployments({ limit: Math.min(Number(req.query.limit) || 100, 100) });
+    await mobileAudit(req, "MOBILE_DEPLOYMENT_LIST_VIEW", "mobile_device", req.mobileDevice.id, { count: deployments.length });
+  } catch (error) {
+    console.error("[mobile-admin] dağıtımlar yüklenemedi:", error.message);
+    res.status(503).json({ status: "Mobile administration unavailable", code: "MOBILE_DEPLOYMENTS_UNAVAILABLE" });
+  }
+});
+
+router.get("/mobile/admin/deployments/:id/repository-commits", ...mobileAdmin, async (req, res) => {
+  try {
+    const userId = await admin.getDeploymentOwner(req.params.id);
+    if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+    const commits = await listRepositoryCommits(userId, req.params.id);
+    await mobileAudit(req, "MOBILE_REPOSITORY_COMMITS_VIEW", "deployment", req.params.id, { userId, count: commits.length });
+    res.json({ status: "ok", commits });
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+    const userId = await admin.getDeploymentOwner(req.params.id);
+    if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+    const deployment = await deployRepositoryCommit(userId, req.params.id, req.params.sha);
+    await mobileAudit(req, "MOBILE_COMMIT_DEPLOY", "deployment", req.params.id, { userId, sha: req.params.sha });
+    res.json({ status: "Commit deployment triggered", deployment });
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+for (const action of ["deploy", "start", "stop", "restart"]) {
+    try {
+      const userId = await admin.getDeploymentOwner(req.params.id);
+      if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+      const deployment = action === "deploy"
+        ? await runDeploy(userId, req.params.id, { force: req.body?.force === true })
+      await mobileAudit(req, `MOBILE_DEPLOYMENT_${action.toUpperCase()}`, "deployment", req.params.id, { userId });
+      res.json({ status: `Deployment ${action}`, deployment });
+    } catch (error) {
+      deployErrorResponse(res, error);
+    }
+  });
+}
+
+  try {
+    // Ciro rakamları da counts içinde: ayrı bir sorgu RLS yüzünden sıfır
+    // dönüyordu (bkz. lib/invoices.js'teki not).
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
-    const scope = String(req.query.scope || "VERIFIED").toUpperCase();
-    if (!["VERIFIED", "PENDING", "ALL"].includes(scope)) {
-      return res.status(400).json({ status: "Invalid user scope", code: "INVALID_USER_SCOPE" });
-    }
-    const users = await admin.listUsers({
-      limit: Math.min(Number(req.query.limit) || 50, 200),
-      offset: Number(req.query.offset) || 0,
-      search: req.query.q ? String(req.query.q).slice(0, 100) : null,
-      scope,
     });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+    }
   }
 });
 
@@ -116,6 +220,8 @@ router.post(
   reqBody(["projectName", "repoUrl"]),
   async (req, res) => {
     try {
+      const purchaseProfile = await getBillingProfile(req.params.id);
+      assertPurchaseProfileComplete(purchaseProfile);
       const result = await admin.grantDesignPartnerPilot(req.admin.id, req.params.id, {
         projectName: String(req.body.projectName || "").trim(),
         repoUrl: String(req.body.repoUrl || "").trim(),
@@ -134,6 +240,13 @@ router.post(
       });
       res.status(201).json({ status: "Design partner pilot granted", ...result });
     } catch (error) {
+      if (error instanceof ProfileError && error.code === "PURCHASE_PROFILE_INCOMPLETE") {
+        return res.status(400).json({
+          status: error.message,
+          code: error.code,
+          missingFields: error.missingFields,
+        });
+      }
       const code = String(error.message || "PILOT_GRANT_FAILED").split("\n", 1)[0];
       const known = new Set([
         "VERIFIED_ACTIVE_CUSTOMER_REQUIRED", "GITHUB_CONNECTION_REQUIRED", "FIRST_SERVICE_REQUIRED",
@@ -207,6 +320,12 @@ router.post(
 /** Müşterinin hizmet, dağıtım, ödeme ve erişim geçmişini tek ekranda toplar. */
   try {
     const user = await admin.getUser(req.params.id);
+    if (!user) return res.status(404).json({ status: "User not found" });
+
+    await admin.logAdmin(req, "USER_WORKSPACE_VIEW", { targetType: "user", targetId: user.id });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
 });
 
   try {
