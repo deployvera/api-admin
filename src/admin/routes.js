@@ -8,6 +8,9 @@ import crypto from "crypto";
 
 const unlockLimiter = rateLimit({ name: "admin-unlock", max: 10, windowSeconds: 900, keyFrom: clientIp });
 
+/**
+ * Hassas bir değişiklik öncesi tazelenmiş kanıt: şifre + TOTP birlikte.
+ *
  */
 router.post(
   "/admin/reauth",
@@ -149,6 +152,12 @@ router.post(
  * Tek kullanıcının operasyon profili. Kimlik/vergi numarası bu rutin
  * yanıtta çözülmez veya tarayıcıya gönderilmez.
  */
+  try {
+    const user = await admin.getUser(req.params.id);
+    if (!user) return res.status(404).json({ status: "User not found" });
+
+    await admin.logAdmin(req, "USER_VIEW", { targetType: "user", targetId: user.id });
+    res.json({ status: "ok", user });
 });
 
   try {
