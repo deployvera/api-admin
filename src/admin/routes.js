@@ -101,6 +101,7 @@ router.post("/admin/mobile-devices/pairing", admin.requireAdminActionReauth, asy
       status: "Mobile device paired",
       device: { id: result.device.id, label: result.device.label, createdAt: result.device.created_at },
       token: result.token,
+      dashboardToken: result.dashboardToken,
     });
   } catch (error) {
     console.error("[mobile-admin] telefon eşlemesi başarısız:", error.message);
@@ -112,8 +113,66 @@ const mobileAdmin = [adminMobile.requireMobileAdmin];
 const mobileAudit = (req, action, targetType, targetId, detail = {}) =>
   admin.logAdmin(req, action, { targetType, targetId, detail: { ...detail, mobileDeviceId: req.mobileDevice.id } });
 
+router.get("/mobile/admin/dashboard", adminMobile.requireMobileDashboard, async (req, res) => {
+  try {
+    const counts = await admin.counts();
+    // Müşteri kimliği, gelir, depo ve bağlantı bilgisi bu yetkiyle dönmez.
+  } catch (error) {
+    console.error("[mobile-admin] dashboard unavailable:", error.message);
+    res.status(503).json({ status: "Overview unavailable", code: "MOBILE_OVERVIEW_UNAVAILABLE" });
+  }
+});
+
+router.post("/mobile/admin/dashboard-session", ...mobileAdmin, async (req, res) => {
+  res.json({ dashboardToken: await adminMobile.createDashboardSession(req) });
+});
+
+  }
+  try {
+  } catch {
+    res.status(503).json({ code: "AUDIT_UNAVAILABLE", status: "Action approval unavailable" });
+  }
+});
+
 router.get("/mobile/admin/session", ...mobileAdmin, async (req, res) => {
   res.json({ status: "ok", device: { id: req.mobileDevice.id, label: req.mobileDevice.label }, admin: { email: req.admin.email } });
+});
+
+router.get("/mobile/admin/alerts", ...mobileAdmin, async (req, res) => {
+  try {
+    // ponytail: küçük kurulum kuyruğu; 200+ kayıtta API filtreli sayfalama ekle.
+    const [deployments, users, tickets] = await Promise.all([
+      admin.listDeployments({ limit: 200 }), admin.listUsers({ limit: 200, scope: "PENDING" }),
+      adminListTickets({ status: "WAITING_SUPPORT", limit: 100 }),
+    ]);
+    const alerts = [
+      ...deployments.filter((d) => d.status === "FAILED").map((d) => ({ kind: "deployments", id: d.id,
+        title: `${d.name} • Dağıtım başarısız`, description: d.user_email })),
+      ...users.map((u) => ({ kind: "users", id: u.id, title: "Hesap doğrulama bekliyor", description: u.email })),
+      ...tickets.map((t) => ({ kind: "tickets", id: t.id, title: t.subject, description: "Açık destek talebi" })),
+    ];
+    res.json({ alerts });
+  } catch (error) {
+    console.error("[mobile-admin] alerts unavailable:", error.message);
+    res.status(503).json({ status: "Notifications unavailable", code: "MOBILE_ALERTS_UNAVAILABLE" });
+  }
+});
+
+/** Mobil ayrıntı ekranı, liste sayfasının ilk 200 kaydına bağımlı kalmaz. */
+router.get("/mobile/admin/records/:kind/:id", ...mobileAdmin, async (req, res) => {
+  try {
+    let record;
+    if (req.params.kind === "invoices") record = await admin.getInvoice(req.params.id);
+    else if (req.params.kind === "services") {
+      const userId = await adminGetServiceOwner(req.params.id);
+      if (userId) record = (await admin.getUserWorkspace(userId)).services.find((s) => s.id === req.params.id);
+    } else return res.status(404).json({ status: "Record not found" });
+    if (!record) return res.status(404).json({ status: "Record not found" });
+    await mobileAudit(req, "MOBILE_RECORD_VIEW", req.params.kind, req.params.id);
+    res.json({ record });
+  } catch {
+    res.status(503).json({ status: "Record unavailable" });
+  }
 });
 
   await adminMobile.revokeOwnDevice(req);
