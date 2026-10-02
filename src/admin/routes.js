@@ -8,9 +8,6 @@ import crypto from "crypto";
 
 const unlockLimiter = rateLimit({ name: "admin-unlock", max: 10, windowSeconds: 900, keyFrom: clientIp });
 
-/**
- * Hassas bir değişiklik öncesi tazelenmiş kanıt: şifre + TOTP birlikte.
- *
  */
 router.post(
   "/admin/reauth",
@@ -155,7 +152,6 @@ router.post(
 });
 
   try {
-
 });
 
 router.post("/admin/users/:id/status", admin.requireAdminActionReauth, reqBody(["status"]), async (req, res) => {
