@@ -1,209 +1,161 @@
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
+// -------------------------------------------------------------- yönetim ---
+//
+// Bütün yönetim uçları requireAdmin'den geçiyor. Yetkisiz istek 403 değil
+// 404 alıyor: 403, "burada bir yönetim ucu var" bilgisini doğrulardı.
 
-}
-
+const unlockLimiter = rateLimit({ name: "admin-unlock", max: 10, windowSeconds: 900, keyFrom: clientIp });
 
 /**
+ * Hassas bir değişiklik öncesi tazelenmiş kanıt: şifre + TOTP birlikte.
  *
  */
+router.post(
+  "/admin/reauth",
   async (req, res) => {
     try {
+        await admin.logAdmin(req, "ADMIN_REAUTH_FAILED", { detail: { success: false, reason: "WRONG_PASSWORD" } })
+          .catch((auditError) => console.error("[admin] başarısız reauth kaydedilemedi:", auditError.message));
+        return res.status(400).json({ status: "Wrong password", code: "WRONG_PASSWORD" });
+      }
 
+      const actionRequested = req.body.method !== undefined || req.body.path !== undefined;
     } catch (error) {
+      if (error instanceof mfa.MfaError || error instanceof ResetError) {
+        await admin.logAdmin(req, "ADMIN_REAUTH_FAILED", { detail: { success: false, reason: error.code } })
+          .catch((auditError) => console.error("[admin] başarısız reauth kaydedilemedi:", auditError.message));
+        return res.status(400).json({ status: error.message, code: error.code });
+      }
+      console.error("[admin] reauth başarısız", error);
+      res.status(500).json({ status: "Error", code: "REAUTH_UNAVAILABLE" });
     }
   },
 );
 
+/**
+ * Yönetim alanının durumu. Kilit İSTEMEZ — panel "kod gir" ekranını
+ * gösterebilmek için önce buraya soruyor.
+ */
+router.get("/admin/session", admin.requireAdmin, async (req, res) => {
   try {
-  } catch (error) {
-  }
-});
-
-
-
-
-
-});
-
-
-
-
-
-  }
-
-
-  });
-
-  try {
-  }
-
-  }
-
-});
-
-});
-
-  }
-
-  try {
-  } catch {
-  }
-
-
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-    }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-
-  try {
+    const state = await mfa.getState(req.user.id);
+    res.json({
+      status: "ok",
     });
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
+/** Kodu doğrulayıp kısa ömürlü yönetim kilidini açar. */
+  try {
+    const grant = await mfa.grantUnlock(req.user.id);
 
+    // `{ ...req }` ile sahte bir istek kopyalamak yerine gerçek req
+    // kullanılıyor: Express'in req'i çoğaltmak headers/socket gibi alanları
+    // kaybediyor ve clientIp() sessizce patlıyordu — kayıt hiç yazılmıyordu.
+    req.admin = { id: req.user.id };
+    await admin.logAdmin(req, "ADMIN_UNLOCK", { detail: { method: result.method } });
+
+    res.json({ status: "Unlocked", ...grant });
+  } catch (error) {
+    if (error instanceof mfa.MfaError) {
+      await admin.logAdmin(req, "ADMIN_UNLOCK_FAILED", { detail: { success: false, reason: error.code } })
+        .catch((auditError) => console.error("[admin] başarısız kilit açma kaydedilemedi:", auditError.message));
+      return res.status(400).json({ status: error.message, code: error.code });
+    }
+    res.status(500).json({ status: "Error", error: error.message });
+  }
 });
 
+/** Kilidi elle kapatır. */
+router.post("/admin/lock", admin.requireAdmin, async (req, res) => {
+  await mfa.revokeUnlock(req.user.id);
+  await admin.logAdmin(req, "ADMIN_LOCK");
+  res.json({ status: "Locked" });
+});
 
   try {
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
+    const scope = String(req.query.scope || "VERIFIED").toUpperCase();
+    if (!["VERIFIED", "PENDING", "ALL"].includes(scope)) {
+      return res.status(400).json({ status: "Invalid user scope", code: "INVALID_USER_SCOPE" });
+    }
+    const users = await admin.listUsers({
+      limit: Math.min(Number(req.query.limit) || 50, 200),
+      offset: Number(req.query.offset) || 0,
+      search: req.query.q ? String(req.query.q).slice(0, 100) : null,
+      scope,
+    });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+    const [pilot, customers] = await Promise.all([
+      admin.designPartnerPilotStatus(),
+      admin.listDesignPartnerPilots(),
+    ]);
+    res.json({ status: "ok", pilot, customers });
+  } catch (error) {
+    res.status(500).json({ status: "Error", code: "PILOT_LIST_FAILED" });
+  }
+});
+
+router.post(
+  "/admin/users/:id/design-partner-pilot",
+  admin.requireAdminActionReauth,
+  reqBody(["projectName", "repoUrl"]),
+  async (req, res) => {
+    try {
+      const result = await admin.grantDesignPartnerPilot(req.admin.id, req.params.id, {
+        projectName: String(req.body.projectName || "").trim(),
+        repoUrl: String(req.body.repoUrl || "").trim(),
+        stack: req.body.stack == null ? null : String(req.body.stack).trim(),
+        targetLaunchDate: req.body.targetLaunchDate || null,
+      });
+      await admin.logAdmin(req, "DESIGN_PARTNER_PILOT_GRANT", {
+        targetType: "service",
+        targetId: result.service.id,
+        detail: {
+          userId: req.params.id,
+          projectName: result.pilot.project_name,
+          repoUrl: result.pilot.repo_url,
+          endsAt: result.pilot.ends_at,
+        },
+      });
+      res.status(201).json({ status: "Design partner pilot granted", ...result });
+    } catch (error) {
+      const code = String(error.message || "PILOT_GRANT_FAILED").split("\n", 1)[0];
+      const known = new Set([
+        "VERIFIED_ACTIVE_CUSTOMER_REQUIRED", "GITHUB_CONNECTION_REQUIRED", "FIRST_SERVICE_REQUIRED",
+        "PILOT_ALREADY_GRANTED", "PILOT_FULL", "INVALID_PROJECT_NAME",
+        "INVALID_GITHUB_REPOSITORY", "INVALID_STACK", "PILOT_PLAN_UNAVAILABLE",
       ]);
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    }
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-    }
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-/**
- */
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-router.post(
-  async (req, res) => {
-    try {
-      }
-
-
-    } catch (error) {
-    }
-  },
-);
-
-  try {
-
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-/**
- */
-router.post(
-  async (req, res) => {
-    try {
-
-    } catch (error) {
-      }
+      res.status(code === "PILOT_FULL" ? 409 : 400).json({
+        status: "Pilot could not be granted",
+        code: known.has(code) ? code : "PILOT_GRANT_FAILED",
+      });
     }
   },
 );
 
 /**
+ * Tek kullanıcının operasyon profili. Kimlik/vergi numarası bu rutin
+ * yanıtta çözülmez veya tarayıcıya gönderilmez.
  */
-  }
-});
-
-
-  } catch (error) {
-  }
-});
-
 });
 
   try {
-  } catch (error) {
-  }
-});
 
-  try {
-    });
-  }
-});
-
-  try {
-});
-
-  try {
 });
 
 router.post("/admin/users/:id/status", admin.requireAdminActionReauth, reqBody(["status"]), async (req, res) => {
