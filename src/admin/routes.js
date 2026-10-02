@@ -117,6 +117,8 @@ router.get("/mobile/admin/dashboard", adminMobile.requireMobileDashboard, async 
   try {
     const counts = await admin.counts();
     // Müşteri kimliği, gelir, depo ve bağlantı bilgisi bu yetkiyle dönmez.
+    const [support] = await sql`SELECT admin_mobile_support_count() AS waiting_support`;
+    res.json({ status: "ok", counts: { ...adminMobile.dashboardCounts(counts), waiting_support: support.waiting_support } });
   } catch (error) {
     console.error("[mobile-admin] dashboard unavailable:", error.message);
     res.status(503).json({ status: "Overview unavailable", code: "MOBILE_OVERVIEW_UNAVAILABLE" });
@@ -127,7 +129,23 @@ router.post("/mobile/admin/dashboard-session", ...mobileAdmin, async (req, res) 
   res.json({ dashboardToken: await adminMobile.createDashboardSession(req) });
 });
 
+router.get("/mobile/admin/push", adminMobile.requireMobileDashboard, async (req, res) => {
+  res.json(await adminPush.pushStatus(req.mobileDevice.id));
+});
+router.put("/mobile/admin/push", ...mobileAdmin, admin.requireAdminActionReauth, async (req, res) => {
+  if (!await adminPush.registerPush(req.mobileDevice.id, req.body.token)) {
+    return res.status(400).json({ code: "PUSH_TOKEN_INVALID", status: "Invalid notification token" });
   }
+  res.json({ status: "ok" });
+});
+const pushTestLimiter = rateLimit({ name: "mobile-push-test", max: 3, windowSeconds: 300, keyFrom: (req) => req.mobileDevice.id });
+router.post("/mobile/admin/push/test", ...mobileAdmin, admin.requireAdminActionReauth, pushTestLimiter, async (req, res) => {
+  const device = await adminPush.pushStatus(req.mobileDevice.id);
+  if (!device.enabled) return res.status(409).json({ code: "PUSH_NOT_REGISTERED", status: "Önce bildirimleri etkinleştirin." });
+  await adminPush.enqueueTest(req.mobileDevice.id);
+  res.status(202).json({ status: "queued" });
+});
+
   try {
   } catch {
     res.status(503).json({ code: "AUDIT_UNAVAILABLE", status: "Action approval unavailable" });
@@ -404,7 +422,6 @@ router.post(
       const user = await admin.getUser(req.params.id);
       if (!user) return res.status(404).json({ status: "User not found", code: "USER_NOT_FOUND" });
 
-
   try {
 });
 
@@ -568,7 +585,6 @@ router.post(
   }
 });
 
-  try {
   } catch (error) {
   }
 });
