@@ -158,6 +158,55 @@ router.post(
 
     await admin.logAdmin(req, "USER_VIEW", { targetType: "user", targetId: user.id });
     res.json({ status: "ok", user });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+/**
+ * Şifreli kimlik/vergi bilgisini yalnız doğrulanmış bir resmi talep veya
+ * hukuki yükümlülük için, yeniden doğrulama ve zorunlu referansla çözer.
+ * Hassas değer denetim kaydına asla yazılmaz.
+ */
+router.post(
+  "/admin/users/:id/identity-disclosure",
+  admin.requireAdminActionReauth,
+  reqBody(["legalReference"]),
+  async (req, res) => {
+    try {
+      const legalReference = String(req.body.legalReference || "").trim().slice(0, 500);
+      if (legalReference.length < 10) {
+        return res.status(400).json({
+          status: "A specific legal request reference is required",
+          code: "LEGAL_REFERENCE_REQUIRED",
+        });
+      }
+
+      const user = await admin.getUser(req.params.id, { includeSensitiveIdentity: true });
+      if (!user) return res.status(404).json({ status: "User not found" });
+
+      await admin.logAdmin(req, "IDENTITY_DISCLOSURE", {
+        targetType: "user",
+        targetId: user.id,
+        detail: { legalReference },
+      });
+
+      res.json({
+        status: "ok",
+        identity: {
+          type: isTurkeyCountry(user.country) ? "TCKN" : "IDENTITY_OR_TAX_ID",
+          value: user.social_security_number,
+        },
+      });
+    } catch (error) {
+      res.status(500).json({ status: "Error", error: error.message });
+    }
+  },
+);
+
+/** Müşterinin hizmet, dağıtım, ödeme ve erişim geçmişini tek ekranda toplar. */
+  try {
+    const user = await admin.getUser(req.params.id);
 });
 
   try {
