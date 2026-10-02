@@ -82,6 +82,11 @@ router.post("/admin/lock", admin.requireAdmin, async (req, res) => {
 router.post("/admin/mobile-devices/pairing", admin.requireAdminActionReauth, async (req, res) => {
   try {
     await admin.logAdmin(req, "MOBILE_DEVICE_PAIRING_CREATED", { detail: { expiresAt: pairing.expiresAt } });
+    void sendAdminMobilePairingMail({
+      adminEmail: req.admin.email,
+      expiresAt: pairing.expiresAt,
+      replacedPending: pairing.replacedPending,
+    }).catch((error) => console.error("[mobile-admin] eşleme bildirimi gönderilemedi:", error.message));
     res.status(201).json({ status: "Mobile pairing created", pairing });
   } catch (error) {
     console.error("[mobile-admin] eşleme kodu oluşturulamadı:", error.message);
