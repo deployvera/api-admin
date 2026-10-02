@@ -10,4 +10,6 @@ assert.match(source, /router\.patch\(\s*"\/admin\/deployments\/:id\/source",\s*a
 assert.match(source, /updateAdminPublicDeploymentSource\(userId, req\.params\.id, req\.body\)/);
 assert.match(source, /from: \{ repoUrl: before\.repo_url, branch: before\.branch \}/);
 assert.match(deployments, /const githubToGitea = provider === "GITHUB" && internalGiteaSource/);
+assert.doesNotMatch(deployments, /githubAppUuid: githubToGitea \? null : undefined/);
+assert.match(deployments, /source_provider = \$\{provider\}/);
 
