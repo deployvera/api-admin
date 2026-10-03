@@ -22,6 +22,27 @@ assert.match(deployments, /source_provider = \$\{provider\}/);
 assert.match(deployments, /export async function startAdminGiteaSourceMigration/);
 assert.match(deployments, /export async function completeAdminSourceMigration/);
 
+// Coolify normal ve preview kaydını aynı anahtarla döndürür; yalnız normal
+// kayıt kopyalanmalı, ikinci POST mevcut anahtar nedeniyle 409 döndürür.
+const envCopySource = deployments.match(/(const envs = await coolify\.listEnvs\(deployment\.coolify_app_uuid\);[\s\S]*?)\n    const candidateApplication/)[1];
+const copied = [];
+await runInNewContext(`(async () => { ${envCopySource} })()`, {
+  deployment: { coolify_app_uuid: "source" },
+  candidateUuid: "candidate",
+  DeployError: Error,
+  coolify: {
+    listEnvs: async () => [
+      { key: "NIXPACKS_NODE_VERSION", value: "22", is_preview: false },
+      { key: "NIXPACKS_NODE_VERSION", value: "20", is_preview: true },
+    ],
+    setEnv: async (uuid, key, value) => {
+      assert.equal(copied.some(entry => entry.key === key), false, "duplicate environment POST");
+      copied.push({ uuid, key, value });
+    },
+  },
+});
+assert.deepEqual(copied, [{ uuid: "candidate", key: "NIXPACKS_NODE_VERSION", value: "22" }]);
+
 // Gerçek geçiş fonksiyonunu DB/Redis bağlantısı açmadan sahte sınırlarla çalıştır.
 const migrationSource = deployments.match(/export (async function getAdminSourceMigration[\s\S]*?)\nexport async function completeAdminSourceMigration/)[1];
 for (const [before, candidateStatus, expected] of [
