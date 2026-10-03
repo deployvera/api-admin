@@ -427,6 +427,31 @@ router.post(
       const user = await admin.getUser(req.params.id);
       if (!user) return res.status(404).json({ status: "User not found", code: "USER_NOT_FOUND" });
 
+      const created = await createDeployment(user.id, req.body.serviceId, {
+        ...req.body,
+        // Yönetici, müşterinin özel Git sağlayıcı erişimini devralmaz.
+        source: "public",
+      // Yeni uygulama yalnız Coolify kaydı olarak kalmasın: aynı, taze
+      // yönetici onayıyla ilk derlemeyi de başlat. Böylece destek ekibinin
+      // ayrıca ikinci bir "deploy" işlemi yapması gerekmez.
+      const deployment = await runDeploy(user.id, created.id);
+      await admin.logAdmin(req, "DEPLOYMENT_CREATE_FOR_CUSTOMER", {
+        targetType: "deployment",
+        targetId: deployment.id,
+        detail: {
+          userId: user.id,
+          serviceId: deployment.service_id,
+          source: deployment.source_provider,
+          initialDeploy: true,
+        },
+      });
+      res.status(201).json({ status: "Deployment created and build started", deployment });
+    } catch (error) {
+      deployErrorResponse(res, error);
+    }
+  },
+);
+
   try {
 });
 
@@ -518,10 +543,9 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   try {
 });
 
-});
-
   try {
 });
+
 
   try {
 });
@@ -548,22 +572,16 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
  */
   try {
 
-    }
-  }
-});
-
-  try {
-  }
-});
-
-  try {
   } catch (error) {
   }
 });
 
-/**
- *
- */
+  try {
+  }
+});
+
+});
+
   try {
     });
   } catch (error) {
@@ -571,6 +589,9 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   }
 });
 
+/**
+ *
+ */
 router.post(
   async (req, res) => {
     }
@@ -590,6 +611,7 @@ router.post(
   }
 });
 
+  try {
   } catch (error) {
   }
 });
@@ -619,6 +641,7 @@ router.post(
     }
   },
 );
+
 
   async (req, res) => {
     try {
