@@ -17,6 +17,8 @@ router.post(
   "/admin/reauth",
   async (req, res) => {
     try {
+      const credential = await verifyCurrentCredential(req.admin.id, req.body.password);
+      if (!credential) {
         await admin.logAdmin(req, "ADMIN_REAUTH_FAILED", { detail: { success: false, reason: "WRONG_PASSWORD" } })
           .catch((auditError) => console.error("[admin] başarısız reauth kaydedilemedi:", auditError.message));
         return res.status(400).json({ status: "Wrong password", code: "WRONG_PASSWORD" });
@@ -81,6 +83,9 @@ router.post("/admin/lock", admin.requireAdmin, async (req, res) => {
 /** Tek kullanımlık kod, mevcut yönetici doğrulamasından sonra telefona verilir. */
 router.post("/admin/mobile-devices/pairing", admin.requireAdminActionReauth, async (req, res) => {
   try {
+    const pairing = await adminMobile.createPairing(req.admin.id, {
+      credential: req.pairingCredential, deviceId: req.mobileDevice?.id,
+    });
     await admin.logAdmin(req, "MOBILE_DEVICE_PAIRING_CREATED", { detail: { expiresAt: pairing.expiresAt } });
     void sendAdminMobilePairingMail({
       adminEmail: req.admin.email,
