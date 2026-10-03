@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
+import { applicationIsRunning } from "./coolify.js";
 
 const deployments = await readFile(new URL("./deployments.js", import.meta.url), "utf8");
 
@@ -19,5 +21,35 @@ assert.doesNotMatch(deployments, /githubAppUuid: githubToGitea \? null : undefin
 assert.match(deployments, /source_provider = \$\{provider\}/);
 assert.match(deployments, /export async function startAdminGiteaSourceMigration/);
 assert.match(deployments, /export async function completeAdminSourceMigration/);
+
+// Gerçek geçiş fonksiyonunu DB/Redis bağlantısı açmadan sahte sınırlarla çalıştır.
+const migrationSource = deployments.match(/export (async function getAdminSourceMigration[\s\S]*?)\nexport async function completeAdminSourceMigration/)[1];
+for (const [before, candidateStatus, expected] of [
+  ["BUILDING", "running:healthy", "READY"],
+  ["BUILDING", "running:unknown", "READY"],
+  ["BUILDING", "running", "READY"],
+  ["BUILDING", "running:unhealthy", "BUILDING"],
+  ["READY", "exited", "BUILDING"],
+  ["READY", "running:unhealthy", "BUILDING"],
+  ["CUTTING_OVER", "running:healthy", "CUTTING_OVER"],
+  ["COMPLETED", "exited", "COMPLETED"],
+]) {
+  const updates = [];
+  let reads = 0;
+  const migration = { id: "migration", candidate_app_uuid: "candidate", status: before, candidate_domains: [] };
+  const getMigration = runInNewContext(`(${migrationSource})`, {
+    sourceMigrationOpenStates: ["BUILDING", "READY", "CUTTING_OVER"],
+    findSourceMigration: async () => migration,
+    coolify: {
+      applicationIsRunning,
+      getApplication: async () => { reads++; return { status: candidateStatus }; },
+    },
+    withUser: async (_userId, query) => query((_strings, ...values) => { updates.push(values[0]); }),
+  });
+  const result = await getMigration("owner", "deployment");
+  assert.equal(result.status, expected, `${before} / ${candidateStatus}`);
+  assert.deepEqual(updates, before === expected ? [] : [expected]);
+  assert.equal(reads, before === "COMPLETED" ? 0 : 1);
+}
 
 console.log("✓ admin customer deployment routes require reauth, stage Gitea migrations before cutover, and audit source changes");
