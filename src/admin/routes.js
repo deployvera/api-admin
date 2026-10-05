@@ -265,14 +265,16 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 }
 
   try {
+    // Ciro rakamları da counts içinde: ayrı bir sorgu RLS yüzünden sıfır
+    // dönüyordu (bkz. lib/invoices.js'teki not).
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
-    }
+  try {
     });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -452,8 +454,43 @@ router.post(
   },
 );
 
+/** Yönetici, sahipliği değiştirmeden müşterinin uygulama kaynağını günceller. */
+router.patch(
+  "/admin/deployments/:id/source",
+  admin.requireAdminActionReauth,
+  reqBody(["name", "repoUrl", "branch"]),
+  async (req, res) => {
+    try {
+      const userId = await admin.getDeploymentOwner(req.params.id);
+      if (!userId) {
+        return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+      }
+      const before = await findDeployment(userId, req.params.id);
+      if (!before) {
+        return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+      }
+      const deployment = await updateAdminPublicDeploymentSource(userId, req.params.id, req.body);
+      await admin.logAdmin(req, "DEPLOYMENT_SOURCE_UPDATE", {
+        targetType: "deployment",
+        targetId: deployment.id,
+        detail: {
+          userId,
+          source: deployment.source_provider,
+          from: { repoUrl: before.repo_url, branch: before.branch },
+          to: { repoUrl: deployment.repo_url, branch: deployment.branch },
+        },
+      });
+      res.json({ status: "Deployment updated", deployment });
+    } catch (error) {
+      deployErrorResponse(res, error);
+    }
+  },
+);
+
+
   try {
 });
+
 
 router.post("/admin/users/:id/status", admin.requireAdminActionReauth, reqBody(["status"]), async (req, res) => {
   const status = String(req.body.status).toUpperCase();
