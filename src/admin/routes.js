@@ -100,7 +100,9 @@ router.post("/admin/mobile-devices/pairing", admin.requireAdminActionReauth, asy
 });
 
 /** Kod tek kullanımda cihaz belirtecine dönüşür. */
+router.post("/mobile/admin/pair", mobilePairLimiter, reqBody(["code", "publicKey"]), async (req, res) => {
   try {
+    const result = await adminMobile.enroll(req.body.code, req.body.label, req.body.publicKey);
     if (!result) return res.status(400).json({ status: "Pairing code is invalid or expired", code: "PAIRING_INVALID" });
     res.status(201).json({
       status: "Mobile device paired",
@@ -151,7 +153,43 @@ router.post("/mobile/admin/push/test", ...mobileAdmin, admin.requireAdminActionR
   res.status(202).json({ status: "queued" });
 });
 
+const mobileChallengeLimiter = rateLimit({ name: "mobile-action-challenge", max: 20, windowSeconds: 300,
+  keyFrom: (req) => req.mobileDevice.id });
+
+router.post("/mobile/admin/challenge", ...mobileAdmin, mobileChallengeLimiter,
+  reqBody(["method", "path", "bodyHash"]), async (req, res) => {
+    try {
+      res.json(await adminMobile.createActionChallenge(req, req.body.method, req.body.path, req.body.bodyHash));
+    } catch (error) {
+      const status = error.code === "MOBILE_SIGNING_REQUIRED" ? 428 : 400;
+      res.status(status).json({ code: error.code || "INVALID_ACTION_SCOPE", status: error.message });
+    }
+  });
+
+/** Yalnız biyometriyle açılan cihaz anahtarının imzası işlem kanıtı üretir. */
+router.post("/mobile/admin/authorize", ...mobileAdmin, async (req, res) => {
   try {
+    if (!req.body?.nonce || !req.body?.signature) {
+      const method = String(req.body?.method || "").toUpperCase();
+      const path = String(req.body?.path || "");
+      const legacyDeadline = req.mobileDevice.legacyAuthorizeUntil
+        ? new Date(req.mobileDevice.legacyAuthorizeUntil).getTime() : 0;
+      if (req.mobileDevice.publicKeyPem || legacyDeadline <= Date.now()
+        || path === "/admin/mobile-devices/pairing"
+        || !adminMobile.validActionScope(method, path)) {
+        return res.status(428).json({ code: "MOBILE_SIGNING_REQUIRED", status: "Biometric device signing is required" });
+      }
+      await mobileAudit(req, "MOBILE_LEGACY_ACTION_APPROVAL", "route", null,
+        { method, path, legacyAuthorizeUntil: req.mobileDevice.legacyAuthorizeUntil });
+      return res.json(await mfa.grantActionReauth(req.admin.id, method, path));
+    }
+    const challenge = await adminMobile.verifyActionChallenge(req, req.body.nonce, req.body.signature);
+    if (!challenge) return res.status(401).json({ code: "MOBILE_SIGNATURE_INVALID", status: "Device signature invalid or expired" });
+    await mobileAudit(req, "MOBILE_ACTION_APPROVAL", "route", null,
+      { method: challenge.method, path: challenge.path, bodyHash: challenge.bodyHash });
+    res.json(await mfa.grantActionReauth(
+      req.admin.id, challenge.method, challenge.path, undefined, challenge.bodyHash,
+    ));
   } catch {
     res.status(503).json({ code: "AUDIT_UNAVAILABLE", status: "Action approval unavailable" });
   }
