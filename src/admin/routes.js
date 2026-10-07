@@ -653,6 +653,7 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
  */
   try {
 
+    }
   } catch (error) {
   }
 });
@@ -692,6 +693,7 @@ router.post(
   }
 });
 
+  try {
   } catch (error) {
   }
 });
