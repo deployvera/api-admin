@@ -310,6 +310,10 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
   }
 });
 
+  res.set("Cache-Control", "no-store");
+  try { res.json({status:"ok",report:await resourceUsageReport(req.user.id,String(req.query.range||"24h"))}); }
+});
+
   try {
   } catch (error) {
     console.error("[journey] yönetim raporu oluşturulamadı:", error.message);
@@ -532,6 +536,7 @@ router.patch(
   },
 );
 
+
   try {
 });
 
@@ -657,7 +662,6 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   try {
 
     }
-    });
   } catch (error) {
   }
 });
@@ -752,7 +756,13 @@ router.post(
 router.post(
   async (req, res) => {
     try {
+  },
+);
 
+router.post(
+  async (req, res) => {
+    try {
+        });
       }
       });
     } catch (error) {
@@ -760,6 +770,7 @@ router.post(
   },
 );
 
+      }
 
   async (req, res) => {
     try {
@@ -768,10 +779,10 @@ router.post(
   },
 );
 
+/**
+ */
   try {
-});
-
-  try {
+    });
   } catch (error) {
   }
 });
