@@ -532,7 +532,6 @@ router.patch(
   },
 );
 
-
   try {
 });
 
@@ -618,7 +617,6 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   }
 });
 
-  try {
 });
 
   try {
@@ -627,6 +625,11 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   try {
 });
 
+  try {
+});
+
+  try {
+});
 
   try {
 });
@@ -654,6 +657,7 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   try {
 
     }
+    });
   } catch (error) {
   }
 });
@@ -765,11 +769,9 @@ router.post(
 );
 
   try {
-    }
 });
 
   try {
-    });
   } catch (error) {
   }
 });
