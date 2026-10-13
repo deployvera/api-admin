@@ -536,8 +536,40 @@ router.patch(
   },
 );
 
+/** GitHub/GitLab bağlantısını Gitea adayına güvenle geçirir; ilk istek trafik değiştirmez. */
+router.post(
+  "/admin/deployments/:id/source-migrations",
+  admin.requireAdminActionReauth,
+  reqBody(["repoUrl", "branch"]),
+  async (req, res) => {
+    try {
+      const userId = await admin.getDeploymentOwner(req.params.id);
+      if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+      const migration = await startAdminGiteaSourceMigration(userId, req.params.id, req.body);
+      await admin.logAdmin(req, "DEPLOYMENT_SOURCE_MIGRATION_START", {
+        targetType: "deployment", targetId: req.params.id,
+        detail: { userId, repoUrl: migration.source_repo_url, branch: migration.source_branch },
+      });
+      res.status(201).json({ status: "Gitea candidate build started", migration });
+    } catch (error) {
+      deployErrorResponse(res, error);
+    }
+  },
+);
+
   try {
+    const userId = await admin.getDeploymentOwner(req.params.id);
+    if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+    res.json({ migration: await getAdminSourceMigration(userId, req.params.id) });
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
 });
+
+/** Aday build sağlıklıysa alan adlarını yeni Gitea uygulamasına aktarır. */
+router.post(
+  "/admin/deployments/:id/source-migration/cutover",
+  admin.requireAdminActionReauth,
 
 router.post("/admin/users/:id/status", admin.requireAdminActionReauth, reqBody(["status"]), async (req, res) => {
   const status = String(req.body.status).toUpperCase();
@@ -619,6 +651,8 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   try {
   } catch (error) {
   }
+});
+
 });
 
   try {

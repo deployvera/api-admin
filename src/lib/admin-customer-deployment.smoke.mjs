@@ -11,6 +11,12 @@ assert.match(source, /const deployment = await runDeploy\(user\.id, created\.id\
 assert.match(source, /router\.patch\(\s*"\/admin\/deployments\/:id\/source",\s*admin\.requireAdminActionReauth/);
 assert.match(source, /updateAdminPublicDeploymentSource\(userId, req\.params\.id, req\.body\)/);
 assert.match(source, /from: \{ repoUrl: before\.repo_url, branch: before\.branch \}/);
+assert.match(source, /router\.patch\(\s*"\/admin\/deployments\/:id\/build-settings",\s*admin\.requireAdminActionReauth,\s*adminDeploymentMutationLimiter/);
+assert.ok(source.indexOf("const adminDeploymentMutationLimiter") < source.indexOf('router.get("/admin/deployments/:id/build-settings"'));
+assert.match(source, /getDeploymentBuildSettings\(userId, req\.params\.id\)/);
+assert.match(source, /updateDeploymentBuildSettings\(userId, req\.params\.id, req\.body\)/);
+assert.match(source, /DEPLOYMENT_BUILD_SETTINGS_UPDATE/);
+assert.doesNotMatch(source, /DEPLOYMENT_BUILD_SETTINGS_UPDATE[\s\S]{0,500}(?:installCommand|buildCommand|startCommand)/);
 assert.match(source, /"\/admin\/deployments\/:id\/source-migrations"/);
 assert.match(source, /startAdminGiteaSourceMigration\(userId, req\.params\.id, req\.body\)/);
 assert.match(source, /"\/admin\/deployments\/:id\/source-migration\/cutover"/);
