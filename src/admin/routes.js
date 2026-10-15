@@ -579,6 +579,20 @@ router.post(
 router.post(
   "/admin/deployments/:id/source-migration/cutover",
   admin.requireAdminActionReauth,
+  async (req, res) => {
+    try {
+      const userId = await admin.getDeploymentOwner(req.params.id);
+      if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+      const deployment = await completeAdminSourceMigration(userId, req.params.id);
+      await admin.logAdmin(req, "DEPLOYMENT_SOURCE_MIGRATION_CUTOVER", {
+        targetType: "deployment", targetId: deployment.id, detail: { userId },
+      });
+      res.json({ status: "Gitea source migration completed", deployment });
+    } catch (error) {
+      deployErrorResponse(res, error);
+    }
+  },
+);
 
 router.post("/admin/users/:id/status", admin.requireAdminActionReauth, reqBody(["status"]), async (req, res) => {
   const status = String(req.body.status).toUpperCase();
@@ -654,15 +668,16 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   }
 });
 
+
   try {
 });
 
+});
   try {
   } catch (error) {
   }
 });
 
-});
 
   try {
 });
