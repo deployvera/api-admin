@@ -15,6 +15,7 @@ const mobilePairLimiter = rateLimit({ name: "admin-mobile-pair", max: 8, windowS
  */
 router.post(
   "/admin/reauth",
+  reqBody(["password"]),
   async (req, res) => {
     try {
       const credential = await verifyCurrentCredential(req.admin.id, req.body.password);
@@ -24,6 +25,7 @@ router.post(
         return res.status(400).json({ status: "Wrong password", code: "WRONG_PASSWORD" });
       }
 
+      if (!internalMode()) await mfa.verify(req.admin.id, req.body.code);
       const actionRequested = req.body.method !== undefined || req.body.path !== undefined;
     } catch (error) {
       if (error instanceof mfa.MfaError || error instanceof ResetError) {
@@ -46,6 +48,7 @@ router.get("/admin/session", admin.requireAdmin, async (req, res) => {
     const state = await mfa.getState(req.user.id);
     res.json({
       status: "ok",
+      mfaEnabled: !internalMode() && state.enabled,
     });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
@@ -54,6 +57,12 @@ router.get("/admin/session", admin.requireAdmin, async (req, res) => {
 
 /** Kodu doğrulayıp kısa ömürlü yönetim kilidini açar. */
   try {
+    const result = internalMode()
+      ? await verifyCurrentPassword(req.user.id, req.body.password)
+        ? { method: "PASSWORD" }
+        : null
+      : await mfa.verify(req.user.id, req.body.code);
+    if (!result) return res.status(400).json({ status: "Wrong password", code: "WRONG_PASSWORD" });
     const grant = await mfa.grantUnlock(req.user.id);
 
     // `{ ...req }` ile sahte bir istek kopyalamak yerine gerçek req
