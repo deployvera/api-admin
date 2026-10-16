@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { generateDeployKey } from "./gitlab-crypto.js";
+
+const source = await readFile(new URL("./gitea-oauth.js", import.meta.url), "utf8");
+const migration = await readFile(new URL("../../db/095_gitea_oauth_connections.sql", import.meta.url), "utf8");
+assert.match(source, /GETDEL.*gitea:oauth/);
+assert.match(source, /read:user read:repository write:repository/);
+assert.match(source, /supportsGranularScopes/);
+assert.match(source, /connectWithPersonalToken/);
+assert.match(source, /request\("\/user", token\)/);
+assert.match(source, /personalTokenAvailable: Boolean\(ORIGIN\)/);
+assert.match(source, /assertRepositoryAccess/);
+assert.match(source, /permissions\.admin/);
+assert.doesNotMatch(routes, /router\.(?:post|get)\("\/gitea\/(?:connect|repositories)", requireAuth, requirePrivilegedAccountUnlock/);
+assert.match(routes, /mfaSetupRequired: !internalMode\(\) && !state\.enabled/);
+assert.match(routes, /if \(!internalMode\(\)\) await mfa\.verify\(req\.admin\.id, req\.body\.code\)/);
+assert.match(migration, /gitea_connections_self/);
+assert.match(migration, /'GITEA'/);
+
+const key = generateDeployKey();
+assert.match(key.privateKey, /BEGIN PRIVATE KEY/);
+assert.match(key.publicKey, /^ssh-ed25519 /);
+assert.ok(Buffer.from(key.publicKey.split(" ")[1], "base64").length >= 40);
+
