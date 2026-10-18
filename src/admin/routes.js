@@ -624,21 +624,7 @@ router.post("/admin/users/:id/status", admin.requireAdminActionReauth, reqBody([
       targetType: "user",
       targetId: req.params.id,
     });
-  } catch (error) {
-    res.status(400).json({ status: "Error", error: error.message });
-  }
 });
-
-/**
- * Yöneticiden şifre sıfırlama — iki yol:
- *   `link`  : kullanıcıya standart sıfırlama bağlantısı gider (önerilen;
- *             hiçbir yerde düz metin şifre durmaz)
- *   `temp`  : geçici şifre atanır, YALNIZCA yöneticiye bir kez gösterilir,
- *             kullanıcı ilk girişte değiştirmek zorunda kalır
- *
- * İkisinde de kullanıcının tüm oturumları düşüyor ve kendisine bildirim
- * e-postası gidiyor.
- */
 
   try {
 });
@@ -722,8 +708,25 @@ async function adminDeploymentContext(deploymentId) {
   try {
     const context = await adminDeploymentContext(req.params.id);
     if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+    await admin.logAdmin(req, "DEPLOYMENT_DETAIL_VIEW", {
+      targetType: "deployment", targetId: req.params.id, detail: { userId: context.userId },
+    });
+    res.json({ status: "ok", ...context });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+/** Teknik destek mesajı; içerik HTML olarak yorumlanmaz ve denetim kaydı tutulur. */
 router.post(
+  "/admin/deployments/:id/contact",
+  admin.requireAdminActionReauth,
+  reqBody(["subject", "message"]),
   async (req, res) => {
+    const subject = String(req.body.subject ?? "").replace(/[\r\n]+/g, " ").trim();
+    const message = String(req.body.message ?? "").trim();
+    if (subject.length < 3 || subject.length > 160 || message.length < 10 || message.length > 4000) {
+      return res.status(400).json({ status: "Invalid message", code: "INVALID_SUPPORT_MESSAGE" });
     }
 
     try {
@@ -780,11 +783,7 @@ router.post(
   },
 );
 
-    try {
-    } catch (error) {
-    }
-
-    });
+}
 
 router.post(
   async (req, res) => {
@@ -811,9 +810,9 @@ router.post(
 
   try {
   } catch (error) {
+  }
 });
 
-    }
 
   try {
     }
@@ -821,6 +820,8 @@ router.post(
 
     }
 
+/**
+ */
   try {
     });
   } catch (error) {
