@@ -631,6 +631,14 @@ router.post("/admin/users/:id/status", admin.requireAdminActionReauth, reqBody([
 
 /**
  * Yöneticiden şifre sıfırlama — iki yol:
+ *   `link`  : kullanıcıya standart sıfırlama bağlantısı gider (önerilen;
+ *             hiçbir yerde düz metin şifre durmaz)
+ *   `temp`  : geçici şifre atanır, YALNIZCA yöneticiye bir kez gösterilir,
+ *             kullanıcı ilk girişte değiştirmek zorunda kalır
+ *
+ * İkisinde de kullanıcının tüm oturumları düşüyor ve kendisine bildirim
+ * e-postası gidiyor.
+ */
 
   try {
 });
@@ -708,8 +716,12 @@ async function adminDeploymentContext(deploymentId) {
 }
 
 /**
+ * Tek dağıtımın yönetici operasyon ekranı.
  *
  */
+  try {
+    const context = await adminDeploymentContext(req.params.id);
+    if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
 router.post(
   async (req, res) => {
     }
@@ -799,7 +811,6 @@ router.post(
 
   try {
   } catch (error) {
-  }
 });
 
     }
