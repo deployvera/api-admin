@@ -624,6 +624,8 @@ router.post("/admin/users/:id/status", admin.requireAdminActionReauth, reqBody([
       targetType: "user",
       targetId: req.params.id,
     });
+  } catch (error) {
+    res.status(400).json({ status: "Error", error: error.message });
 });
 
   try {
