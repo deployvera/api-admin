@@ -22,6 +22,10 @@ assert.match(routes, /router\.post\("\/gitea\/token", requireAuth, requireGiteaC
 assert.match(routes, /router\.get\("\/gitea\/repositories", requireAuth, requireGiteaConnector,/);
 assert.match(deployments, /export async function internalGiteaConnectorAllowed\(userId\) \{\s*return internalGiteaAllowed\(userId\);/);
 assert.match(deployments, /async function internalGiteaAllowed\(userId\) \{\s*if \(internalMode\(\)\) return true;/);
+// Legacy migration keeps auto-deploy only when a webhook was installed, and re-enabling reinstalls it.
+assert.match(deployments, /const webhookId = deployment\.auto_deploy === true\s*\?\s*await createGiteaPushWebhook\(/);
+assert.match(deployments, /source_webhook_id = \$\{webhookId\}, auto_deploy = \$\{webhookId !== null\}/);
+assert.doesNotMatch(deployments, /GITEA_AUTODEPLOY_UNSUPPORTED", "Bu Gitea dağıtımında/);
 assert.match(webhookMigration, /p_internal_mode IS TRUE OR internal_gitea_user_allowed\(d\.user_id\)/);
 assert.doesNotMatch(routes, /router\.(?:post|get)\("\/gitea\/(?:connect|repositories)", requireAuth, requirePrivilegedAccountUnlock/);
 assert.match(routes, /mfaSetupRequired: !internalMode\(\) && !state\.enabled/);
