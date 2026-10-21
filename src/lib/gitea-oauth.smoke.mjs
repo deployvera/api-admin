@@ -16,6 +16,7 @@ assert.match(source, /assertRepositoryAccess/);
 assert.match(source, /permissions\.admin/);
 assert.match(source, /export async function addPushWebhook/);
 assert.match(source, /events: \["push"\]/);
+assert.match(source, /config: \{ url: DEPLOY_WEBHOOK_URL, content_type: "json", secret: pushWebhookSecret\(Number\(repo\.id\)\) \}/);
 assert.match(source, /export const autoDeployConfigured/);
 assert.match(source, /DEPLOY_WEBHOOK_SECRET\)\) return false/);
 assert.match(routes, /router\.post\("\/gitea\/token", requireAuth, requireGiteaConnector, giteaConnectLimiter, reqBody\(\["token"\]\)/);
@@ -38,3 +39,4 @@ assert.match(key.privateKey, /BEGIN PRIVATE KEY/);
 assert.match(key.publicKey, /^ssh-ed25519 /);
 assert.ok(Buffer.from(key.publicKey.split(" ")[1], "base64").length >= 40);
 
+console.log("✓ Gitea OAuth state, per-user encrypted credentials, granular scopes and per-repository webhook secret checks");
