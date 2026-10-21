@@ -26,6 +26,7 @@ assert.match(deployments, /async function internalGiteaAllowed\(userId\) \{\s*if
 // Legacy migration keeps auto-deploy only when a webhook was installed, and re-enabling reinstalls it.
 assert.match(deployments, /const webhookId = deployment\.auto_deploy === true\s*\?\s*await createGiteaPushWebhook\(/);
 assert.match(deployments, /source_webhook_id = \$\{webhookId\}, auto_deploy = \$\{webhookId !== null\}/);
+assert.match(deployments, /if \(provider === "GITEA" && enabled\) \{\s*\/\/[^\n]*\s*const webhookId = await refreshGiteaPushWebhook\(userId, deployment\);/);
 assert.doesNotMatch(deployments, /GITEA_AUTODEPLOY_UNSUPPORTED", "Bu Gitea dağıtımında/);
 assert.match(webhookMigration, /p_internal_mode IS TRUE OR internal_gitea_user_allowed\(d\.user_id\)/);
 assert.doesNotMatch(routes, /router\.(?:post|get)\("\/gitea\/(?:connect|repositories)", requireAuth, requirePrivilegedAccountUnlock/);
@@ -39,4 +40,9 @@ assert.match(key.privateKey, /BEGIN PRIVATE KEY/);
 assert.match(key.publicKey, /^ssh-ed25519 /);
 assert.ok(Buffer.from(key.publicKey.split(" ")[1], "base64").length >= 40);
 
+assert.match(source, /export async function updatePushWebhook/);
+assert.match(source, /method: "PATCH"/);
+assert.match(source, /if \(granularScopes\) url\.searchParams\.set\("scope"/);
+assert.match(routes, /startOAuth\(req\.user\.id, req\.body\?\.allowLegacyAccess === true\)/);
+assert.match(deployments, /refreshGiteaPushWebhook\(userId, deployment\)/);
 console.log("✓ Gitea OAuth state, per-user encrypted credentials, granular scopes and per-repository webhook secret checks");
