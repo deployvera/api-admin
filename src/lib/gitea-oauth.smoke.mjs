@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { generateDeployKey } from "./gitlab-crypto.js";
+import { runInNewContext } from "node:vm";
 
 const source = await readFile(new URL("./gitea-oauth.js", import.meta.url), "utf8");
 const deployments = await readFile(new URL("./deployments.js", import.meta.url), "utf8");
@@ -42,6 +43,16 @@ assert.ok(Buffer.from(key.publicKey.split(" ")[1], "base64").length >= 40);
 
 assert.match(source, /export async function updatePushWebhook/);
 assert.match(source, /method: "PATCH"/);
+assert.match(source, /allowLegacyAccess === true && await legacyOAuthAllowed\(userId\)/);
+for (const [mode, allowed, expected] of [[true,false,true],[false,true,true],[false,false,false]]) {
+  let queries = 0;
+  const allowedFor = runInNewContext(`(${accessSource})`, {
+    internalMode: () => mode,
+    sql: async (_strings, userId) => { assert.equal(userId,'user'); queries++; return [{allowed}]; },
+  });
+  assert.equal(await allowedFor('user'),expected);
+  assert.equal(queries,mode ? 0 : 1);
+}
 assert.match(source, /if \(granularScopes\) url\.searchParams\.set\("scope"/);
 assert.match(routes, /startOAuth\(req\.user\.id, req\.body\?\.allowLegacyAccess === true\)/);
 assert.match(deployments, /refreshGiteaPushWebhook\(userId, deployment\)/);
