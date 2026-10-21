@@ -22,6 +22,10 @@ assert.match(source, /export const autoDeployConfigured/);
 assert.match(source, /DEPLOY_WEBHOOK_SECRET\)\) return false/);
 assert.match(routes, /router\.post\("\/gitea\/token", requireAuth, requireGiteaConnector, giteaConnectLimiter, reqBody\(\["token"\]\)/);
 assert.match(routes, /router\.get\("\/gitea\/repositories", requireAuth, requireGiteaConnector,/);
+const scopeSource = routes.match(/const ACCOUNT_REAUTH_PATH = (.*);/)[1];
+const allowedScope = runInNewContext(scopeSource);
+for (const provider of ["github", "gitlab", "gitea"]) assert.equal(allowedScope.test(`/${provider}`), true);
+for (const path of ["/gitea/token", "/gitea/other", "/gitea?x=1", "/gitea-other"]) assert.equal(allowedScope.test(path), false);
 assert.match(deployments, /export async function internalGiteaConnectorAllowed\(userId\) \{\s*return internalGiteaAllowed\(userId\);/);
 assert.match(deployments, /async function internalGiteaAllowed\(userId\) \{\s*if \(internalMode\(\)\) return true;/);
 // Legacy migration keeps auto-deploy only when a webhook was installed, and re-enabling reinstalls it.
