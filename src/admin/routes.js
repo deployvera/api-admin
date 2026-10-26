@@ -344,6 +344,7 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 });
 
   try {
+    });
   } catch (error) {
     }
   }
@@ -633,29 +634,8 @@ router.post("/admin/users/:id/status", admin.requireAdminActionReauth, reqBody([
  *   `link`  : kullanıcıya standart sıfırlama bağlantısı gider (önerilen;
  *             hiçbir yerde düz metin şifre durmaz)
  *   `temp`  : geçici şifre atanır, YALNIZCA yöneticiye bir kez gösterilir,
- *             kullanıcı ilk girişte değiştirmek zorunda kalır
- *
- * İkisinde de kullanıcının tüm oturumları düşüyor ve kendisine bildirim
- * e-postası gidiyor.
- */
-router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, async (req, res) => {
-  const mode = req.body?.mode === "temp" ? "temp" : "link";
 
   try {
-    const user = await admin.getUser(req.params.id);
-    if (!user) return res.status(404).json({ status: "User not found" });
-
-    if (mode === "temp") {
-      const { tempPassword } = await assignTempPassword(user.id);
-      await admin.logAdmin(req, "PASSWORD_RESET", {
-        targetType: "user",
-        targetId: user.id,
-        detail: { mode: "temp" },
-      });
-      // Geçici şifre yalnızca bu yanıtta; hiçbir yere kaydedilmiyor.
-      return res.json({ status: "Temporary password created", tempPassword });
-    }
-
 });
 
   try {
@@ -752,6 +732,18 @@ router.post(
   admin.requireAdminActionReauth,
   reqBody(["subject", "message"]),
   async (req, res) => {
+    const subject = String(req.body.subject ?? "").replace(/[\r\n]+/g, " ").trim();
+    const message = String(req.body.message ?? "").trim();
+    if (subject.length < 3 || subject.length > 160 || message.length < 10 || message.length > 4000) {
+      return res.status(400).json({ status: "Invalid message", code: "INVALID_SUPPORT_MESSAGE" });
+    }
+
+    try {
+      const context = await adminDeploymentContext(req.params.id);
+      if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+      const result = await sendDeploymentSupportMail({
+        to: context.deployment.user_email,
+        deployment: context.deployment,
     } catch (error) {
     }
   },
@@ -805,7 +797,11 @@ router.post(
   },
 );
 
-}
+    try {
+    } catch (error) {
+    }
+
+    });
 
 router.post(
   async (req, res) => {
@@ -835,7 +831,6 @@ router.post(
   }
 });
 
-    }
 
   try {
 });
@@ -852,6 +847,7 @@ router.post(
 
   try {
   } catch (error) {
+    }
   }
 });
 
@@ -864,13 +860,14 @@ router.post(
   } catch (error) {
   }
 });
+
+
+});
+
 
     try {
     } catch (error) {
     }
-
-});
-
 
 /**
  */
