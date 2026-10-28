@@ -32,6 +32,7 @@ const scopeSource = routes.match(/const ACCOUNT_REAUTH_PATH = (.*);/)[1];
 const allowedScope = runInNewContext(scopeSource);
 for (const provider of ["github", "gitlab", "gitea"]) assert.equal(allowedScope.test(`/${provider}`), true);
 for (const path of ["/gitea/token", "/gitea/other", "/gitea?x=1", "/gitea-other"]) assert.equal(allowedScope.test(path), false);
+assert.match(routes, /const connectorAllowed = giteaOAuth\.isConfigured\(\) && await internalGiteaConnectorAllowed\(req.user.id\)/);
 assert.match(routes, /if \(!giteaOAuth\.isConfigured\(\)\)/);
 assert.match(routes, /if \(!sessionUserId \|\| !giteaOAuth\.isConfigured\(\)\)/);
 assert.match(deployments, /export async function internalGiteaConnectorAllowed\(userId\) \{\s*return internalGiteaAllowed\(userId\);/);
@@ -56,6 +57,7 @@ assert.ok(Buffer.from(key.publicKey.split(" ")[1], "base64").length >= 40);
 assert.match(source, /export async function updatePushWebhook/);
 assert.match(source, /method: "PATCH"/);
 assert.match(source, /allowLegacyAccess === true && await legacyOAuthAllowed\(userId\)/);
+const accessSource = source.match(/(async function legacyOAuthAllowed[\s\S]*?\n})/)[1];
 for (const [mode, allowed, expected] of [[true,false,true],[false,true,true],[false,false,false]]) {
   let queries = 0;
   const allowedFor = runInNewContext(`(${accessSource})`, {
@@ -69,3 +71,10 @@ assert.match(source, /if \(granularScopes\) url\.searchParams\.set\("scope"/);
 assert.match(routes, /startOAuth\(req\.user\.id, req\.body\?\.allowLegacyAccess === true\)/);
 assert.match(deployments, /refreshGiteaPushWebhook\(userId, deployment\)/);
 console.log("✓ Gitea OAuth state, per-user encrypted credentials, granular scopes and per-repository webhook secret checks");
+
+let allowed=false;
+const guardSource=source.match(/async function assertConnectorAllowed[\s\S]*?\n}/)[0];
+const connectorGuard=runInNewContext(`(${guardSource})`,{legacyOAuthAllowed:async()=>allowed,GiteaOAuthError:class extends Error{}});
+await assert.rejects(connectorGuard('fixture'),/INTERNAL_GIT_ACCESS_FORBIDDEN/);allowed=true;await connectorGuard('fixture');
+for(const signature of ['export async function startOAuth(userId, allowLegacyAccess = false)', 'async function validToken(userId)', 'export async function connectWithPersonalToken(userId, rawToken)'])assert.ok(source.includes(signature+' {\n  await assertConnectorAllowed(userId);'));
+assert.match(source,/await assertConnectorAllowed\(userId\);\n  const tokens = await exchange/);

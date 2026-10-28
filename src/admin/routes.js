@@ -745,6 +745,8 @@ router.post(
 
     try {
       const context = await adminDeploymentContext(req.params.id);
+      if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+      const result = await sendDeploymentSupportMail({
   }
 
   }
