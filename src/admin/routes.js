@@ -743,12 +743,11 @@ router.post(
       return res.status(400).json({ status: "Invalid message", code: "INVALID_SUPPORT_MESSAGE" });
     }
 
+    try {
+      const context = await adminDeploymentContext(req.params.id);
   }
 
-  try {
-  } catch (error) {
   }
-});
 
   try {
   } catch (error) {
@@ -767,6 +766,14 @@ router.post(
 });
 
   try {
+    });
+  } catch (error) {
+  }
+});
+
+});
+
+  try {
   } catch (error) {
   }
 });
@@ -783,6 +790,7 @@ router.post(
   },
 );
 
+  });
 
   async (req, res) => {
     try {
@@ -791,40 +799,31 @@ router.post(
   },
 );
 
-    try {
-    }
-
-    });
-
-router.post(
   async (req, res) => {
     try {
-  },
-);
-
-router.post(
-  async (req, res) => {
-    try {
-      });
     } catch (error) {
     }
   },
 );
+
+router.post(
+  async (req, res) => {
+    try {
 
       }
-
       });
     } catch (error) {
     }
   },
 );
 
-  try {
-  } catch (error) {
-  }
-});
 
+  async (req, res) => {
+    try {
+    } catch (error) {
     }
+  },
+);
 
   try {
 });
@@ -857,10 +856,10 @@ router.post(
 
 });
 
-
     try {
     } catch (error) {
     }
+
 
 /**
  */
