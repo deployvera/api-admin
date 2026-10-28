@@ -333,17 +333,17 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 });
 
   try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
     });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
   } catch (error) {
     }
   }
@@ -656,28 +656,13 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
       return res.json({ status: "Temporary password created", tempPassword });
     }
 
-});
-
-  try {
-    const services = await admin.listServices({
-      limit: Number(req.query.limit) || 100,
-      offset: Number(req.query.offset) || 0,
-      status: req.query.status || null,
+    await requestReset(user.email, { ip: clientIp(req) });
+    await admin.logAdmin(req, "PASSWORD_RESET", {
+      targetType: "user",
+      targetId: user.id,
+      detail: { mode: "link" },
     });
-    res.json({ status: "ok", services });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-    const databases = await admin.listDatabases();
-    const engines = {};
-    for (const database of databases) engines[database.engine] = (engines[database.engine] || 0) + 1;
-    res.json({ status: "ok", databases, total: databases.length, engines, platformLogsAvailable: Boolean(process.env.COOLIFY_POSTGRES_UUID) });
-  } catch (error) {
-    console.error("[admin] veritabanı envanteri yüklenemedi:", error.message);
-    res.status(503).json({ status: "Database inventory unavailable" });
   }
 });
 
@@ -758,28 +743,12 @@ router.post(
       return res.status(400).json({ status: "Invalid message", code: "INVALID_SUPPORT_MESSAGE" });
     }
 
-    try {
-      const context = await adminDeploymentContext(req.params.id);
-      if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
-      const result = await sendDeploymentSupportMail({
-        to: context.deployment.user_email,
-        deployment: context.deployment,
-        subject,
-        message,
-      });
-      await admin.logAdmin(req, "DEPLOYMENT_CUSTOMER_EMAIL", {
-        targetType: "deployment", targetId: req.params.id,
-        detail: { userId: context.userId, subject, delivered: result.delivered },
-      });
-      if (!result.delivered) {
-    } catch (error) {
-    }
-  },
-);
-
   }
 
+  try {
+  } catch (error) {
   }
+});
 
   try {
   } catch (error) {
@@ -798,45 +767,34 @@ router.post(
 });
 
   try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
+
+
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
+
+    try {
+    }
+
     });
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
-  });
-
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
 
 router.post(
   async (req, res) => {
@@ -847,8 +805,6 @@ router.post(
 router.post(
   async (req, res) => {
     try {
-        });
-      }
       });
     } catch (error) {
     }
@@ -857,12 +813,23 @@ router.post(
 
       }
 
-  async (req, res) => {
-    try {
+      });
     } catch (error) {
     }
   },
 );
+
+  try {
+  } catch (error) {
+  }
+});
+
+    }
+
+  try {
+});
+
+    }
 
 /**
  */
@@ -887,12 +854,13 @@ router.post(
   }
 });
 
-    try {
-    } catch (error) {
-    }
 
 });
 
+
+    try {
+    } catch (error) {
+    }
 
 /**
  */
