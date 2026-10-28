@@ -344,7 +344,6 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 });
 
   try {
-    });
   } catch (error) {
     }
   }
@@ -643,6 +642,20 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   const mode = req.body?.mode === "temp" ? "temp" : "link";
 
   try {
+    const user = await admin.getUser(req.params.id);
+    if (!user) return res.status(404).json({ status: "User not found" });
+
+    if (mode === "temp") {
+      const { tempPassword } = await assignTempPassword(user.id);
+      await admin.logAdmin(req, "PASSWORD_RESET", {
+        targetType: "user",
+        targetId: user.id,
+        detail: { mode: "temp" },
+      });
+      // Geçici şifre yalnızca bu yanıtta; hiçbir yere kaydedilmiyor.
+      return res.json({ status: "Temporary password created", tempPassword });
+    }
+
 });
 
   try {
