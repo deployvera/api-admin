@@ -625,7 +625,22 @@ router.post("/admin/users/:id/status", admin.requireAdminActionReauth, reqBody([
       targetId: req.params.id,
     });
   } catch (error) {
+    res.status(400).json({ status: "Error", error: error.message });
+  }
 });
+
+/**
+ * Yöneticiden şifre sıfırlama — iki yol:
+ *   `link`  : kullanıcıya standart sıfırlama bağlantısı gider (önerilen;
+ *             hiçbir yerde düz metin şifre durmaz)
+ *   `temp`  : geçici şifre atanır, YALNIZCA yöneticiye bir kez gösterilir,
+ *             kullanıcı ilk girişte değiştirmek zorunda kalır
+ *
+ * İkisinde de kullanıcının tüm oturumları düşüyor ve kendisine bildirim
+ * e-postası gidiyor.
+ */
+router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, async (req, res) => {
+  const mode = req.body?.mode === "temp" ? "temp" : "link";
 
   try {
 });
