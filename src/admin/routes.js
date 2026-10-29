@@ -333,6 +333,7 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 });
 
   try {
+    });
   } catch (error) {
   }
 });
@@ -662,7 +663,33 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
       targetId: user.id,
       detail: { mode: "link" },
     });
+    res.json({ status: "Reset link sent" });
   } catch (error) {
+    console.error("[admin] şifre sıfırlanamadı:", error);
+    res.status(500).json({ status: "Error" });
+  }
+});
+
+  try {
+    const services = await admin.listServices({
+      limit: Number(req.query.limit) || 100,
+      offset: Number(req.query.offset) || 0,
+      status: req.query.status || null,
+    });
+    res.json({ status: "ok", services });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+    const databases = await admin.listDatabases();
+    const engines = {};
+    for (const database of databases) engines[database.engine] = (engines[database.engine] || 0) + 1;
+    res.json({ status: "ok", databases, total: databases.length, engines, platformLogsAvailable: Boolean(process.env.COOLIFY_POSTGRES_UUID) });
+  } catch (error) {
+    console.error("[admin] veritabanı envanteri yüklenemedi:", error.message);
+    res.status(503).json({ status: "Database inventory unavailable" });
   }
 });
 
@@ -747,9 +774,17 @@ router.post(
       const context = await adminDeploymentContext(req.params.id);
       if (!context) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
       const result = await sendDeploymentSupportMail({
-  }
+        to: context.deployment.user_email,
+        deployment: context.deployment,
+        subject,
+        message,
 
   }
+
+  try {
+  } catch (error) {
+  }
+});
 
   try {
   } catch (error) {
@@ -765,14 +800,6 @@ router.post(
     });
   } catch (error) {
   }
-});
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
 });
 
   try {
@@ -792,7 +819,6 @@ router.post(
   },
 );
 
-  });
 
   async (req, res) => {
     try {
@@ -801,31 +827,41 @@ router.post(
   },
 );
 
-  async (req, res) => {
     try {
     } catch (error) {
     }
+
+    });
+
+router.post(
+  async (req, res) => {
+    try {
   },
 );
 
 router.post(
   async (req, res) => {
     try {
-
-      }
       });
     } catch (error) {
     }
   },
 );
 
+      }
 
-  async (req, res) => {
-    try {
+      });
     } catch (error) {
     }
   },
 );
+
+  try {
+  } catch (error) {
+  }
+});
+
+    }
 
   try {
 });
