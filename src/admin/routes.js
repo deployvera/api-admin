@@ -321,6 +321,7 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
   }
 });
 
+
   res.set("Cache-Control", "no-store");
   try { res.json({status:"ok",report:await resourceUsageReport(req.user.id,String(req.query.range||"24h"))}); }
 });
