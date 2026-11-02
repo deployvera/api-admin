@@ -779,13 +779,15 @@ router.post(
       });
       await admin.logAdmin(req, "DEPLOYMENT_CUSTOMER_EMAIL", {
         targetType: "deployment", targetId: req.params.id,
-
+        detail: { userId: context.userId, subject, delivered: result.delivered },
+      });
+      if (!result.delivered) {
+        return res.status(503).json({ status: "Mail delivery unavailable", code: "MAIL_DELIVERY_UNAVAILABLE" });
+      }
+      res.json({ status: "sent", delivered: true });
   }
 
-  try {
-  } catch (error) {
   }
-});
 
   try {
   } catch (error) {
@@ -804,6 +806,14 @@ router.post(
 });
 
   try {
+    });
+  } catch (error) {
+  }
+});
+
+});
+
+  try {
   } catch (error) {
   }
 });
@@ -820,6 +830,7 @@ router.post(
   },
 );
 
+  });
 
   async (req, res) => {
     try {
@@ -828,11 +839,12 @@ router.post(
   },
 );
 
+  async (req, res) => {
     try {
     } catch (error) {
     }
-
-    });
+  },
+);
 
 router.post(
   async (req, res) => {
@@ -843,6 +855,8 @@ router.post(
 router.post(
   async (req, res) => {
     try {
+        });
+      }
       });
     } catch (error) {
     }
@@ -851,23 +865,12 @@ router.post(
 
       }
 
-      });
+  async (req, res) => {
+    try {
     } catch (error) {
     }
   },
 );
-
-  try {
-  } catch (error) {
-  }
-});
-
-    }
-
-  try {
-});
-
-    }
 
 /**
  */
