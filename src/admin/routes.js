@@ -671,12 +671,6 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   }
 });
 
-  try {
-    const services = await admin.listServices({
-      limit: Number(req.query.limit) || 100,
-      offset: Number(req.query.offset) || 0,
-      status: req.query.status || null,
-    });
   }
 });
 
@@ -785,9 +779,19 @@ router.post(
         return res.status(503).json({ status: "Mail delivery unavailable", code: "MAIL_DELIVERY_UNAVAILABLE" });
       }
       res.json({ status: "sent", delivered: true });
-  }
+    } catch (error) {
+      console.error(`[admin] teknik destek e-postası gönderilemedi: ${error.message}`);
+      res.status(502).json({ status: "Mail delivery failed", code: "MAIL_DELIVERY_FAILED" });
+    }
+  },
+);
 
   }
+
+  try {
+  } catch (error) {
+  }
+});
 
   try {
   } catch (error) {
@@ -806,14 +810,6 @@ router.post(
 });
 
   try {
-    });
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
   } catch (error) {
   }
 });
@@ -830,7 +826,6 @@ router.post(
   },
 );
 
-  });
 
   async (req, res) => {
     try {
@@ -839,12 +834,10 @@ router.post(
   },
 );
 
-  async (req, res) => {
     try {
     } catch (error) {
     }
-  },
-);
+}
 
 router.post(
   async (req, res) => {
@@ -855,8 +848,6 @@ router.post(
 router.post(
   async (req, res) => {
     try {
-        });
-      }
       });
     } catch (error) {
     }
@@ -865,19 +856,24 @@ router.post(
 
       }
 
-  async (req, res) => {
-    try {
+      });
     } catch (error) {
     }
   },
 );
 
-/**
- */
   try {
-    });
   } catch (error) {
   }
+});
+
+    }
+
+  try {
+    }
+});
+
+  try {
 });
 
   try {
@@ -893,15 +889,14 @@ router.post(
   try {
   } catch (error) {
   }
-});
-
-
 });
 
     try {
     } catch (error) {
     }
 
+});
+
 
 /**
  */
@@ -920,6 +915,7 @@ router.post(
   }
 });
 
+  try {
   } catch (error) {
   }
 });
@@ -956,6 +952,8 @@ router.post(
   } catch (error) {
   }
 });
+
+  }
 
   try {
   } catch (error) {
