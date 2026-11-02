@@ -677,9 +677,6 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
       offset: Number(req.query.offset) || 0,
       status: req.query.status || null,
     });
-    res.json({ status: "ok", services });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -779,6 +776,9 @@ router.post(
         deployment: context.deployment,
         subject,
         message,
+      });
+      await admin.logAdmin(req, "DEPLOYMENT_CUSTOMER_EMAIL", {
+        targetType: "deployment", targetId: req.params.id,
 
   }
 
