@@ -678,8 +678,6 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
       status: req.query.status || null,
     });
     res.json({ status: "ok", services });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
