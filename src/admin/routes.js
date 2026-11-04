@@ -671,6 +671,15 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
   }
 });
 
+  try {
+    const services = await admin.listServices({
+      limit: Number(req.query.limit) || 100,
+      offset: Number(req.query.offset) || 0,
+      status: req.query.status || null,
+    });
+    res.json({ status: "ok", services });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -786,12 +795,12 @@ router.post(
   },
 );
 
+/** Teknik destek için müşteri dağıtımının çalışma kayıtlarını okur. */
+  try {
+    const userId = await admin.getDeploymentOwner(req.params.id);
   }
 
-  try {
-  } catch (error) {
   }
-});
 
   try {
   } catch (error) {
@@ -810,8 +819,11 @@ router.post(
 });
 
   try {
+    });
   } catch (error) {
   }
+});
+
 });
 
   try {
@@ -837,7 +849,8 @@ router.post(
     try {
     } catch (error) {
     }
-}
+
+    });
 
 router.post(
   async (req, res) => {
