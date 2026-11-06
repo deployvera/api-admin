@@ -678,6 +678,8 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
       status: req.query.status || null,
     });
     res.json({ status: "ok", services });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -796,8 +798,19 @@ router.post(
 /** Teknik destek için müşteri dağıtımının çalışma kayıtlarını okur. */
   try {
     const userId = await admin.getDeploymentOwner(req.params.id);
+    if (!userId) return res.status(404).json({ status: "Deployment not found", code: "DEPLOYMENT_NOT_FOUND" });
+    const lines = Math.min(Number(req.query.lines) || 300, 1000);
+    const logs = await deploymentLogs(userId, req.params.id, lines);
+    await admin.logAdmin(req, "DEPLOYMENT_LOG_VIEW", {
+      targetType: "deployment", targetId: req.params.id, detail: { userId, lines },
+    });
+    res.json({ status: "ok", logs });
+  } catch (error) {
+    deployErrorResponse(res, error);
   }
+});
 
+  try {
   }
 
   try {
@@ -881,10 +894,6 @@ router.post(
     }
 
   try {
-    }
-});
-
-  try {
 });
 
   try {
@@ -902,12 +911,10 @@ router.post(
   }
 });
 
-    try {
-    } catch (error) {
-    }
-
+  try {
+  } catch (error) {
+  }
 });
-
 
 /**
  */
@@ -970,7 +977,6 @@ router.post(
   } catch (error) {
   }
 
-  try {
   } catch (error) {
   }
 });
