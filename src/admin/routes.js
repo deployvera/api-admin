@@ -334,6 +334,7 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
   }
 });
 
+  try {
     });
   } catch (error) {
   }
@@ -677,6 +678,17 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
       offset: Number(req.query.offset) || 0,
       status: req.query.status || null,
     });
+    res.json({ status: "ok", services });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+    const databases = await admin.listDatabases();
+    const engines = {};
+    for (const database of databases) engines[database.engine] = (engines[database.engine] || 0) + 1;
+    res.json({ status: "ok", databases, total: databases.length, engines, platformLogsAvailable: Boolean(process.env.COOLIFY_POSTGRES_UUID) });
   } catch (error) {
   }
 });
@@ -829,13 +841,10 @@ router.post(
   }
 });
 
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
+  try {
+  } catch (error) {
+  }
+});
 
   async (req, res) => {
     try {
@@ -844,43 +853,69 @@ router.post(
   },
 );
 
+  });
+
+  async (req, res) => {
     try {
     } catch (error) {
     }
+  },
+);
 
-    });
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
 
 router.post(
   async (req, res) => {
     try {
-  },
-);
-
-router.post(
-  async (req, res) => {
-    try {
-      });
-    } catch (error) {
-    }
-  },
-);
 
       }
-
       });
     } catch (error) {
     }
   },
 );
 
+
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
+
   try {
-  } catch (error) {
-  }
 });
 
+    try {
+    } catch (error) {
     }
 
   try {
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
 });
 
   try {
@@ -903,8 +938,6 @@ router.post(
   }
 });
 
-/**
- */
   try {
   } catch (error) {
   }
@@ -915,27 +948,10 @@ router.post(
   }
 });
 
-  try {
-  } catch (error) {
-  }
 });
 
   try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
+    });
   } catch (error) {
   }
 });
@@ -951,19 +967,7 @@ router.post(
   }
 });
 
-});
-
   try {
-  } catch (error) {
-  }
-});
-
-  }
-
-  try {
-  } catch (error) {
-  }
-
   } catch (error) {
   }
 });
