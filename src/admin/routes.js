@@ -314,10 +314,11 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 }
 
   try {
-    // Ciro rakamları da counts içinde: ayrı bir sorgu RLS yüzünden sıfır
-    // dönüyordu (bkz. lib/invoices.js'teki not).
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
   }
 });
 
@@ -333,7 +334,6 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
   }
 });
 
-  try {
     });
   } catch (error) {
   }
@@ -677,20 +677,7 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
       offset: Number(req.query.offset) || 0,
       status: req.query.status || null,
     });
-    res.json({ status: "ok", services });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-    const databases = await admin.listDatabases();
-    const engines = {};
-    for (const database of databases) engines[database.engine] = (engines[database.engine] || 0) + 1;
-    res.json({ status: "ok", databases, total: databases.length, engines, platformLogsAvailable: Boolean(process.env.COOLIFY_POSTGRES_UUID) });
-  } catch (error) {
-    console.error("[admin] veritabanı envanteri yüklenemedi:", error.message);
-    res.status(503).json({ status: "Database inventory unavailable" });
   }
 });
 
