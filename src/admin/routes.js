@@ -314,20 +314,29 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 }
 
   try {
-    // Ciro rakamları da counts içinde: ayrı bir sorgu RLS yüzünden sıfır
-    // dönüyordu (bkz. lib/invoices.js'teki not).
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
+
+  try {
+  }
+});
+
 
   res.set("Cache-Control", "no-store");
+  try { res.json({status:"ok",report:await resourceUsageReport(req.user.id,String(req.query.range||"24h"))}); }
+});
+
   try {
+  } catch (error) {
+    console.error("[journey] yönetim raporu oluşturulamadı:", error.message);
+    res.status(500).json({ status: "Error loading product journey", code: "JOURNEY_REPORT_FAILED" });
   }
 });
 
-});
-
+  try {
+    });
+  } catch (error) {
   }
 });
 
@@ -337,16 +346,9 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 });
 
   try {
-    const scope = String(req.query.scope || "VERIFIED").toUpperCase();
-    if (!["VERIFIED", "PENDING", "ALL"].includes(scope)) {
-      return res.status(400).json({ status: "Invalid user scope", code: "INVALID_USER_SCOPE" });
-    }
-    const users = await admin.listUsers({
-      limit: Math.min(Number(req.query.limit) || 50, 200),
-      offset: Number(req.query.offset) || 0,
-      search: req.query.q ? String(req.query.q).slice(0, 100) : null,
-      scope,
     });
+  } catch (error) {
+    }
   }
 });
 
@@ -683,6 +685,7 @@ const newsletterFailure = (res, error) => {
   } catch (error) { newsletterFailure(res, error); }
 });
 
+  try { res.json({ status: "ok", campaigns: (await newsletter.listCampaigns()).map((row) => ({ ...row, running: newsletter.isRunning(row.id) })) }); } catch (error) { newsletterFailure(res, error); }
 });
 
 router.post("/admin/newsletter/campaigns", admin.requireAdminUnlocked, reqBody(["kind", "subjects", "bodies"]), async (req, res) => {
@@ -705,6 +708,15 @@ router.post("/admin/newsletter/campaigns/:id/test", admin.requireAdminActionReau
     const result = await newsletter.sendTest(campaign, { to: req.admin.email, language });
     await admin.logAdmin(req, "NEWSLETTER_TEST", { targetType: "newsletter_campaign", targetId: campaign.id, detail: { language: result.language } });
     res.json({ status: "Test sent", language: result.language });
+  } catch (error) { newsletterFailure(res, error); }
+});
+
+router.post("/admin/newsletter/campaigns/:id/cancel", admin.requireAdminActionReauth, async (req, res) => {
+  if (!uuidParam.test(req.params.id)) return res.status(404).json({ status: "Not found" });
+  try {
+    await newsletter.cancelCampaign(req.params.id);
+    await admin.logAdmin(req, "NEWSLETTER_CANCEL", { targetType: "newsletter_campaign", targetId: req.params.id });
+    res.json({ status: "Cancelled" });
   } catch (error) { newsletterFailure(res, error); }
 });
 
