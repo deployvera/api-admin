@@ -750,6 +750,8 @@ router.post("/admin/newsletter/campaigns/:id/send", admin.requireAdminActionReau
     for (const database of databases) engines[database.engine] = (engines[database.engine] || 0) + 1;
     res.json({ status: "ok", databases, total: databases.length, engines, platformLogsAvailable: Boolean(process.env.COOLIFY_POSTGRES_UUID) });
   } catch (error) {
+    console.error("[admin] veritabanı envanteri yüklenemedi:", error.message);
+    res.status(503).json({ status: "Database inventory unavailable" });
   }
 });
 
@@ -870,9 +872,13 @@ router.post(
 });
 
   try {
+  } catch (error) {
+    deployErrorResponse(res, error);
   }
+});
 
   try {
+    const userId = await admin.getDeploymentOwner(req.params.id);
   } catch (error) {
   }
 });
