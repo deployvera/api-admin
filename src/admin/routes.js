@@ -314,29 +314,20 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 }
 
   try {
+    // Ciro rakamları da counts içinde: ayrı bir sorgu RLS yüzünden sıfır
+    // dönüyordu (bkz. lib/invoices.js'teki not).
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
-
-  try {
-  }
-});
-
 
   res.set("Cache-Control", "no-store");
-  try { res.json({status:"ok",report:await resourceUsageReport(req.user.id,String(req.query.range||"24h"))}); }
-});
-
   try {
-  } catch (error) {
-    console.error("[journey] yönetim raporu oluşturulamadı:", error.message);
-    res.status(500).json({ status: "Error loading product journey", code: "JOURNEY_REPORT_FAILED" });
   }
 });
 
-  try {
-    });
-  } catch (error) {
+});
+
   }
 });
 
@@ -346,9 +337,16 @@ for (const action of ["deploy", "start", "stop", "restart"]) {
 });
 
   try {
-    });
-  } catch (error) {
+    const scope = String(req.query.scope || "VERIFIED").toUpperCase();
+    if (!["VERIFIED", "PENDING", "ALL"].includes(scope)) {
+      return res.status(400).json({ status: "Invalid user scope", code: "INVALID_USER_SCOPE" });
     }
+    const users = await admin.listUsers({
+      limit: Math.min(Number(req.query.limit) || 50, 200),
+      offset: Number(req.query.offset) || 0,
+      search: req.query.q ? String(req.query.q).slice(0, 100) : null,
+      scope,
+    });
   }
 });
 
@@ -670,6 +668,56 @@ router.post("/admin/users/:id/reset-password", admin.requireAdminActionReauth, a
     console.error("[admin] şifre sıfırlanamadı:", error);
     res.status(500).json({ status: "Error" });
   }
+});
+
+const newsletterFailure = (res, error) => {
+  if (error instanceof newsletter.NewsletterError) return res.status(error.status).json({ status: "Error", code: error.code });
+  console.error(`[newsletter] ${error.message}`);
+  return res.status(500).json({ status: "Error", code: "NEWSLETTER_FAILED" });
+};
+
+  try {
+    const kind = String(req.query.kind || "NOTICE").toUpperCase();
+    if (!["MARKETING", "NOTICE"].includes(kind)) return res.status(400).json({ status: "Invalid kind", code: "INVALID_KIND" });
+    res.json({ status: "ok", ...(await newsletter.audienceSummary(kind)) });
+  } catch (error) { newsletterFailure(res, error); }
+});
+
+});
+
+router.post("/admin/newsletter/campaigns", admin.requireAdminUnlocked, reqBody(["kind", "subjects", "bodies"]), async (req, res) => {
+  const content = validateCampaignContent({ kind: String(req.body.kind).toUpperCase(), subjects: req.body.subjects, bodies: req.body.bodies });
+  if (!content.ok) return res.status(400).json({ status: "Invalid campaign", code: content.code });
+  try {
+    const campaign = await newsletter.createCampaign({ kind: String(req.body.kind).toUpperCase(), subjects: content.subjects, bodies: content.bodies, adminId: req.admin.id });
+    await admin.logAdmin(req, "NEWSLETTER_DRAFT", { targetType: "newsletter_campaign", targetId: campaign.id });
+    res.status(201).json({ status: "ok", campaign });
+  } catch (error) { newsletterFailure(res, error); }
+});
+
+router.post("/admin/newsletter/campaigns/:id/test", admin.requireAdminActionReauth, async (req, res) => {
+  if (!uuidParam.test(req.params.id)) return res.status(404).json({ status: "Not found" });
+  try {
+    const campaign = await newsletter.getCampaign(req.params.id);
+    if (!campaign) return res.status(404).json({ status: "Not found" });
+    // Test postası yalnızca yöneticinin kendi doğrulanmış adresine gider.
+    const language = ["tr", "en", "zh", "de", "fr"].includes(req.body?.language) ? req.body.language : "tr";
+    const result = await newsletter.sendTest(campaign, { to: req.admin.email, language });
+    await admin.logAdmin(req, "NEWSLETTER_TEST", { targetType: "newsletter_campaign", targetId: campaign.id, detail: { language: result.language } });
+    res.json({ status: "Test sent", language: result.language });
+  } catch (error) { newsletterFailure(res, error); }
+});
+
+router.post("/admin/newsletter/campaigns/:id/send", admin.requireAdminActionReauth, async (req, res) => {
+  if (!uuidParam.test(req.params.id)) return res.status(404).json({ status: "Not found" });
+  try {
+    const campaign = await newsletter.getCampaign(req.params.id);
+    if (!campaign) return res.status(404).json({ status: "Not found" });
+    const audience = await newsletter.audienceSummary(campaign.kind);
+    await newsletter.startCampaign(campaign.id);
+    await admin.logAdmin(req, "NEWSLETTER_SEND", { targetType: "newsletter_campaign", targetId: campaign.id, detail: { kind: campaign.kind, recipients: audience.total } });
+    res.status(202).json({ status: "Sending", recipients: audience.total });
+  } catch (error) { newsletterFailure(res, error); }
 });
 
   try {
