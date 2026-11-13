@@ -52,6 +52,7 @@ import crypto from "crypto";
   }
 });
 
+  try {
   } catch {
   }
 
@@ -90,65 +91,58 @@ import crypto from "crypto";
   try {
 
 
-
     }
+
+      });
+    }
+
   } catch (error) {
   }
 });
 
 });
+});
+
+  },
 
 
+  } catch (error) {
   }
-  }
-
 });
 
 router.post(
   async (req, res) => {
 
+    }
+    }
+
+    try {
     } catch (error) {
     }
   },
 );
 
-
   }
 
 
-      });
-    }
-
-      }
-
-      }
-
-  } catch (error) {
   }
-});
 
       });
     }
 
 
-      });
-    }
-
-
-
-    }
-      });
-    }
-
-  } catch (error) {
   }
-});
-
-
 
   try {
+    }
+    }
+      });
+    }
 
-    });
+  } catch (error) {
+  }
+});
+
 
 });
 
