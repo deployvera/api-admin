@@ -1,6 +1,22 @@
+  }
+});
+
   try {
-    });
   } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+/**
+ */
+  try {
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -17,43 +33,6 @@ router.post(
   },
 );
 
-/**
- */
-  try {
-
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-/**
- */
-  try {
-    });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-
-
-  } catch (error) {
-  }
-});
-
-router.post(
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
 
   async (req, res) => {
     try {
@@ -68,7 +47,6 @@ router.post(
     }
   },
 );
-
 
 router.post(
   async (req, res) => {
@@ -86,21 +64,26 @@ router.post(
 );
 
 
+  async (req, res) => {
+    try {
+    } catch (error) {
     }
+  },
+);
+
+});
+  }
+
+  try {
     }
 });
+
   try {
   } catch (error) {
   }
 });
 
-});
   }
-});
-
-  try {
-});
-
     });
 
 
@@ -117,17 +100,7 @@ router.post(
 });
 });
 });
-});
-});
 
-
-
-
-  } catch (error) {
-  }
-});
-
-  try {
   } catch (error) {
   }
 });
@@ -138,6 +111,8 @@ router.post(
   try {
   } catch (error) {
   }
+});
+
 });
 
   try {
@@ -193,6 +168,10 @@ router.post(
 
 
   try {
+    });
+  } catch (error) {
+  }
+
   } catch (error) {
   }
 });
@@ -228,17 +207,11 @@ router.post(
   }
 });
 
-});
-
-});
-
 
   try {
 });
 
-});
 
-});
 
   try {
   } catch (error) {
@@ -251,35 +224,42 @@ router.post(
 });
 
   try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+
+
+  try {
+});
+
+  try {
+});
+
+  try {
+});
+
+  try {
+  } catch (error) {
+  }
 });
 
     try {
     } catch (error) {
     }
 
-  try {
-    });
-  } catch (error) {
-  }
 });
 
-  try {
-  } catch (error) {
-  }
-});
 
-  try {
-  } catch (error) {
-  }
-});
 
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
+/**
+ */
   try {
   } catch (error) {
   }
@@ -310,10 +290,7 @@ router.post(
   }
 });
 
-});
-
   try {
-    });
   } catch (error) {
   }
 });
@@ -328,6 +305,19 @@ router.post(
   } catch (error) {
   }
 });
+
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  }
+
+  try {
+  } catch (error) {
+  }
 
   try {
   } catch (error) {
