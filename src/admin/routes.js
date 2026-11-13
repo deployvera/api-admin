@@ -1,8 +1,8 @@
-  }
-});
 
   try {
+
   } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -15,10 +15,13 @@
 /**
  */
   try {
+    });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
+
+
 
   try {
   } catch (error) {
@@ -33,7 +36,6 @@ router.post(
   },
 );
 
-
   async (req, res) => {
     try {
     } catch (error) {
@@ -48,11 +50,6 @@ router.post(
   },
 );
 
-router.post(
-  async (req, res) => {
-    try {
-  },
-);
 
 router.post(
   async (req, res) => {
@@ -73,17 +70,18 @@ router.post(
 
 });
   }
-
-  try {
-    }
-});
-
   try {
   } catch (error) {
   }
 });
 
-  }
+});
+  try {
+});
+
+  try {
+});
+
     });
 
 
@@ -94,36 +92,7 @@ router.post(
 
 
 
-
-
-});
-});
-});
-});
-
-  } catch (error) {
   }
-});
-
-  try {
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
   try {
 });
 
@@ -144,6 +113,7 @@ router.post(
 });
 
   try {
+
   } catch (error) {
   }
 });
@@ -152,8 +122,12 @@ router.post(
   }
 });
 
+  try {
 });
 
+  try {
+  } catch (error) {
+  }
 });
 
 
@@ -171,9 +145,6 @@ router.post(
     });
   } catch (error) {
   }
-
-  } catch (error) {
-  }
 });
 
   try {
@@ -207,6 +178,10 @@ router.post(
   }
 });
 
+});
+
+});
+
 
   try {
 });
@@ -228,12 +203,17 @@ router.post(
   }
 });
 
+
+
+
+
+
   try {
-  } catch (error) {
-  }
 });
 
 
+  try {
+});
 
 
   try {
