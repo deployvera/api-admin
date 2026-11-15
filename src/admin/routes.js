@@ -1,107 +1,54 @@
-  } catch (error) {
+import bcrypt from "bcryptjs";
+import crypto from "crypto";
+
+
+}
+
+
+/**
+ *
+ */
+
+ */
+
+
+
   }
+
+
+  }
+
+  }
+
+
+  }
+
 });
 
-router.post(
-  async (req, res) => {
+  }
+});
+});
+
+
     try {
     } catch (error) {
     }
-  },
-);
 
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
-
-router.post(
-  async (req, res) => {
-    try {
-  },
-);
-
-
-router.post(
-  async (req, res) => {
-    try {
-      });
-    } catch (error) {
-    }
-  },
-);
-
-
-    }
-    }
-});
   try {
+      }
+    }
   } catch (error) {
   }
 });
-
 });
 
-  }
-  try {
-});
 
-    });
 
-    });
 
 
 });
 
-};
 
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
 });
 
   try {
@@ -136,13 +83,15 @@ router.post(
     });
   } catch (error) {
   }
-});
-
+}
 
   try {
   } catch (error) {
   }
 });
+
+
+    }
 
   try {
   } catch (error) {
@@ -216,6 +165,7 @@ router.post(
     }
 
   try {
+  } catch (error) {
   }
 });
 
