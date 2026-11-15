@@ -38,7 +38,6 @@ router.post(
 
 
 router.post(
-  async (req, res) => {
     try {
       });
     } catch (error) {
@@ -89,8 +88,6 @@ router.post(
 });
 
   try {
-  } catch (error) {
-  }
 });
 
   try {
@@ -103,6 +100,11 @@ router.post(
   }
 });
 
+  try {
+  } catch (error) {
+  }
+});
+
 });
 
   try {
@@ -114,7 +116,6 @@ router.post(
   try {
 });
 
-  try {
 });
 
 });
@@ -172,9 +173,6 @@ router.post(
 });
 
   try {
-});
-
-  try {
   } catch (error) {
     deployErrorResponse(res, error);
   }
@@ -194,10 +192,12 @@ router.post(
 
   try {
   } catch (error) {
+    deployErrorResponse(res, error);
   }
 });
 
 
+  }
 }
 
   try {
@@ -225,7 +225,6 @@ router.post(
 
   try {
 });
-
   try {
   } catch (error) {
   }
