@@ -26,8 +26,10 @@ assert.match(source, /events: \["push"\]/);
 assert.match(source, /config: \{ url: DEPLOY_WEBHOOK_URL, content_type: "json", secret: pushWebhookSecret\(Number\(repo\.id\)\) \}/);
 assert.match(source, /export const autoDeployConfigured/);
 assert.match(source, /DEPLOY_WEBHOOK_SECRET\)\) return false/);
+assert.match(routes, /router\.post\("\/gitea\/connect", requireAuth, requireGiteaConnector, requirePrivilegedAccountUnlock, giteaConnectLimiter/);
 assert.match(routes, /router\.post\("\/gitea\/token", requireAuth, requireGiteaConnector, giteaConnectLimiter, reqBody\(\["token"\]\)/);
 assert.match(routes, /router\.get\("\/gitea\/repositories", requireAuth, requireGiteaConnector,/);
+assert.match(routes, /router\.delete\("\/gitea", requireAuth, requirePrivilegedAccountUnlock, requireAccountReauth,/);
 const scopeSource = routes.match(/const ACCOUNT_REAUTH_PATH = (.*);/)[1];
 const allowedScope = runInNewContext(scopeSource);
 for (const provider of ["github", "gitlab", "gitea"]) assert.equal(allowedScope.test(`/${provider}`), true);
@@ -37,6 +39,7 @@ assert.match(routes, /if \(!giteaOAuth\.isConfigured\(\)\)/);
 assert.match(routes, /if \(!sessionUserId \|\| !giteaOAuth\.isConfigured\(\)\)/);
 assert.match(deployments, /export async function internalGiteaConnectorAllowed\(userId\) \{\s*return internalGiteaAllowed\(userId\);/);
 assert.match(deployments, /async function internalGiteaAllowed\(userId\) \{\s*if \(internalMode\(\)\) return true;/);
+assert.match(deployments, /gitea_push_deployment_targets_v2\(\$\{repoUrl\}, \$\{branch\}, \$\{internalMode\(\)\}\)/);
 // Legacy migration keeps auto-deploy only when a webhook was installed, and re-enabling reinstalls it.
 assert.match(deployments, /const webhookId = deployment\.auto_deploy === true\s*\?\s*await createGiteaPushWebhook\(/);
 assert.match(deployments, /source_webhook_id = \$\{webhookId\}, auto_deploy = \$\{webhookId !== null\}/);
@@ -70,6 +73,9 @@ for (const [mode, allowed, expected] of [[true,false,true],[false,true,true],[fa
 assert.match(source, /if \(granularScopes\) url\.searchParams\.set\("scope"/);
 assert.match(routes, /startOAuth\(req\.user\.id, req\.body\?\.allowLegacyAccess === true\)/);
 assert.match(deployments, /refreshGiteaPushWebhook\(userId, deployment\)/);
+// Bulgu 14: yönetici hesabı için /gitea/connect ve DELETE /gitea de yönetim kilidi ister (GitHub/GitLab ile aynı).
+assert.match(routes, /router\.post\("\/gitea\/connect", requireAuth, requireGiteaConnector, requirePrivilegedAccountUnlock,/);
+assert.match(routes, /router\.delete\("\/gitea", requireAuth, requirePrivilegedAccountUnlock, requireAccountReauth,/);
 console.log("✓ Gitea OAuth state, per-user encrypted credentials, granular scopes and per-repository webhook secret checks");
 
 let allowed=false;

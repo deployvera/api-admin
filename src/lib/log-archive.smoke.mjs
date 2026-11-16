@@ -323,6 +323,24 @@ console.log("✓ pure helpers: hashing, redaction, truncation and chain verifica
   assert.equal(await captureLifecycleFromRequest({ ...req, user: undefined }, 200, `/deployments/${DEP}/deploy`, "x", options), false);
   assert.equal(await captureLifecycleFromRequest(req, 500, `/deployments/${DEP}/stop`, "203.0.113.9", options), true);
   assert.equal(JSON.parse(gunzipSync(rows[1].content_gzip).toString()).result, "FAILED");
+  // Bulgu A: başarısız istek (404/429/5xx) başkasının dağıtım zincirine yazılamaz; aktörün kendi zincirine düşer.
+  assert.equal(rows[0].deployment_id, DEP, "çözülmüş sahip + başarı: dağıtım zinciri");
+  assert.equal(rows[1].deployment_id ?? null, null, "başarısız istek dağıtım zincirine yazılmaz");
+  assert.equal(rows[1].user_id, USER, "başarısız istek aktörün kendi zincirinde");
+  const VICTIM = "99999999-9999-4999-8999-999999999999";
+  const A = fakeDb(); const optA = { deps: { archive: (input) => archiveLog({ ...input, db: A.db }) } }; const arows = A.rows;
+  const before = arows.length;
+  const unresolved = { method: "POST", body: {}, user: { id: USER, email: "evil@example.test", role: "user" }, headers: {} };
+  assert.equal(await captureLifecycleFromRequest(unresolved, 404, `/deployments/${VICTIM}/stop`, "x", optA), true);
+  assert.equal(arows[before].deployment_id ?? null, null, "sahiplik çözülmemiş: dağıtım zinciri yok");
+  assert.equal(arows[before].user_id, USER);
+  assert.ok(!arows.some((r) => r.deployment_id === VICTIM && r.id !== undefined && r.chain_key === `deployment:${VICTIM}`), "kurban zincirine kayıt eklenmedi");
+  // Çözülmüş ama başarısız (örn. 429) da dağıtım zincirine yazılmaz.
+  assert.equal(await captureLifecycleFromRequest({ ...req }, 429, `/deployments/${DEP}/stop`, "x", optA), true);
+  assert.equal(arows[arows.length - 1].deployment_id ?? null, null);
+  // Büyük/küçük harf ve çift eğik çizgi varyantları aynı kurala tabi.
+  assert.equal(lifecycleFromRequest("POST", `/Deployments/${DEP}/STOP`)?.action, "STOP");
+  assert.equal(lifecycleFromRequest("POST", `//deployments//${DEP}/stop`)?.action, "STOP");
 
   // Yönetici: yalnız dağıtım/hizmet/hesap durumu değiştirenler; okumalar ve diğerleri hariç.
   assert.equal(adminActionIsLifecycle("DEPLOYMENT_BUILD_SETTINGS_UPDATE", "deployment"), true);
