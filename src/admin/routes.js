@@ -81,12 +81,14 @@ import crypto from "crypto";
   }
 });
 
+
   try {
   } catch (error) {
   }
 });
 
   try {
+    });
   } catch (error) {
     deployErrorResponse(res, error);
   }
@@ -99,9 +101,8 @@ import crypto from "crypto";
 });
 
   try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
+    if (!result.found) return res.status(404).json({ code: "DEPLOYMENT_NOT_FOUND" });
+    res.json({ status: "ok", security: { latest: result.latest, history: result.history } });
 });
 
   try {
