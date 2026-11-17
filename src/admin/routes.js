@@ -2,32 +2,30 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
 
-}
 
-
-/**
- *
- */
-
-/**
- */
 
 
 
   }
-
-
-  }
-
-  }
-
-
-  }
-
 });
 
-    try {
+    }
+});
+
+
+
+  try {
+  }
+
+
+  }
+
+
+  }
+});
+
     } catch (error) {
+    }
   });
 
 
@@ -41,7 +39,6 @@ import crypto from "crypto";
   }
 });
 });
-
 
 });
 
