@@ -24,6 +24,7 @@ import crypto from "crypto";
   }
 });
 
+    try {
     } catch (error) {
     }
   });
@@ -38,19 +39,14 @@ import crypto from "crypto";
   } catch (error) {
   }
 });
-
 });
 
-});
 
-  try {
-});
-
-  try {
   } catch (error) {
   }
 });
 
+  }
 });
 
   try {
@@ -66,46 +62,24 @@ import crypto from "crypto";
   }
 });
 
-  try {
-  }
-});
-
 });
 
   try {
-  } catch (error) {
-  }
-});
-
-
-  try {
-  } catch (error) {
-  }
 });
 
   try {
     });
   } catch (error) {
-    deployErrorResponse(res, error);
   }
 });
 
   try {
   } catch (error) {
-    deployErrorResponse(res, error);
   }
 });
 
-  try {
-    if (!result.found) return res.status(404).json({ code: "DEPLOYMENT_NOT_FOUND" });
-    res.json({ status: "ok", security: { latest: result.latest, history: result.history } });
-});
 
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
+    }
 
   try {
   } catch (error) {
@@ -125,8 +99,38 @@ import crypto from "crypto";
   }
 });
 
-
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
   }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+
+  try {
+});
+
+    }
+
 }
 
   try {
@@ -138,17 +142,11 @@ import crypto from "crypto";
   try {
 });
 
-    }
-
-
-
 
 
   try {
-});
-
-
-  try {
+  } catch (error) {
+  }
 });
 
     try {
@@ -216,7 +214,6 @@ import crypto from "crypto";
   }
 });
 
-});
 
   try {
   } catch (error) {
