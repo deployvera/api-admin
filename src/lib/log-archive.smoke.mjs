@@ -422,6 +422,30 @@ console.log("✓ pure helpers: hashing, redaction, truncation and chain verifica
   const byUser = await exportBundle(parseArchiveFilters({ userId: USER }), { requestedBy: "a", legalReference: "Kullanici talebi 2026/1" }, { db });
   assert.equal(byUser.verification.chains.length, 2, "hesap kapsamı tüm zincirleri doğrular");
   console.log("✓ admin filters, listing and export manifest");
+
+  // Denetim log-archive/user-scope-export-chain-discovery-truncation: 500'den fazla yeni satır eski zinciri gizlememeli;
+  // zincir sınırı aşılırsa sessiz dilimleme yerine hata verilmeli.
+  {
+    const { db: bigDb } = fakeDb();
+    const U2 = "55555555-5555-4555-8555-555555555555";
+    const NEW_DEP = "66666666-6666-4666-8666-666666666666";
+    const OLD_DEP = "77777777-7777-4777-8777-777777777777";
+    for (let i = 0; i < 600; i += 1) {
+      await archiveLog({ deploymentId: NEW_DEP, userId: U2, kind: "LIFECYCLE", source: "x", text: `yeni ${i}`, db: bigDb });
+    }
+    await archiveLog({ deploymentId: OLD_DEP, userId: U2, kind: "BUILD", source: "x", buildRef: "eski-1", text: "eski", db: bigDb });
+    const exported = await exportBundle(parseArchiveFilters({ userId: U2 }), { requestedBy: "a", legalReference: "Kullanici talebi 2026/2" }, { db: bigDb });
+    assert.deepEqual(exported.verification.chains.map((c) => c.chainKey).sort(), [`deployment:${NEW_DEP}`, `deployment:${OLD_DEP}`].sort(), "eski zincir de keşfedilmeli");
+    assert.ok(exported.entries.some((e) => e.deploymentId === OLD_DEP), "eski BUILD satırı manifestte");
+
+    const { db: manyDb } = fakeDb();
+    const U3 = "88888888-8888-4888-8888-888888888888";
+    for (let i = 0; i < 26; i += 1) {
+      await archiveLog({ deploymentId: `99999999-9999-4999-8999-${String(i).padStart(12, "0")}`, userId: U3, kind: "BUILD", source: "x", buildRef: `b-${i}`, text: "k", db: manyDb });
+    }
+    await assert.rejects(exportBundle(parseArchiveFilters({ userId: U3 }), { requestedBy: "a", legalReference: "x" }, { db: manyDb }), (e) => e.code === "LOG_ARCHIVE_EXPORT_TOO_LARGE" && e.status === 413);
+    console.log("✓ user-scope export discovers every chain and refuses instead of silently truncating");
+  }
 }
 
 console.log("log-archive smoke: OK");
