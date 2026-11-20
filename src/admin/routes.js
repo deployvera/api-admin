@@ -146,11 +146,9 @@ router.post(
 
       });
     }
-  } catch (error) {
   }
 });
 
-  }
 });
 
   try {
@@ -166,26 +164,38 @@ router.post(
   }
 });
 
+  try {
+  }
 });
 
   try {
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  } catch (error) {
+  }
 });
 
   try {
     });
   } catch (error) {
+    deployErrorResponse(res, error);
   }
 });
 
   try {
   } catch (error) {
+    deployErrorResponse(res, error);
   }
 });
 
-
-    }
-
   try {
+    if (!result.found) return res.status(404).json({ code: "DEPLOYMENT_NOT_FOUND" });
+    res.json({ status: "ok", security: { latest: result.latest, history: result.history } });
   } catch (error) {
     deployErrorResponse(res, error);
   }
@@ -209,31 +219,16 @@ router.post(
   }
 });
 
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
 });
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
 
   try {
 });
 
     }
+
+  try {
+});
+
 
 }
 
@@ -244,11 +239,6 @@ router.post(
 });
 
   try {
-});
-
-
-
-  try {
   } catch (error) {
   }
 });
@@ -257,18 +247,15 @@ router.post(
     } catch (error) {
     }
 
-  try {
   } catch (error) {
   }
 });
 
   try {
+    });
 });
 
   try {
-  } catch (error) {
-  }
-});
 
 /**
  */
@@ -318,6 +305,7 @@ router.post(
   }
 });
 
+});
 
   try {
   } catch (error) {
@@ -355,7 +343,6 @@ router.post(
     try {
       }
       });
-    } catch (error) {
       }
     }
   },
