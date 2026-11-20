@@ -138,10 +138,7 @@ router.post(
   }
 });
 
-  } catch (error) {
   }
-});
-
 });
 
   try {
@@ -246,8 +243,12 @@ router.post(
   }
 });
 
-  try {
     });
+});
+
+  try {
+  } catch (error) {
+  }
 });
 
   try {
