@@ -142,30 +142,23 @@ router.post(
 
   }
   }
-  try {
+  } catch (error) {
+  }
 });
 
   try {
-    });
+  }
+});
+
+});
+
+  try {
   } catch (error) {
   }
 });
 
   try {
   } catch (error) {
-  }
-});
-
-
-    }
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
   }
 });
 
@@ -188,11 +181,18 @@ router.post(
 });
 
   try {
+});
+
+  try {
   } catch (error) {
     deployErrorResponse(res, error);
   }
 });
 
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
 });
 
   try {
