@@ -40,9 +40,9 @@ import crypto from "crypto";
   } catch (error) {
   }
 });
-});
 
 });
+
 
   try {
   } catch (error) {
@@ -142,14 +142,9 @@ router.post(
 
   }
   }
-  }
-});
-
   try {
 });
 
-/**
- */
   try {
     });
   } catch (error) {
@@ -157,37 +152,12 @@ router.post(
 });
 
   try {
-  }
-});
-
-  try {
-});
-
-  try {
   } catch (error) {
   }
 });
 
-  try {
-  } catch (error) {
-  }
-});
 
-    });
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-    if (!result.found) return res.status(404).json({ code: "DEPLOYMENT_NOT_FOUND" });
-    res.json({ status: "ok", security: { latest: result.latest, history: result.history } });
+    }
   } catch (error) {
     deployErrorResponse(res, error);
   }
@@ -211,6 +181,38 @@ router.post(
   }
 });
 
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+}
+
+  try {
+});
+
+  try {
 });
 
   try {
@@ -218,16 +220,31 @@ router.post(
 
     }
 
+
+
+
+
   try {
+});
+
+
+  try {
+});
+
+
+  try {
+  } catch (error) {
   }
 });
 
-
-
   try {
+  } catch (error) {
+  }
 });
 
   try {
+  } catch (error) {
+  }
 });
 
   try {
@@ -236,30 +253,7 @@ router.post(
 });
 
 /**
- *
  */
-    try {
-    } catch (error) {
-    }
-
-  try {
-  } catch (error) {
-  }
-});
-
-    });
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
   try {
   } catch (error) {
   }
@@ -301,7 +295,10 @@ router.post(
   }
 });
 
-
+  try {
+  } catch (error) {
+  }
+});
 
 });
 
@@ -310,6 +307,7 @@ router.post(
   }
 });
 
+  try {
   } catch (error) {
   }
 
@@ -342,7 +340,8 @@ router.post(
       }
 
 
-
+      });
+    } catch (error) {
       }
     }
   },
@@ -363,11 +362,13 @@ router.post(
 });
 
   try {
+    });
   } catch (error) {
   }
 });
 
   try {
+    res.json({
     });
   } catch (error) {
   }
@@ -380,6 +381,6 @@ router.post(
 
   try {
   } catch (error) {
+    return res.status(500).json({ status: "Failed to load admin reviews", code: "ADMIN_FEEDBACK_FAILED", error: error.message });
   }
 });
-}
