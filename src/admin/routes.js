@@ -142,6 +142,7 @@ router.post(
 
   }
   }
+    });
   } catch (error) {
   }
 });
@@ -150,6 +151,7 @@ router.post(
   }
 });
 
+  try {
 });
 
   try {
@@ -163,12 +165,7 @@ router.post(
 });
 
   try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
+    });
   } catch (error) {
     deployErrorResponse(res, error);
   }
@@ -181,6 +178,12 @@ router.post(
 });
 
   try {
+    if (!result.found) return res.status(404).json({ code: "DEPLOYMENT_NOT_FOUND" });
+    res.json({ status: "ok", security: { latest: result.latest, history: result.history } });
+});
+
+  try {
+  }
 });
 
   try {
@@ -218,7 +221,6 @@ router.post(
   try {
 });
 
-    }
 
 
 
@@ -379,7 +381,9 @@ router.post(
   }
 });
 
+router.get("/admin/feedback", admin.requireAdminRead, async (req, res) => {
   try {
+    const reviews = await withUser(req.admin.id, (tx) => tx`SELECT * FROM admin_list_deployment_reviews(50)`);
   } catch (error) {
     return res.status(500).json({ status: "Failed to load admin reviews", code: "ADMIN_FEEDBACK_FAILED", error: error.message });
   }
