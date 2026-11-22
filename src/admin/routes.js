@@ -142,106 +142,102 @@ router.post(
 
   }
   }
+});
+
+  try {
+  }
+
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  }
+});
+
+  try {
+  }
+});
+
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+});
+
+
+    }
+
+
+
+
+  try {
+  } catch (error) {
+  }
+});
+
+    try {
+    } catch (error) {
+    }
+
+  try {
+});
+
+  try {
     });
-  } catch (error) {
-  }
-});
-
-  try {
-  }
-});
-
-  try {
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    });
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-    if (!result.found) return res.status(404).json({ code: "DEPLOYMENT_NOT_FOUND" });
-    res.json({ status: "ok", security: { latest: result.latest, history: result.history } });
-});
-
-  try {
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-}
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-
-
-
-
-
-  try {
-});
-
-
-  try {
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
 });
 
   try {
@@ -385,6 +381,7 @@ router.get("/admin/feedback", admin.requireAdminRead, async (req, res) => {
   try {
     const reviews = await withUser(req.admin.id, (tx) => tx`SELECT * FROM admin_list_deployment_reviews(50)`);
   } catch (error) {
+    console.error("[admin/feedback] yorumlar yüklenemedi:", error.message);
     return res.status(500).json({ status: "Failed to load admin reviews", code: "ADMIN_FEEDBACK_FAILED", error: error.message });
   }
 });
