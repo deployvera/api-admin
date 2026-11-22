@@ -40,7 +40,6 @@ import crypto from "crypto";
   } catch (error) {
   }
 });
-
 });
 
 
@@ -56,7 +55,6 @@ import crypto from "crypto";
 
 });
 
-});
   try {
   } catch (error) {
   }
@@ -65,7 +63,12 @@ import crypto from "crypto";
   try {
   } catch (error) {
   }
-}
+
+  try {
+  } catch (error) {
+  }
+});
+
 
 /**
  */
@@ -129,7 +132,6 @@ import crypto from "crypto";
 
 router.post(
   async (req, res) => {
-
     }
     }
 
@@ -141,8 +143,6 @@ router.post(
 
   }
 
-  }
-  }
 });
 
   try {
