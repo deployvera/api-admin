@@ -22,8 +22,8 @@ import crypto from "crypto";
 
 
   }
-});
 
+});
 
   }
 });
@@ -71,7 +71,6 @@ import crypto from "crypto";
 
 
 /**
- */
   try {
   }
 });
@@ -270,7 +269,7 @@ router.post(
 });
 
   try {
-    }
+  } catch (error) {
   }
 });
 
