@@ -145,24 +145,25 @@ import crypto from "crypto";
 });
 
   try {
-  } catch (error) {
-  }
-});
-
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
     });
   } catch (error) {
   }
 });
 
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+
+  } catch (error) {
+  }
+});
+
   try {
   }
 });
@@ -175,13 +176,12 @@ import crypto from "crypto";
   }
 });
 
+}
 
   try {
   } catch (error) {
   }
 });
-
-    }
 
     try {
     } catch (error) {
