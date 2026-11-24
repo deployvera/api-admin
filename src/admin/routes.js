@@ -1,62 +1,22 @@
-import bcrypt from "bcryptjs";
-import crypto from "crypto";
 
 
 }
 
 
-/**
- *
- */
-
-/**
- */
-
-
-
-  }
-
-
-  }
-
-  }
-
-
-  }
-
-});
-
-  }
-});
-});
-
-
+  async (req, res) => {
     try {
+
     } catch (error) {
     }
+  },
+);
 
   try {
-      }
+  } catch (error) {
+  }
+});
     }
-  } catch (error) {
-  }
 });
-});
-
-
-
-
-});
-
-  }
-
-  }
-
-  try {
-  } catch (error) {
-  }
-
-  }
 
 
 /**
@@ -64,8 +24,15 @@ import crypto from "crypto";
 });
 
   }
+
+
+  try {
+  } catch (error) {
+  }
 });
 
+  }
+});
 
 });
 
@@ -79,19 +46,36 @@ import crypto from "crypto";
   }
 
   try {
-  } catch (error) {
   }
 });
 
+
+/**
+ */
   try {
+
+
   }
 });
+
+});
+
+
+  try {
+  }
 
   try {
     });
   } catch (error) {
   }
 });
+
+});
+
+  }
+
+  try {
+  }
 
   try {
     }
@@ -133,9 +117,9 @@ router.post(
   },
 );
 
-
+  try {
+  } catch (error) {
   }
-
 
 
   }
