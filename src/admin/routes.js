@@ -43,7 +43,6 @@
   }
 });
 
-  try {
   } catch (error) {
   }
 
@@ -118,7 +117,6 @@ router.post(
   }
 
   try {
-
   }
 });
 
