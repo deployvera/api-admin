@@ -1,228 +1,91 @@
+import bcrypt from "bcryptjs";
+import crypto from "crypto";
 
 
-}
 
-
-  async (req, res) => {
-    try {
-
-    } catch (error) {
-    }
-  },
-);
-
-  try {
-  } catch (error) {
-  }
-});
-    }
-});
-
-
-/**
- */
-});
-
-  }
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-  }
-});
-
-});
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  } catch (error) {
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-/**
- */
-  try {
-  }
-});
-
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-router.post(
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
-
-  }
-
-  try {
-  } catch (error) {
-  }
-
-    });
-  }
-
-  try {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-
-  }
-});
-
-  try {
-  }
-});
-
-  try {
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-    } catch (error) {
-    }
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
 
 /**
  *
  */
 
+/**
+ */
+
+
+
+  }
+
+
+  }
+
+  }
+
+
+  }
+
+});
+
+  }
+});
+});
+
+
+    try {
+    } catch (error) {
+    }
+
+  try {
+      }
+    }
+  } catch (error) {
+  }
+});
+});
+
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  }
+});
+
+});
+
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+/**
+ */
+  try {
+  }
+});
+
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+});
+
 
   try {
   } catch (error) {
@@ -231,11 +94,165 @@ router.post(
 
 
   try {
+  }
+  }
+
+  }
+  try {
+    }
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+
+      });
+      }
+      });
+    }
+
+
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+router.post(
+  async (req, res) => {
+
+
+    } catch (error) {
+    }
+  },
+);
+
+  try {
+  } catch (error) {
+  }
+
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+
+  }
+});
+
+  try {
+  }
+});
+
+  try {
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+    } catch (error) {
+    }
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+});
+
+  try {
+    });
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+  } catch (error) {
+  }
 });
 
 router.post(
   async (req, res) => {
     try {
+      }
     } catch (error) {
     }
   },
@@ -244,6 +261,7 @@ router.post(
 });
 
   try {
+    });
   } catch (error) {
   }
 });
