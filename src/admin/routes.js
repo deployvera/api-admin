@@ -72,9 +72,9 @@
 
 });
 
+  try {
   }
 
-  try {
   }
 
   try {
@@ -83,44 +83,33 @@
   }
 });
 
+});
+
   try {
+  }
+
+  }
+  try {
+    });
   } catch (error) {
   }
 });
 
+
+
       });
-      }
+
       });
     }
 
 
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
   } catch (error) {
   }
 });
 
 router.post(
   async (req, res) => {
-
-
-    } catch (error) {
-    }
-  },
-);
-
-  try {
-  } catch (error) {
-  }
-
+    try {
 
   }
 });
