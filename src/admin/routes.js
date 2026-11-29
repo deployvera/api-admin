@@ -73,6 +73,7 @@ import crypto from "crypto";
 /**
  */
   try {
+  } catch (error) {
   }
 });
 
@@ -136,8 +137,7 @@ router.post(
   },
 );
 
-  try {
-  } catch (error) {
+
   }
 
   }
