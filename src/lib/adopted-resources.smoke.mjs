@@ -120,6 +120,8 @@ function harness({ linked = [], role = "user", getResource } = {}) {
   ok("target service reuse / create");
 }
 
+assert.match(fs.readFileSync(new URL("./adopted-resources.js", import.meta.url), "utf8"), /id <> 'container-free'/, "Workspacede ücretsiz paket kimliği reddedilir");
+
 // silme koruması
 const deployments = fs.readFileSync(new URL("./deployments.js", import.meta.url), "utf8");
 const removeBody = deployments.slice(deployments.indexOf("export async function removeDeployment"), deployments.indexOf("export async function getRuntimeDiagnosis"));

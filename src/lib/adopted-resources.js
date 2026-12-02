@@ -178,6 +178,7 @@ export function makeEnsureTargetService({ sql, withUser, createProject, env = pr
     let planId = String(env.INTERNAL_ADOPT_PLAN_ID || "").trim();
     if (!planId) {
       const [plan] = await sql`
+        SELECT id FROM plans WHERE active = true AND kind = 'CONTAINER' AND id <> 'container-free' ORDER BY sort_order ASC, id ASC LIMIT 1
       `;
       planId = plan?.id;
     }
