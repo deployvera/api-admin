@@ -64,6 +64,13 @@ function harness({ linked = [], role = "user", getResource } = {}) {
   ok("adoptable list excludes linked");
 }
 {
+  const { service, calls } = harness({ role: "admin" });
+  const result = await service.adopt({ coolifyUuid: "abc12345", kind: "service", userId: USER, name: "" });
+  assert.equal(result.userId, USER);
+  assert.equal(calls.ensure, 1);
+  ok("adopt accepts an admin as owner");
+}
+{
   const { service, calls } = harness();
   const result = await service.adopt({ coolifyUuid: "abc12345", kind: "service", userId: USER, name: "" });
   assert.equal(result.status, "LIVE");
