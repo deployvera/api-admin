@@ -165,6 +165,7 @@ ok("access gate: expiry, disabled, cache, invalidation");
 ok("expiry job stops deployments, audits, never deletes");
 
 // Uç bağlantıları (kaynak denetimi)
+const migration = await readFile(new URL("../../db/209_internal_accounts.sql", import.meta.url), "utf8");
 for (const route of [
   'router.get("/admin/internal-accounts", internalModeOnly, admin.requireAdminUnlocked',
 ]) assert.ok(index.includes(route), route);
