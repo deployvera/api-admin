@@ -13,9 +13,8 @@ import crypto from "crypto";
 
 
 
-  }
 
-
+  try {
   }
 
   }
@@ -40,29 +39,32 @@ import crypto from "crypto";
   } catch (error) {
   }
 });
-});
+
 
 });
+
+  }
+
+  }
+
+
+
+  try {
+  } catch (error) {
+  }
+
+  }
+
+  }
+});
+
 
   try {
   } catch (error) {
   }
 });
 
-  }
-});
-
-});
-
-});
-
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
+    }
 
   try {
   } catch (error) {
@@ -70,13 +72,18 @@ import crypto from "crypto";
 });
 
 
-/**
- */
-  try {
+
+
   } catch (error) {
   }
 });
 
+});
+
+  }
+
+  try {
+  }
 
   try {
     });
@@ -84,36 +91,23 @@ import crypto from "crypto";
   }
 });
 
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
-  }
-  }
-
-  }
   try {
     }
-    });
   } catch (error) {
   }
 });
 
   try {
+  } catch (error) {
+  }
+});
 
       });
+        });
       }
       });
     }
 
-
   } catch (error) {
   }
 });
@@ -139,7 +133,10 @@ router.post(
 
 
   }
+  }
+});
 
+  try {
   }
 });
 
@@ -149,11 +146,6 @@ router.post(
 });
 
   try {
-
-  }
-});
-
-  try {
   }
 });
 
@@ -165,17 +157,18 @@ router.post(
   }
 });
 
+}
 
   try {
-  } catch (error) {
-  }
 });
 
+    }
 
     } catch (error) {
     }
 
   try {
+    });
   } catch (error) {
     deployErrorResponse(res, error);
   }
@@ -224,6 +217,7 @@ router.post(
   } catch (error) {
   }
 });
+
 
 
   try {
@@ -242,60 +236,60 @@ router.post(
   }
 });
 
-/**
- *
- */
 
 
-  try {
+
   } catch (error) {
   }
-});
-
-
-  try {
 });
 
 router.post(
   async (req, res) => {
     try {
-    } catch (error) {
-    }
-  },
-);
-
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
-});
-
-router.post(
-  async (req, res) => {
-    try {
-      });
-    } catch (error) {
       }
+    } catch (error) {
+    }
+  },
+);
+
+  try {
+    }
+});
+
+router.post(
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  async (req, res) => {
+    try {
+    } catch (error) {
     }
   },
 );
 
 router.post(
+  reqBody(["message"]),
   async (req, res) => {
     try {
       });
+      res.status(201).json({ status: "Reply sent", ticket });
     } catch (error) {
       if (error instanceof TicketError) {
+        return res.status(error.code === "TICKET_NOT_REPLYABLE" ? 409 : 400)
           .json({ status: error.message, code: error.code });
       }
       res.status(500).json({ status: "Error", error: error.message });
