@@ -187,6 +187,32 @@ ok("access gate: expiry, disabled, cache, invalidation");
 }
 ok("expiry job stops deployments, audits, never deletes");
 
+// Bulgu 1/7: iç (kaynak başına) ret ve denetim hatası hesabı işaretletmez
+{
+  const marks = [];
+  const base = {
+    sql: async (strings, ...values) => (strings.join("?").includes("to_stop")
+      ? [{ id: "d", username: "dan", account_expires_at: NOW, created_by_admin_id: "adm" }]
+      : (marks.push(values[0]), [])),
+    revokeAccess: async () => {},
+    listServices: async () => [{ id: "svc" }],
+    stopDeployments: async () => [{ status: "fulfilled" }],
+    stopDatabases: async () => [{ status: "rejected", reason: new Error("db stop") }],
+    stopAccountDeployments: async () => [],
+    audit: async () => {},
+    logger: { warn: () => {} },
+  };
+  assert.deepEqual(await stopExpiredInternalAccounts(base), { checked: 1, stopped: 0, failed: 1 });
+  assert.equal(marks.length, 0, "veritabanı durdurulamadıysa hesap işaretlenmez");
+  const auditFails = { ...base, stopDatabases: async () => [{ status: "fulfilled" }], audit: async () => { throw new Error("audit"); } };
+  assert.deepEqual(await stopExpiredInternalAccounts(auditFails), { checked: 1, stopped: 0, failed: 1 });
+  assert.equal(marks.length, 0, "denetim yazılamadıysa hesap işaretlenmez, kayıt kaybolmaz");
+  const thrown = { ...base, stopDatabases: async () => { throw new Error("çöktü"); } };
+  assert.equal((await stopExpiredInternalAccounts(thrown)).failed, 1);
+  assert.ok(index0.includes("SELECT id FROM services WHERE user_id = ${userId}`),"), "süre dolumu tüm hizmetleri tarar");
+}
+ok("expiry job: inner rejections and audit failure keep the account retryable; all services scanned");
+
 // Uç bağlantıları (kaynak denetimi)
 const migration = await readFile(new URL("../../db/209_internal_accounts.sql", import.meta.url), "utf8");
 const migration212 = await readFile(new URL("../../db/212_internal_accounts_role_permanent.sql", import.meta.url), "utf8");
