@@ -192,6 +192,9 @@ const migration = await readFile(new URL("../../db/209_internal_accounts.sql", i
 const migration212 = await readFile(new URL("../../db/212_internal_accounts_role_permanent.sql", import.meta.url), "utf8");
 for (const route of [
   'router.get("/admin/internal-accounts", internalModeOnly, admin.requireAdminUnlocked',
+  'router.post("/admin/internal-accounts", internalModeOnly, admin.requireAdminActionReauth',
+  'router.patch("/admin/internal-accounts/:id", internalModeOnly, admin.requireAdminActionReauth',
+  'router.post("/admin/internal-accounts/:id/reset-password", internalModeOnly, admin.requireAdminActionReauth',
 ]) assert.ok(index.includes(route), route);
 for (const action of ["INTERNAL_ACCOUNT_CREATE", "INTERNAL_ACCOUNT_RESET_PASSWORD"]) assert.ok(index.includes(`admin.logAdmin(req, "${action}"`), action);
 assert.match(index, /const internalModeOnly = \(_req, res, next\) => \(internalMode\(\) \? next\(\) : res\.status\(404\)/);
