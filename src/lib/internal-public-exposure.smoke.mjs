@@ -26,6 +26,8 @@ for (const word of INTERNAL_RESERVED_LABELS) {
   assert.throws(() => validatePublicLabel(word), (e) => e.code === "PUBLIC_SUBDOMAIN_RESERVED" && e.status === 400, word);
 }
 
+for (const word of ["panel", "api", "mcp", "proje"]) assert.ok(INTERNAL_RESERVED_LABELS.includes(word), `${word} ayrılmış olmalı`);
+
 // Varsayılan etiket: iç adresin etiketi
 assert.equal(defaultPublicLabel({ domain: "http://erp-api.ws.acme.example", name: "x" }, env), "erp-api");
 assert.equal(defaultPublicLabel({ domain: "http://foo.sslip.io", name: "Stok Takip" }, env), "stok-takip");
