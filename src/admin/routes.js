@@ -83,25 +83,24 @@ import crypto from "crypto";
   }
 
 
-  } catch (error) {
   }
-});
 
   try {
-  } catch (error) {
-  }
-});
-
-  try {
-    }
     });
   } catch (error) {
   }
 });
 
   try {
+    }
   } catch (error) {
   }
+});
+
+  try {
+  } catch (error) {
+  }
+});
 
       });
         });
@@ -133,6 +132,8 @@ router.post(
   },
 );
 
+
+  }
 
 });
 
