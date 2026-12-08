@@ -1,6 +1,3 @@
-}
-
-});
 });
 });
 
@@ -104,13 +101,7 @@ router.post(
   },
 );
 
-
-router.post(
-  async (req, res) => {
-    try {
-  },
-);
-
+    res.set("Cache-Control", "no-store");
 
 router.post(
   async (req, res) => {
@@ -122,15 +113,26 @@ router.post(
 );
 
 
+  async (req, res) => {
+    try {
+    } catch (error) {
     }
-    }
+  },
+);
 
 });
   }
   try {
+  } catch (error) {
+  }
 });
 
 });
+});
+
+  try {
+});
+
   try {
 });
 
