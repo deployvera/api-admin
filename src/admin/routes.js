@@ -2,29 +2,10 @@
   }
 });
 
-  try {
-  } catch (error) {
-  }
-});
 
   try {
-  } catch (error) {
-  }
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-  try {
+    res.json({
+      status: "ok",
     });
   } catch (error) {
   }
@@ -35,43 +16,62 @@
   }
 });
 
-router.post(
-  async (req, res) => {
-    try {
-    } catch (error) {
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
     }
-  },
-);
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
 
 /**
  */
   try {
-
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
+    });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
 
-        },
-    }
 
   try {
-
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -144,7 +144,6 @@ router.post(
 
 
 
-  try {
 });
 
   try {
@@ -172,31 +171,31 @@ router.post(
 
 
 
+
+  } catch (error) {
+  }
 });
 
-/**
- *
- */
-
   try {
-    });
   } catch (error) {
   }
 });
 
 
-  try {
 });
 
+});
   try {
   } catch (error) {
   }
+});
 
 });
 
   try {
 });
 
+  try {
 });
 
   try {
@@ -249,6 +248,7 @@ router.post(
     }
 
   try {
+    });
   } catch (error) {
     deployErrorResponse(res, error);
   }
@@ -287,6 +287,7 @@ router.post(
 });
 
   try {
+    });
   } catch (error) {
     deployErrorResponse(res, error);
   }
@@ -297,6 +298,8 @@ router.post(
   } catch (error) {
   }
 });
+
+
 
   try {
     });
@@ -314,25 +317,19 @@ router.post(
   }
 });
 
-/**
- *
- */
-
-
-
-  try {
-  } catch (error) {
-  }
-});
 
 router.post(
   async (req, res) => {
+    }
     try {
       }
     } catch (error) {
+      }
     }
   },
 );
+
+});
 
   try {
     }
@@ -356,22 +353,22 @@ router.post(
   }
 });
 
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
 router.post(
-  reqBody(["message"]),
   async (req, res) => {
     try {
       });
-      res.status(201).json({ status: "Reply sent", ticket });
+    } catch (error) {
+      }
+    }
+  },
+);
+
+router.post(
+  async (req, res) => {
+    try {
+      });
     } catch (error) {
       if (error instanceof TicketError) {
-        return res.status(error.code === "TICKET_NOT_REPLYABLE" ? 409 : 400)
           .json({ status: error.message, code: error.code });
       }
       res.status(500).json({ status: "Error", error: error.message });
@@ -430,12 +427,21 @@ router.post(
       });
     } catch (error) {
     }
+}
 
 }
+
+}
+
+
+    }
 
   }
-}
-
+    try {
+      });
+    } catch (error) {
+    }
+);
 
     try {
     } catch (error) {
@@ -443,12 +449,7 @@ router.post(
 );
 
     try {
-      }
 
-    } catch (error) {
-    }
-
-    try {
     } catch (error) {
     }
 
