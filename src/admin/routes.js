@@ -1,66 +1,60 @@
-  } catch (error) {
-  }
-});
 
+  }
+  }
+
+});
 
   try {
   } catch (error) {
   }
 });
 
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+router.post(
   async (req, res) => {
     try {
     } catch (error) {
     }
+  },
+);
 
+/**
+ */
   try {
-  } catch (error) {
-  }
-});
 
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    res.json({
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-    }
-
-  try {
-  } catch (error) {
   }
 });
 
@@ -70,6 +64,7 @@
   }
 });
 
+  try {
     });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
@@ -130,7 +125,7 @@ router.post(
     }
     }
   },
-});
+
   }
   try {
 });
