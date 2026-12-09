@@ -1,4 +1,3 @@
-  } catch (error) {
   }
 });
 
