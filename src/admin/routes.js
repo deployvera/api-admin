@@ -1,9 +1,5 @@
-});
-
 
   try {
-    res.json({
-      status: "ok",
     });
   } catch (error) {
   }
@@ -30,6 +26,7 @@
 });
 
   try {
+    });
   } catch (error) {
   }
 });
@@ -44,6 +41,9 @@
   } catch (error) {
   }
 });
+
+        },
+    }
 
   try {
   } catch (error) {
@@ -105,6 +105,7 @@ router.post(
 
 router.post(
   async (req, res) => {
+    try {
       });
     } catch (error) {
     }
