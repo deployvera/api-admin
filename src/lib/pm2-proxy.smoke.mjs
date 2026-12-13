@@ -60,6 +60,7 @@ for (const route of [
   'router.get("/admin/pm2/hosts", internalModeOnly, admin.requireAdminUnlocked',
   'router.get("/admin/pm2/processes", internalModeOnly, admin.requireAdminUnlocked',
   'router.post("/admin/pm2/processes/:name/:action", internalModeOnly, admin.requireAdminActionReauth',
+  'router.get("/admin/pm2/processes/:name/logs", internalModeOnly, admin.requireAdminReadWindow(admin.requireAdminRead)',
 ]) assert.ok(index.includes(route), route);
 assert.match(index, /logAdmin\(req, "PM2_PROCESS_CONTROL"[\s\S]{0,300}detail: \{ host: host\.id, kind, action[\s\S]{0,200}controlPm2Process\(req\.params\.name/);
 assert.match(index, /logAdmin\(req, "PM2_LOGS_READ"/);
