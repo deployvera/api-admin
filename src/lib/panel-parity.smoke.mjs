@@ -104,6 +104,9 @@ assert.ok(domainRegistrations.indexOf("customDomainIneligibility(deployment)") <
   "eligibility is checked before availability, pricing and invoicing");
 ok("domain registration: trial/free/private/inactive project targets are refused before an invoice");
 
+// 10) Yönetim: destek yanıtı ve durumu yalnız açık yönetim kilidi ister (kurucu kararı: panel şifre sormuyor).
+// requireAdminRead = requireAdminUnlocked: mobil cihazdan yazım yine cihaz imzalı işlem kanıtı ister.
+for (const route of ['"/admin/tickets/:id/replies",\n  admin.requireAdminRead,', '"/admin/tickets/:id/status",\n  admin.requireAdminRead,']) {
   assert.ok(index.includes(route), route);
 }
 for (const route of [
@@ -115,6 +118,7 @@ assert.match(index, /error\.message === "SERVICE_TERMINATED"/);
 const migration = await src("../../db/202_admin_service_status_terminal.sql");
 assert.match(migration, /current_status = 'TERMINATED' AND p_status <> 'TERMINATED'/);
 assert.match(migration, /FOR UPDATE/);
+ok("admin: ticket reply/status need the admin unlock only; mobile write routes need a device; TERMINATED is final");
 
 // 11) Mobil cihaz jetonu kilit kapısını tek başına açmaz (web TOTP kilidinin karşılığı).
 const adminSrc = await src("./admin.js");
