@@ -53,6 +53,8 @@ assert.equal(autoDeployToggleBlock({ provider: "PUBLIC", enabled: true }), "AUTO
 assert.equal(autoDeployToggleBlock({ provider: null, enabled: true }), "AUTO_DEPLOY_UNAVAILABLE");
 assert.equal(autoDeployToggleBlock({ provider: "PUBLIC", enabled: false }), null, "turning off stays allowed");
 assert.equal(autoDeployToggleBlock({ provider: "PUBLIC", enabled: true, managedLegacyGitea: true }), null);
+assert.equal(autoDeployToggleBlock({ provider: "ZIP", enabled: true }), "AUTO_DEPLOY_UNAVAILABLE", "ZIP projesinde otomatik dağıtım yok");
+assert.equal(autoDeployToggleBlock({ provider: "ZIP", enabled: false }), null);
 assert.equal(autoDeployToggleBlock({ provider: "GITHUB", enabled: true }), null);
 assert.equal(autoDeployToggleBlock({ provider: "GITHUB", enabled: true, resourceKind: "SERVICE" }), "AUTO_DEPLOY_UNAVAILABLE");
 assert.match(deployments, /const toggleBlock = autoDeployToggleBlock\(/);
