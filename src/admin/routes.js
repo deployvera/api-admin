@@ -125,7 +125,6 @@ router.post(
     try {
 
 
-  try {
   } catch (error) {
     deployErrorResponse(res, error);
   }
@@ -245,7 +244,6 @@ router.post(
 });
 
   try {
-    });
   } catch (error) {
   }
 });
@@ -255,10 +253,6 @@ router.post(
   }
 });
 
-  try {
-    });
-  } catch (error) {
-  }
 });
 
   try {
@@ -267,18 +261,23 @@ router.post(
   }
 });
 
-
   try {
+    });
   } catch (error) {
   }
 });
 
-
+  } catch (error) {
+  }
+});
 
   try {
   } catch (error) {
   }
 
+  try {
+  } catch (error) {
+  }
 });
 
     }
@@ -335,11 +334,7 @@ router.post(
   try {
   } catch (error) {
   }
-});
 
-router.get("/admin/feedback", admin.requireAdminRead, async (req, res) => {
-  try {
-    const reviews = await withUser(req.admin.id, (tx) => tx`SELECT * FROM admin_list_deployment_reviews(50)`);
   } catch (error) {
     console.error("[admin/feedback] yorumlar yüklenemedi:", error.message);
     return res.status(500).json({ status: "Failed to load admin reviews", code: "ADMIN_FEEDBACK_FAILED", error: error.message });
