@@ -1,68 +1,275 @@
 
-  try {
-    });
-  } catch (error) {
+
+/**
+ *
+ */
+
+/**
+ */
+
+
+
   }
+
+
+  }
+
+  }
+
+
+  }
+
 });
 
-  try {
-  } catch (error) {
   }
 });
-
-  try {
-  } catch (error) {
-  }
 });
 
-  try {
-  } catch (error) {
-  }
-});
 
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-    }
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-        },
+    try {
+    } catch (error) {
     }
 
   try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
+      }
+    }
   }
 });
 
 /**
  */
+
+
+
+});
+
+
+
+
+
+
+  }
+
+/**
+ */
+  }
+
+  });
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+});
+
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  }
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    }
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+
+      });
+        });
+      }
+      });
+    }
+
+
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+router.post(
+  async (req, res) => {
+    try {
+
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+    if (!result.found) return res.status(404).json({ code: "DEPLOYMENT_NOT_FOUND" });
+    res.json({ status: "ok", security: { latest: result.latest, history: result.history } });
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+  try {
+  } catch (error) {
+    deployErrorResponse(res, error);
+  }
+});
+
+});
+
+  try {
+});
+
+    }
+
+  try {
+});
+
+
+
+  try {
+});
+
+  try {
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+/**
+ *
+ */
+    try {
+    } catch (error) {
+    }
+
+  try {
+  } catch (error) {
+  }
+});
+
+
+  try {
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
   try {
     });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+  try {
+    });
+  } catch (error) {
+  }
+});
+
+
+  try {
+  } catch (error) {
   }
 });
 
@@ -71,22 +278,16 @@
   try {
   } catch (error) {
   }
+
 });
 
-router.post(
-  async (req, res) => {
-    try {
-    } catch (error) {
     }
-  },
-);
+});
 
-  async (req, res) => {
-    try {
-    } catch (error) {
+  try {
     }
-  },
-);
+  }
+});
 
   async (req, res) => {
     try {
@@ -95,311 +296,24 @@ router.post(
   },
 );
 
-
 router.post(
   async (req, res) => {
     try {
+      }
+      }
+    }
   },
 );
 
-
-router.post(
   async (req, res) => {
     try {
       });
     } catch (error) {
-    }
-  },
-);
-
-
-    }
-    }
-});
-  try {
-  } catch (error) {
-  }
-});
-
-  },
-  }
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  }
-
-
-
-    });
-
-
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-
-  try {
-
-
-
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-});
-
-});
-  try {
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-
-  }
-});
-
-  try {
-  }
-});
-
-  try {
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-    }
-
-  try {
-    });
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-});
-
-  try {
-    });
-  } catch (error) {
-    deployErrorResponse(res, error);
-  }
-});
-
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-
-  try {
-    });
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-
-router.post(
-  async (req, res) => {
-    }
-    try {
-      }
-    } catch (error) {
-      }
-    }
-  },
-);
-
-});
-
-  try {
-    }
-});
-
-router.post(
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-router.post(
-  async (req, res) => {
-    try {
-      });
-    } catch (error) {
-      }
-    }
-  },
-);
-
-router.post(
-  async (req, res) => {
-    try {
-      });
-    } catch (error) {
-      if (error instanceof TicketError) {
-          .json({ status: error.message, code: error.code });
-      }
       res.status(500).json({ status: "Error", error: error.message });
     }
   },
 );
 
-/**
- *
- */
-  try {
-
-  } catch (error) {
-    });
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-    }
-  } catch (error) {
-  }
-  try {
-    });
-    res.set("Cache-Control", "no-store");
-  } catch (error) {
-  }
-});
-
   try {
   } catch (error) {
   }
@@ -412,56 +326,7 @@ router.post(
 });
 
   try {
-  } catch (error) {
-  }
-});
-
-
-
-
-  }
-
-    try {
-      });
-    } catch (error) {
-    }
-}
-
-}
-
-}
-
-
-    }
-
-  }
-    try {
-      });
-    } catch (error) {
-    }
-);
-
-    try {
-    } catch (error) {
-    }
-);
-
-    try {
-
-    } catch (error) {
-    }
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
+    res.json({
     });
   } catch (error) {
   }
