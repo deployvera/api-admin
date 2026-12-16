@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { holdPushIfStopped } from "./user-stop.js";
 
 // Webhook: yalnız durdurulmuş uygulamada push tutulur (SQL fonksiyonu FOUND döner).
 const calls = [];
@@ -9,6 +10,7 @@ assert.equal(await holdPushIfStopped("app-uuid", undefined, { db: fakeDb(false) 
 assert.match(calls[0].text, /hold_push_for_stopped_deployment\(\?, \?\)/);
 assert.deepEqual(calls[1].values, ["app-uuid", ""]);
 
+// Uyarı atlama davranışı deployment-runtime.smoke.mjs'te syncStatus üzerinden sınanır.
 
 
 const deployments = readFileSync(new URL("./deployments.js", import.meta.url), "utf8");
@@ -25,9 +27,14 @@ assert.equal((index.match(/await queuePushBuild\(/g) || []).length, 1, "GitLab")
 
 // syncStatus: bayrak kontrolü başarısız derleme dalından, exited kontrolü unhealthy dalından önce.
 const sync = deployments.slice(deployments.indexOf("export async function syncStatus"));
+assert.ok(sync.indexOf("deployment.stopped_by_user_at && !coolify.applicationIsRunning(app)") < sync.indexOf('build === "failed"'));
 assert.ok(sync.indexOf('runtime === "exited"') > 0 && sync.indexOf('runtime === "exited"') < sync.indexOf('health === "unhealthy"'));
 
 // Müşteri, yönetici ve mobil yönetici durdurma rotaları bayrağı koyar.
 assert.equal((index.match(/controlDeployment\(.*\{ byUser: true \}\);/g) || []).length, 3);
+// Bayrak: STOPPED dışındaki her durum (Başlat → QUEUED, Yayınla, geri alma, LIVE) kaldırır.
+for (const column of ["stopped_by_user_at", "pending_commit", "pending_commit_at"]) {
+  assert.match(deployments, new RegExp(`${column} = CASE WHEN \\$\\{status !== "STOPPED"\\} THEN NULL ELSE ${column} END`));
+}
 
 console.log("PASS: elle durdurma push tutar, sağlık uyarısı üretmez, Başlat/Yayınla bayrağı kaldırır");
