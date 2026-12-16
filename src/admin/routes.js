@@ -88,39 +88,36 @@
 });
 
   try {
-    });
+});
+
+  try {
+});
+
+  try {
   } catch (error) {
   }
 });
 
+});
+
+  try {
+});
+
+
   }
 });
+
+  try {
+});
+
+});
+  try {
+  }
+});
+
 
   try {
   } catch (error) {
-  }
-});
-
-  try {
-
-});
-
-  }
-});
-
-  try {
-});
-
-  try {
-  }
-});
-
-
-});
-
-  try {
-  } catch (error) {
-    deployErrorResponse(res, error);
   }
 });
 
@@ -140,6 +137,9 @@
   } catch (error) {
     deployErrorResponse(res, error);
   }
+});
+
+  try {
 });
 
   try {
