@@ -29,6 +29,7 @@ export function maskEmail(email) {
 }
 
 const MEM_WARN = 0.8;
+/** Sentinel müşteri satırı + plan belleği -> {memoryMb, cpuPercent, memoryRatio, warn}. Veri yoksa null. */
 export function resourceSummary(customer, memoryMbLimit) {
   if (!customer) return null;
   const memoryMb = customer.currentMemoryMb ?? null;
