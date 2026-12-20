@@ -228,6 +228,7 @@ assert.match(index, /const internalModeOnly = \(_req, res, next\) => \(internalM
 assert.match(index, /!email\.includes\("@"\)[\s\S]{0,200}auth_email_for_username/);
 assert.match(index, /internalAccountGate\.blockedReason\(user\.id\)[\s\S]{0,500}code: blocked/);
 assert.match(index, /internalAccountGate\.blockedReason\(result\.user\.id\)[\s\S]{0,400}revokeAllSessions\(result\.user\.id\)/);
+assert.match(index, /router\.post\("\/login", internalLoginIdentifier, tarpitEmail\("login"\), loginIpLimiter, internalResolveLoginUsername, loginAccountLimiter/);
 for (const action of ["INTERNAL_ACCOUNT_ROLE_CHANGE", "INTERNAL_ACCOUNT_DISABLE", "INTERNAL_ACCOUNT_ENABLE", "INTERNAL_ACCOUNT_EXPIRY_CHANGE"]) assert.ok(index.includes(`"${action}"`), action);
 assert.match(index, /brandName: internalBrandName\(\),\s+selfSignup: false,\s+pm2Enabled: internalPm2Enabled\(\)/);
 assert.match(index, /setAccessTokenRevocationLookup\(async \(payload\) => \{[\s\S]{0,200}internalAccountGate\.blockedReason\(payload\.sub\)/);
