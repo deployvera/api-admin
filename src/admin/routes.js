@@ -1,11 +1,11 @@
   try {
+    });
   } catch (error) {
   }
 });
 
   try {
-    });
-  } catch (error) {
+    }
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
@@ -15,21 +15,16 @@
   }
 });
 
+        },
     }
 
   try {
   } catch (error) {
-  }
-});
-
-  try {
-  } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
   try {
-    });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
@@ -37,11 +32,15 @@
 
 /**
  */
-      });
-    }
+  try {
+    });
+  } catch (error) {
+    res.status(500).json({ status: "Error", error: error.message });
+  }
+});
+
 
   try {
-
   } catch (error) {
   }
 });
@@ -92,7 +91,6 @@ router.post(
   }
 
   try {
-    }
     }
     }
 });
