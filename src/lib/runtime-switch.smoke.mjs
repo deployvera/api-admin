@@ -107,6 +107,7 @@ const input = { ownerId: "owner", deploymentId: base.id, runtime: "ENGINE", conf
   assert.deepEqual(body.spec.build, { memory_mb: 2048, cpus: 1 });
   assert.deepEqual(body.spec.edge.noindex_hosts, []);
   assert.deepEqual(calls[1].body, { vars: { A: { value: "secret-value", scope: "runtime" } } });
+  assert.deepEqual(writes, [["owner", base.id, "COOLIFY", "dv-111111112222"], ["owner", base.id, "ENGINE", "dv-111111112222"]]);
 }
 { // şeffaf IP isteyen proje: ayar kapalıyken header kipiyle kurulur ve yanıt bunu söyler
   const { deps, calls } = make({ deployment: { client_ip_mode: "TRANSPARENT" } });
@@ -116,10 +117,13 @@ const input = { ownerId: "owner", deploymentId: base.id, runtime: "ENGINE", conf
 { // iş yükü zaten varsa (409) yamalanır; PATCH gövdesi id/replicas taşımaz
   const { deps, calls, writes } = make({ conflict: true });
   await switchRuntime(input, deps);
+  assert.equal(writes.length, 2);
 }
+{ // motor hatası: bayrak çevrilmez, iş yükü kimliği silme yolu için yine kayıtlı
   const { deps, writes } = make();
   deps.client = () => createEngineClient({ env: { ENGINE_RUNTIME_ENABLED: "true", ENGINE_RUNTIME_URL: "http://engine.test", ENGINE_RUNTIME_TOKEN: "tok" }, fetchImpl: async () => ({ ok: false, status: 503, text: async () => "" }) });
   await assert.rejects(switchRuntime(input, deps), { name: "EngineRuntimeError" });
+  assert.deepEqual(writes, [["owner", base.id, "COOLIFY", "dv-111111112222"]]);
 }
 { // COOLIFY'a dönüş yalnız bayrağı çevirir; motora çağrı yok; zaten o çalışma zamanındaysa değişiklik yok
   const { deps, calls, writes } = make({ deployment: { runtime: "ENGINE", engine_workload_id: "dv-111111112222" } });

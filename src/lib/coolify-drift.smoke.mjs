@@ -20,6 +20,7 @@ function harness(row, appStatus) {
   const store = new Map(); let clock = NOW; const writes = [];
   const redisClient = { get: async (k) => store.get(k) ?? null, set: async (k, v) => { store.set(k, v); }, del: async (k) => { store.delete(k); }, expire: async () => {} };
   const sync = runInNewContext(`(${syncSource})`, {
+    mustNotRun: () => false, captureTerminalBuilds: () => Promise.resolve(0), engineShadow: () => Promise.resolve(null), CONTAINED_ERROR_RE,
     findDeployment: async () => ({ ...row }), buildFailureDiagnosis, releaseEvidence, redisClient,
     runtimeFailureConfirmed: (r, id, b, reason) => runtimeFailureConfirmed(r, id, b, reason, clock),
     coolify: { getResource: async () => ({ status: appStatus }), applicationIsRunning,
