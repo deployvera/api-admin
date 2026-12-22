@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { switchRuntime, RuntimeSwitchError } from "./runtime-switch.js";
+import { readinessBlockers, envForEngine } from "./runtime-readiness.js";
 import { createEngineClient } from "./engine-runtime.js";
 
 const base = {
@@ -15,7 +17,12 @@ assert.deepEqual(codes({ deployment: base, app: { build_pack: "nixpacks" } }), [
 assert.deepEqual(codes({ deployment: base, app: { build_pack: "dockerfile" } }), []);
 assert.deepEqual(codes({ deployment: base, app: { build_pack: "dockercompose" } }), ["COMPOSE_BUILD_PACK"]);
 assert.deepEqual(codes({ deployment: { ...base, coolify_resource_kind: "SERVICE" }, app: {} }), ["COMPOSE_BUILD_PACK"]);
+assert.deepEqual(codes({ deployment: base, app: { build_pack: "static" } }), []);
+assert.deepEqual(codes({ deployment: base, app: { build_pack: "nixpacks", is_static: true, publish_directory: "/dist" } }), []);
+assert.deepEqual(codes({ deployment: base, app: { build_pack: "dockerfile", is_static: true } }), ["STATIC_BUILD_PACK"]);
 assert.deepEqual(codes({ deployment: base, app: { build_pack: "nixpacks" }, managed: 1 }), ["MANAGED_DATABASE_ATTACHED"]);
+assert.deepEqual(codes({ deployment: base, app: { build_pack: "nixpacks" }, storages: { persistent_storages: [{ name: "data", mount_path: "/data" }], file_storages: [] } }), ["PERSISTENT_VOLUMES"]);
+assert.deepEqual(codes({ deployment: base, app: { build_pack: "nixpacks" }, storages: { persistent_storages: [], file_storages: [{}] } }), ["FILE_MOUNTS"]);
 assert.deepEqual(codes({ deployment: { ...base, client_ip_mode: "TRANSPARENT" }, app: { build_pack: "nixpacks" } }), []);
 assert.deepEqual(codes({ deployment: { ...base, source_provider: "ZIP", repo_url: null }, app: { build_pack: "nixpacks" } }), ["ZIP_SOURCE"]);
 for (const url of ["git@github.com:acme/site.git", "ssh://git@github.com/acme/site", "http://github.com/acme/site", "https://user:pw@github.com/acme/site", ""]) {
@@ -24,6 +31,7 @@ for (const url of ["git@github.com:acme/site.git", "ssh://git@github.com/acme/si
 assert.deepEqual(codes({ deployment: { ...base, status: "BUILDING" }, app: { build_pack: "nixpacks" } }), ["BUILD_IN_PROGRESS"]);
 assert.deepEqual(codes({ deployment: base, app: { build_pack: "nixpacks", is_http_basic_auth_enabled: true } }), ["PREVIEW_AUTH_ENABLED"]);
 assert.deepEqual(
+  codes({ deployment: { ...base, client_ip_mode: "TRANSPARENT", source_provider: "ZIP" }, app: { build_pack: "dockercompose" }, managed: 2, storages: [{ name: "data", mount_path: "/data" }] }).sort(),
   ["COMPOSE_BUILD_PACK", "MANAGED_DATABASE_ATTACHED", "PERSISTENT_VOLUMES", "ZIP_SOURCE"].sort(),
   "engeller tek yanıtta toplu listelenir",
 );
@@ -63,6 +71,7 @@ const make = (over = {}) => {
     findDeployment: async () => ({ ...base, ...(over.deployment ?? {}) }),
     getApplication: async () => ({ build_pack: "dockerfile", base_directory: "/api", dockerfile_location: "/Dockerfile.prod", health_check_enabled: true, health_check_path: "/up", ...(over.app ?? {}) }),
     listStorages: async () => over.storages ?? { persistent_storages: [] },
+    listScheduledTasks: async () => over.tasks ?? [],
     countManaged: async () => over.managed ?? 0,
     listEnvs: async () => [{ key: "A", value: "secret-value", is_runtime: true }],
     setRuntime: async (...args) => writes.push(args),
@@ -108,6 +117,64 @@ const input = { ownerId: "owner", deploymentId: base.id, runtime: "ENGINE", conf
   assert.deepEqual(body.spec.edge.noindex_hosts, []);
   assert.deepEqual(calls[1].body, { vars: { A: { value: "secret-value", scope: "runtime" } } });
   assert.deepEqual(writes, [["owner", base.id, "COOLIFY", "dv-111111112222"], ["owner", base.id, "ENGINE", "dv-111111112222"]]);
+  assert.deepEqual(result, { runtime: "ENGINE", workloadId: "dv-111111112222", changed: true, envSkipped: [], clientIpHeaderOnly: false, warnings: [], volumes: [] });
+}
+{ // statik site: yayın klasörü, tek sayfa kipi ve derleme komutları taşınır; başlangıç komutu motorun web sunucusudur
+  const { deps, calls } = make({ app: {
+    build_pack: "railpack", dockerfile_location: "/Dockerfile", publish_directory: "/dist", ports_exposes: "80", settings: { is_static: true, is_spa: true },
+    install_command: "npm ci", build_command: "npm run build", start_command: "npm start",
+  } });
+  await switchRuntime(input, deps);
+  const { spec, source } = calls[0].body;
+  assert.deepEqual([spec.strategy, spec.publish_directory, spec.spa, source.dockerfile], ["railpack", "/dist", true, undefined]);
+  assert.deepEqual(calls[1].body.vars, {
+    A: { value: "secret-value", scope: "runtime" }, RAILPACK_INSTALL_CMD: { value: "npm ci", scope: "build" }, RAILPACK_BUILD_CMD: { value: "npm run build", scope: "build" },
+  });
+}
+{ // dağıtım sonrası komut ve zamanlanmış görevler: bayrak çevrilmeden önce yazılır, kapalı görev kapalı kalır
+  const { deps, calls, writes } = make({
+    app: { post_deployment_command: "php artisan migrate \\\n --force" },
+    tasks: [
+      { uuid: "abcdefghijkl", name: "Gece Yedeği", command: "node backup.js", frequency: "daily", timeout: 600, enabled: true },
+      { uuid: "mnopqrstuvwx", name: "Rapor", command: "node report.js", frequency: "*/15 * * * *", enabled: false },
+    ],
+  });
+  const result = await switchRuntime(input, deps);
+  assert.deepEqual(calls[0].body.spec.post_deploy, { command: "php artisan migrate \\  --force" });
+  assert.deepEqual(calls.slice(2).map((c) => [c.method, c.path, c.body]), [
+    ["PUT", "/v1/workloads/dv-111111112222/tasks/gece-yedegi-abcdefgh", { cron: "0 0 * * *", command: "node backup.js", timeout_seconds: 600, enabled: true }],
+    ["PUT", "/v1/workloads/dv-111111112222/tasks/rapor-mnopqrst", { cron: "*/15 * * * *", command: "node report.js", timeout_seconds: 300, enabled: false }],
+  ]);
+  assert.equal(writes.at(-1)[2], "ENGINE");
+  assert.deepEqual(result.warnings.map((w) => w.code), ["POST_DEPLOY_STRICTER", "SCHEDULED_TASKS_UTC"]);
+}
+{ // görev yazılamazsa bayrak çevrilmez
+  const { deps, writes } = make({ tasks: [{ uuid: "abcdefghijkl", name: "x", command: "true", frequency: "hourly" }] });
+  const good = deps.client();
+  deps.client = () => ({ ...good, putTask: async () => { throw Object.assign(new Error("x"), { name: "EngineRuntimeError", status: 400 }); } });
+  await assert.rejects(switchRuntime(input, deps), { name: "EngineRuntimeError" });
+  assert.deepEqual(writes.map((w) => w[2]), ["COOLIFY"]);
+}
+{ // kalıcı depolama: onaysız istek iş yükünü hazırlar ama durur; yalnız volumesCopied === true bayrağı çevirir
+  const storages = { persistent_storages: [{ name: "app-1-dv-data", mount_path: "/app/data" }], file_storages: [] };
+  const volumes = [{ coolifyVolume: "app-1-dv-data", engineVolume: "engine_dv-111111112222_dv-data", mountPath: "/app/data" }];
+  for (const volumesCopied of [undefined, false, "true", 1]) {
+    const { deps, calls, writes } = make({ storages });
+    const error = await switchRuntime({ ...input, volumesCopied }, deps).catch((e) => e);
+    assert.deepEqual([error.code, error.status, error.blockers.map((b) => b.code), error.volumes], ["RUNTIME_NOT_READY", 409, ["PERSISTENT_VOLUMES"], volumes]);
+    assert.match(error.blockers[0].message, /^Önce veri kopyalanmalı/);
+    assert.deepEqual(calls[0].body.spec.volumes, [{ name: "dv-data", path: "/app/data" }]);
+    assert.equal(calls[0].body.replicas, 0);
+    assert.deepEqual(writes.map((w) => w[2]), ["COOLIFY"], "veri kopyalanmadan bayrak çevrilmez");
+  }
+  const copied = make({ storages, conflict: true });
+  const result = await switchRuntime({ ...input, volumesCopied: true }, copied.deps);
+  assert.deepEqual(result.volumes, volumes);
+  assert.equal(copied.writes.at(-1)[2], "ENGINE");
+  // Başka engel de varsa motora hiç yazılmaz.
+  const other = make({ storages, managed: 1 });
+  await assert.rejects(switchRuntime({ ...input, volumesCopied: true }, other.deps), { code: "RUNTIME_NOT_READY" });
+  assert.equal(other.calls.length + other.writes.length, 0);
 }
 { // şeffaf IP isteyen proje: ayar kapalıyken header kipiyle kurulur ve yanıt bunu söyler
   const { deps, calls } = make({ deployment: { client_ip_mode: "TRANSPARENT" } });
