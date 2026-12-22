@@ -107,6 +107,11 @@ const input = { ownerId: "owner", deploymentId: base.id, runtime: "ENGINE", conf
   assert.deepEqual(body.spec.build, { memory_mb: 2048, cpus: 1 });
   assert.deepEqual(calls[1].body, { vars: { A: { value: "secret-value", scope: "runtime" } } });
 }
+{ // şeffaf IP isteyen proje: ayar kapalıyken header kipiyle kurulur ve yanıt bunu söyler
+  const { deps, calls } = make({ deployment: { client_ip_mode: "TRANSPARENT" } });
+  assert.equal((await switchRuntime(input, deps)).clientIpHeaderOnly, true);
+  assert.equal(calls[0].body.spec.client_ip_mode, "header");
+}
 { // iş yükü zaten varsa (409) yamalanır; PATCH gövdesi id/replicas taşımaz
   const { deps, calls, writes } = make({ conflict: true });
   await switchRuntime(input, deps);
