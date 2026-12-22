@@ -146,7 +146,9 @@ const deleted = verifyChainSlice([slice[0], slice[2], slice[3]]);
 assert.deepEqual([deleted.ok, deleted.reason, deleted.brokenAt], [false, "PREV_LINK_MISMATCH", 1]);
 assert.equal(verifyChainSlice([slice[1], slice[0]]).ok, false, "yer değiştirme");
 
+assert.deepEqual(logArchiveConfig({}), { enabled: true, purgeEnabled: false, retentionDays: 365 });
 assert.equal(logArchiveConfig({ LOG_ARCHIVE_ENABLED: "false" }).enabled, false);
+assert.equal(logArchiveConfig({ LOG_ARCHIVE_PURGE_ENABLED: "true" }).purgeEnabled, true);
 assert.equal(logArchiveConfig({ LOG_ARCHIVE_RETENTION_DAYS: "30" }).retentionDays, 365, "1 yılın altına inilmez");
 assert.equal(logArchiveConfig({ LOG_ARCHIVE_RETENTION_DAYS: "730" }).retentionDays, 730);
 console.log("✓ pure helpers: hashing, redaction, truncation and chain verification");
