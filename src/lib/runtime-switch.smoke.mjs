@@ -63,6 +63,7 @@ const make = (over = {}) => {
   const fetchImpl = async (url, init) => {
     calls.push({ method: init.method, path: new URL(url).pathname, body: init.body ? JSON.parse(init.body) : undefined });
     if (over.conflict && init.method === "POST" && new URL(url).pathname === "/v1/workloads") return { ok: false, status: 409, text: async () => "" };
+    if (init.method === "GET") return { ok: true, status: 200, text: async () => JSON.stringify({ spec: { databases: [{ id: "dv-aaaaaaaaaaaa", env: "DATABASE_URL" }] } }) };
     return { ok: true, status: 201, text: async () => "{}" };
   };
   const coolifyWrites = [];
@@ -170,6 +171,8 @@ const input = { ownerId: "owner", deploymentId: base.id, runtime: "ENGINE", conf
   const copied = make({ storages, conflict: true });
   const result = await switchRuntime({ ...input, volumesCopied: true }, copied.deps);
   assert.deepEqual(result.volumes, volumes);
+  assert.equal(copied.calls[2].method, "PATCH");
+  assert.deepEqual(copied.calls[2].body.spec.volumes, [{ name: "dv-data", path: "/app/data" }]);
   assert.equal(copied.writes.at(-1)[2], "ENGINE");
   // Başka engel de varsa motora hiç yazılmaz.
   const other = make({ storages, managed: 1 });
@@ -184,6 +187,10 @@ const input = { ownerId: "owner", deploymentId: base.id, runtime: "ENGINE", conf
 { // iş yükü zaten varsa (409) yamalanır; PATCH gövdesi id/replicas taşımaz
   const { deps, calls, writes } = make({ conflict: true });
   await switchRuntime(input, deps);
+  assert.deepEqual(calls.map((c) => `${c.method} ${c.path}`), ["POST /v1/workloads", "GET /v1/workloads/dv-111111112222", "PATCH /v1/workloads/dv-111111112222", "PUT /v1/workloads/dv-111111112222/env"]);
+  assert.equal(calls[2].body.id, undefined);
+  assert.equal(calls[2].body.replicas, undefined);
+  assert.deepEqual(calls[2].body.spec.databases, [{ id: "dv-aaaaaaaaaaaa", env: "DATABASE_URL" }], "veritabanı bağı korunur");
   assert.equal(writes.length, 2);
 }
 { // motor hatası: bayrak çevrilmez, iş yükü kimliği silme yolu için yine kayıtlı

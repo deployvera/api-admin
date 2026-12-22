@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { engineCron, engineExtras, envForEngine, makeReadinessReport, readReadinessInput, readinessBlockers, readinessWarnings, tasksForEngine, volumesForEngine } from "./runtime-readiness.js";
 
 const base = {
   id: "11111111-2222-3333-4444-555555555555", name: "Site", status: "LIVE", runtime: "COOLIFY", repo_url: "https://github.com/acme/site",
@@ -78,6 +79,24 @@ assert.deepEqual(blocked({ storages: [{ name: "a", mount_path: "/data" }, { name
   const [found, ...rest] = blockers({ envs });
   assert.deepEqual([found.code, rest.length], ["INTERNAL_NETWORK_ADDRESS", 0]);
   assert.match(found.message, /: DATABASE_URL, API, REDIS_HOST$/);
+  // Aynı sahibin veritabanıysa adı ve taşınabilirliği söylenir; adres, parola ve değer yazılmaz.
+  const uuid = "abcdefghijklmnopqrstuvwx";
+  for (const [engine, image, version, movable] of [
+    ["POSTGRESQL", "postgres:16-alpine", "16", true], ["POSTGRESQL", "docker.io/library/postgres:18.1", "18", true], ["POSTGRESQL", "postgres:15-alpine", "15", false],
+    ["POSTGRESQL", "postgis/postgis:16-3.4", null, null], ["POSTGRESQL", "postgres:latest", null, null], ["POSTGRESQL", undefined, null, null],
+    ["REDIS", "redis:7.2", "7", true], ["REDIS", "redis:6", "6", false], ["REDIS", "valkey/valkey:9-alpine", "9", true], ["MYSQL", "mysql:8", null, false], ["MONGODB", "mongo:8", null, false],
+  ]) {
+    const [note] = blockers({ envs: envs.slice(0, 1), databases: [{ coolify_uuid: uuid, name: "Mağaza", engine, image }] });
+    assert.deepEqual([note.code, note.databases], ["INTERNAL_NETWORK_ADDRESS", [{ env: "DATABASE_URL", name: "Mağaza", engine, version, movable }]], image);
+    assert.match(note.message, movable === null ? /anlaşılamadı/ : movable ? /motora taşınabilir/ : /motora taşınamaz/);
+    assert.ok(!JSON.stringify(note).includes(uuid) && !JSON.stringify(note).includes("parola@"));
+  }
+  // Veritabanı yalnız değişken içeriyi gösterdiğinde ve yalnız o kimliklerle aranır.
+  const asked = [];
+  const deps = { countManaged: async () => 0, getApplication: async () => ({}), listStorages: async () => ({}), listScheduledTasks: async () => [], listOwnDatabases: async (...args) => { asked.push(args); return []; } };
+  await readReadinessInput("owner", base, { ...deps, listEnvs: async () => envs });
+  await readReadinessInput("owner", base, { ...deps, listEnvs: async () => envs.slice(3) });
+  assert.deepEqual(asked, [["owner", base, [uuid]]]);
 }
 
 // Uyarılar.

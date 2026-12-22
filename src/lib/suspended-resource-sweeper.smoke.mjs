@@ -35,6 +35,17 @@ assert.equal(result.running, 4);
 assert.equal(result.stopped, 3);
 assert.deepEqual(result.failed.map((f) => f.id), ["m2"]);
 
+// Motordaki veritabanı Coolify listesinde yoktur; ayrı listeden durdurulur ve biri hata verince diğerleri sürer.
+{
+  const engineRow = (id) => ({ account_id: "a", owner_id: "a", resource_kind: "DATABASE", resource_id: id, engine_workload_id: `dv-${id}` });
+  const marks = [];
+  const r = await sweepSuspendedAccountResources({ userId: "a" }, {
+    list: async () => [], listEngineDatabases: async () => ["bad", "run", "off"].map(engineRow), markStopped: async (row) => marks.push(row.resource_id), logger: quiet,
+    stopEngineDatabase: async (row) => { if (row.resource_id === "bad") throw new Error("ENGINE_TIMEOUT"); return row.resource_id === "run"; },
+  });
+  assert.deepEqual([r.checked, r.stopped, r.failed.map((f) => f.id), marks], [3, 1, ["bad"], ["run"]]);
+}
+
 // Coolify'a ulaşılamazsa sayılır, tur devam eder.
 const r2 = await sweepSuspendedAccountResources({}, {
   list: async () => rows.slice(0, 2), getResource: async () => { throw new Error("timeout"); },

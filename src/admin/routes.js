@@ -1,11 +1,15 @@
+  }
+});
+
+  try {
   } catch (error) {
   }
 });
 
   try {
+    res.json({
     });
   } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
   }
 });
 
@@ -14,78 +18,73 @@
   }
 });
 
+});
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+router.post(
+  async (req, res) => {
+    try {
+      });
+    } catch (error) {
     }
+  },
+);
 
-  try {
-  } catch (error) {
-  }
-});
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
 
-  try {
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
 
-  try {
-    });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
+router.post(
+  async (req, res) => {
+    try {
+  },
+);
+
+  async (req, res) => {
+    try {
+  },
+);
 
 /**
  */
+router.post(
+  async (req, res) => {
+    try {
       });
+    } catch (error) {
     }
+  },
+);
+
+});
+
+  async (req, res) => {
+    try {
+    } catch (error) {
+    }
+  },
+);
 
   try {
-
   } catch (error) {
   }
 });
 
-router.post(
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
   },
-);
-
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
-    res.set("Cache-Control", "no-store");
-
-router.post(
-  async (req, res) => {
-    try {
-      });
-    } catch (error) {
-    }
-  },
-);
-
-
-  async (req, res) => {
-    try {
-    } catch (error) {
-    }
-  },
-);
-
 });
 
   }
