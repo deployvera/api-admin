@@ -105,6 +105,7 @@ const input = { ownerId: "owner", deploymentId: base.id, runtime: "ENGINE", conf
   assert.deepEqual(body.source, { kind: "git", url: base.repo_url, ref: "main", base_directory: "api", dockerfile: "Dockerfile.prod" });
   assert.deepEqual(body.spec.health, { path: "/up" });
   assert.deepEqual(body.spec.build, { memory_mb: 2048, cpus: 1 });
+  assert.deepEqual(body.spec.edge.noindex_hosts, []);
   assert.deepEqual(calls[1].body, { vars: { A: { value: "secret-value", scope: "runtime" } } });
 }
 { // şeffaf IP isteyen proje: ayar kapalıyken header kipiyle kurulur ve yanıt bunu söyler
