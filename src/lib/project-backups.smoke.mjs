@@ -56,6 +56,7 @@ function world({ commitDeploy = true, buildSettingsThrows = false, deployFails =
       },
     },
   };
+  return { api: makeProjectBackups(deps), state, calls, deps };
 }
 
 const rejects = (promise, code) => assert.rejects(promise, (error) => { assert.equal(error.code, code); return true; });
@@ -77,6 +78,15 @@ assert.equal(lastFinishedCommit(null), null);
   await rejects(disabled.list(OWNER, DEP), "FEATURE_DISABLED");
   await rejects(api.list(OTHER, DEP), "DEPLOYMENT_NOT_FOUND");
   await rejects(api.list(OWNER, "../etc"), "DEPLOYMENT_NOT_FOUND");
+}
+
+{ // Motor satırı: değerler okunamaz, volume Coolify'ınki değil; boş yedek ya da yanlış yere geri yükleme olmaz.
+  const { api, state, calls, deps } = world();
+  state.envs = [{ uuid: "A", key: "A", value: null, value_hidden: true }];
+  await rejects(api.createSnapshot(OWNER, DEP), "BACKUP_UNSUPPORTED");
+  const engineApi = makeProjectBackups({ ...deps, findDeployment: async (...args) => ({ ...(await deps.findDeployment(...args)), runtime: "ENGINE" }) });
+  await rejects(engineApi.requestVolumeRestore(OWNER, DEP, { volume: "abc123def456-dv-data", stamp: "20261215T020000Z", confirmation: "deneme-proje" }), "BACKUP_UNSUPPORTED");
+  assert.deepEqual([state.snapshots.length, state.requests.length, calls.filter((c) => c[0] === "insert").length], [0, 0, 0]);
 }
 
 { // Anlık görüntü şifreli saklanır; yanıt değer içermez.
