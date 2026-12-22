@@ -1,11 +1,10 @@
+  } catch (error) {
+  }
+});
+
   try {
     });
   } catch (error) {
-  }
-});
-
-  try {
-    }
     res.status(500).json({ status: "Error", error: error.message });
   }
 });
@@ -15,8 +14,12 @@
   }
 });
 
-        },
     }
+
+  try {
+  } catch (error) {
+  }
+});
 
   try {
   } catch (error) {
@@ -25,6 +28,7 @@
 });
 
   try {
+    });
   } catch (error) {
     res.status(500).json({ status: "Error", error: error.message });
   }
@@ -32,15 +36,11 @@
 
 /**
  */
-  try {
-    });
-  } catch (error) {
-    res.status(500).json({ status: "Error", error: error.message });
-  }
-});
-
+      });
+    }
 
   try {
+
   } catch (error) {
   }
 });
@@ -93,8 +93,10 @@ router.post(
   try {
     }
     }
+    }
 });
 
+  try {
 });
 });
 
@@ -135,36 +137,81 @@ router.post(
 });
 
   try {
-});
-
-  try {
-});
-
-  try {
-});
-
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-
-  try {
-    }
-
-
-  } catch (error) {
-  }
+    });
 });
 
   try {
     });
+});
+
+  try {
+});
+
+});
+
+  try {
+});
+
+  try {
+});
+
+  try {
+});
+
+  try {
+    });
+
+  } catch (error) {
+  }
+});
+
+
+  try {
+
+
+  }
+});
+
+
+  try {
+});
+
+});
+  }
+  try {
+  } catch (error) {
+  }
+});
+
+});
+
+  try {
+});
+
+  try {
+});
+
+  try {
+});
+
+  try {
+});
+
+  try {
+});
+
+  try {
+  }
+});
+
+  try {
+  } catch (error) {
+  }
+});
+
+/**
+ */
+  try {
   } catch (error) {
   }
 });
@@ -173,57 +220,12 @@ router.post(
 });
 
   try {
-  } catch (error) {
-  }
-});
-
-});
-
-  try {
-});
-
-  try {
-});
-
-  try {
-});
-
-});
-
-  try {
 });
 
   try {
   } catch (error) {
   }
 });
-
-  }
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
-  try {
-
-  } catch (error) {
-  }
-});
-
-  try {
-  }
-});
-
-  try {
-});
-
-  try {
-  } catch (error) {
-  }
-});
-
 
 /**
  */
