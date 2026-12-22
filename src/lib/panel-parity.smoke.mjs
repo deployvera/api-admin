@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const {
+  isInternalBlockedApiPath, creationPlanFeatures, isValidPort, autoDeployToggleBlock, legacyAutoDeployRestorable, paidFeaturesInUse,
   signupProfileProblem, profileRequiredFieldCleared, suspendedAppealProblem, ParityError,
 } = await import("./panel-parity.js");
 const { validateCreateInput, PAT_SCOPES, checkPatAccess } = await import("./personal-access-tokens.js");
@@ -34,7 +35,19 @@ assert.throws(() => creationPlanFeatures({ planId: "container-free", previewAuth
 assert.deepEqual(creationPlanFeatures({ planId: "starter", giteaSource: false }), { autoDeploy: true });
 assert.deepEqual(creationPlanFeatures({ planId: "starter", giteaSource: true, requestedAutoDeploy: true }), { autoDeploy: true });
 assert.deepEqual(creationPlanFeatures({ planId: "starter", previewAuthEnabled: true }), { autoDeploy: true });
+// Açılış onarımı kullanıcının, karantinanın ya da ücretsiz paketin kapattığı otomatik dağıtımı açmaz.
+const legacy = { plan_id: "container-basic", source_installation_id: null, quarantined_at: null };
+assert.equal(legacyAutoDeployRestorable(legacy), true);
+assert.equal(legacyAutoDeployRestorable({ ...legacy, plan_id: "container-free" }), false);
+assert.equal(legacyAutoDeployRestorable({ ...legacy, source_installation_id: "42" }), false);
+assert.equal(legacyAutoDeployRestorable({ ...legacy, quarantined_at: new Date() }), false);
+assert.equal(legacyAutoDeployRestorable(undefined), false);
+// Ücretsiz pakete taşımadan önce kapatılması gereken özellikler.
+assert.deepEqual(paidFeaturesInUse({ deployment: { custom_domain: null, client_ip_mode: "TRANSPARENT" } }), []);
+assert.equal(paidFeaturesInUse({ deployment: { custom_domain: "a.com" }, previewAuth: true, publicPort: true }).length, 3);
 const deployments = await src("./deployments.js");
+const moveFn = deployments.slice(deployments.indexOf("export async function moveDeployment("));
+assert.ok(moveFn.indexOf("await assertNoPaidFeaturesForFreeMove") < moveFn.indexOf("await acquireServiceMutationLocks"), "taşıma kontrolü hiçbir değişiklikten önce çalışır");
 assert.match(deployments, /NOW\(\), \$\{planFeatures\.autoDeploy\}\n\s*\)/, "INSERT must use the plan-checked auto_deploy");
 assert.match(deployments, /if \(planFeatures\.autoDeploy\) \{\n\s*if \(!giteaOAuth\.autoDeployConfigured\(\)\)/,
   "Gitea push webhook is installed only when the plan allows auto-deploy");
