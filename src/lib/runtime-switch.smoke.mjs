@@ -16,6 +16,7 @@ assert.deepEqual(codes({ deployment: base, app: { build_pack: "dockerfile" } }),
 assert.deepEqual(codes({ deployment: base, app: { build_pack: "dockercompose" } }), ["COMPOSE_BUILD_PACK"]);
 assert.deepEqual(codes({ deployment: { ...base, coolify_resource_kind: "SERVICE" }, app: {} }), ["COMPOSE_BUILD_PACK"]);
 assert.deepEqual(codes({ deployment: base, app: { build_pack: "nixpacks" }, managed: 1 }), ["MANAGED_DATABASE_ATTACHED"]);
+assert.deepEqual(codes({ deployment: { ...base, client_ip_mode: "TRANSPARENT" }, app: { build_pack: "nixpacks" } }), []);
 assert.deepEqual(codes({ deployment: { ...base, source_provider: "ZIP", repo_url: null }, app: { build_pack: "nixpacks" } }), ["ZIP_SOURCE"]);
 for (const url of ["git@github.com:acme/site.git", "ssh://git@github.com/acme/site", "http://github.com/acme/site", "https://user:pw@github.com/acme/site", ""]) {
   assert.deepEqual(codes({ deployment: { ...base, repo_url: url }, app: { build_pack: "nixpacks" } }), ["NON_HTTPS_SOURCE"], url);
@@ -23,6 +24,7 @@ for (const url of ["git@github.com:acme/site.git", "ssh://git@github.com/acme/si
 assert.deepEqual(codes({ deployment: { ...base, status: "BUILDING" }, app: { build_pack: "nixpacks" } }), ["BUILD_IN_PROGRESS"]);
 assert.deepEqual(codes({ deployment: base, app: { build_pack: "nixpacks", is_http_basic_auth_enabled: true } }), ["PREVIEW_AUTH_ENABLED"]);
 assert.deepEqual(
+  ["COMPOSE_BUILD_PACK", "MANAGED_DATABASE_ATTACHED", "PERSISTENT_VOLUMES", "ZIP_SOURCE"].sort(),
   "engeller tek yanıtta toplu listelenir",
 );
 
