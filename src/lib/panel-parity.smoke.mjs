@@ -1,5 +1,6 @@
 // Panel-API eşdeğerliği: panelin gizlediği/reddettiği işlemler doğrudan API çağrısında da reddedilir.
 // Veritabanısız. Rapor: docs/PANEL_API_PARITY_2026-11-25.md
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
@@ -20,6 +21,7 @@ for (const path of ["/invoices", "/invoices/abc/pay", "/payments/paddle/checkout
 for (const path of ["/me", "/services/internal-project", "/admin/users", "/invoicesx", "/admin/planner", "/deployments/1"]) {
   assert.equal(isInternalBlockedApiPath(path), false, path);
 }
+const index = appSource;
 assert.match(index, /router\.use\(\(req, res, next\) => \(internalMode\(\) && isInternalBlockedApiPath\(req\.path, req\.method\)/);
 assert.ok(index.indexOf("isInternalBlockedApiPath(req.path)") < index.indexOf('router.get("/invoices"'),
   "Internal guard must be registered before invoice routes");

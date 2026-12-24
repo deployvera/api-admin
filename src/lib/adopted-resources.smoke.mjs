@@ -1,4 +1,5 @@
 // Internal "mevcut kaynağı bağla": süzme, çift bağlama reddi, silme koruması, kota dışı sayım. Veritabanısız/Coolify'sız.
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
@@ -131,6 +132,7 @@ assert.match(fs.readFileSync(new URL("./adopted-resources.js", import.meta.url),
 
 // silme koruması
 const deployments = fs.readFileSync(new URL("./deployments.js", import.meta.url), "utf8");
+const index = appSource;
 const removeBody = deployments.slice(deployments.indexOf("export async function removeDeployment"), deployments.indexOf("export async function getRuntimeDiagnosis"));
 assert.ok(removeBody.indexOf("ADOPTED_RESOURCE_PROTECTED") > 0 && removeBody.indexOf("ADOPTED_RESOURCE_PROTECTED") < removeBody.indexOf("coolify.deleteResource"), "koruma Coolify silmeden önce");
 assert.match(removeBody, /if \(deployment\.adopted\)[\s\S]*?return;/, "bağlı satır erken döner");

@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { switchRuntime, RuntimeSwitchError } from "./runtime-switch.js";
@@ -211,6 +212,7 @@ const input = { ownerId: "owner", deploymentId: base.id, runtime: "ENGINE", conf
 }
 
 // Kaynak denetimi: uç yalnız yönetici yeniden kimlik doğrulamasıyla, denetim kaydıyla; migration geri alma satırı ve kısıtlar.
+const index = appSource;
 const route = index.slice(index.indexOf('"/admin/deployments/:id/runtime"') - 40, index.indexOf('"/admin/deployments/:id/runtime"') + 1400);
 assert.match(route, /router\.post\(\s*"\/admin\/deployments\/:id\/runtime",\s*admin\.requireAdminActionReauth,\s*reqBody\(\["runtime", "confirm"\]\)/);
 assert.match(route, /admin\.logAdmin\(req, "DEPLOYMENT_RUNTIME_SWITCH"/);

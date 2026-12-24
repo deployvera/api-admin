@@ -1,9 +1,11 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { generateDeployKey } from "./gitlab-crypto.js";
 import { runInNewContext } from "node:vm";
 
 const source = await readFile(new URL("./gitea-oauth.js", import.meta.url), "utf8");
+const routes = appSource;
 const deployments = await readFile(new URL("./deployments.js", import.meta.url), "utf8");
 const migration = await readFile(new URL("../../db/095_gitea_oauth_connections.sql", import.meta.url), "utf8");
 const refreshMigration = await readFile(new URL("../../db/104_gitea_oauth_refresh_tokens.sql", import.meta.url), "utf8");

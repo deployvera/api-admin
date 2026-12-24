@@ -1,4 +1,5 @@
 // Proje yedekleri: bayrak, sahiplik, şifreli anlık görüntü, geri yükleme sırası ve volume isteği doğrulaması.
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { makeProjectBackups, projectBackupsEnabled, lastFinishedCommit, SNAPSHOT_KEEP } from "./project-backups.js";
 
@@ -198,6 +199,7 @@ console.log("✓ project-backups smoke");
 { // Rota kapsamı: geri yükleme yolları yeniden kimlik doğrulama ister; listeleme ve anlık görüntü istemez.
   const { readFileSync } = await import("node:fs");
   const { runInNewContext } = await import("node:vm");
+  const source = appSource;
   const pattern = runInNewContext(`${source.match(/const ACCOUNT_REAUTH_PATH = .*;/)[0]}\nACCOUNT_REAUTH_PATH`);
   assert.ok(pattern.test(`/deployments/${DEP}/backups/config/${OWNER}/restore`));
   assert.ok(pattern.test(`/deployments/${DEP}/backups/volumes/restore`));

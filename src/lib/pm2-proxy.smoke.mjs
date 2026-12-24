@@ -1,4 +1,5 @@
 // Örnek Workspace pm2 vekili: yapılandırma yoksa 503 PM2_BRIDGE_UNAVAILABLE, doğrulama, zaman aşımı, sır sızdırmama. Veritabanısız.
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
@@ -56,6 +57,7 @@ assert.ok(!JSON.stringify(captured).includes("secret-token") && !JSON.stringify(
 ok("bridge errors map to stable codes without leaking address or token");
 
 // uç bağlantıları
+const index = appSource;
 for (const route of [
   'router.get("/admin/pm2/hosts", internalModeOnly, admin.requireAdminUnlocked',
   'router.get("/admin/pm2/processes", internalModeOnly, admin.requireAdminUnlocked',

@@ -1,8 +1,10 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import { applicationIsRunning } from "./coolify.js";
 
+const source = appSource;
 const deployments = await readFile(new URL("./deployments.js", import.meta.url), "utf8");
 
 assert.match(source, /router\.post\(\s*"\/admin\/users\/:id\/deployments",\s*admin\.requireAdminActionReauth/);

@@ -1,4 +1,5 @@
 // Erişim haritası: IP sınıflaması, istek adı -> proje eşlemesi, özet birleştirme, servis, SQL/migration yapısı. Veritabanısız.
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
@@ -152,6 +153,7 @@ assert.match(sqlText, /Geri almak:/);
 ok("migration 214 shape: server-only definer functions, no direct table grants");
 
 // ---- yönetici uçları index.js'te: Internal'ya özel + yönetici kapısı
+const index_js = appSource;
 for (const route of ['"/admin/access/summary"', '"/admin/access/project/:deploymentId"', '"/admin/access/connections"']) {
   assert.match(index_js, new RegExp(`router\\.get\\(${route.replace(/[/:]/g, "\\$&")}, internalModeOnly, admin\\.requireAdminUnlocked`));
 }

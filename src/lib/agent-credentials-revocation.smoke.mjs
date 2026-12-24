@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { revokeAllAgentCredentials } from "./agent-credentials-revocation.js";
@@ -23,6 +24,7 @@ const read = (f) => fs.readFileSync(new URL(f, import.meta.url), "utf8");
 const reset = read("./password-reset.js");
 const body = /async function revokePasswordSessions[\s\S]*?\n}\n/.exec(reset)[0];
 assert.match(body, /revokeAllAgentCredentials\(userId\)/, "parola sıfırlama/değiştirme/geçici şifre");
+const index = appSource;
 const block = (start, len = 1400) => index.slice(index.indexOf(start), index.indexOf(start) + len);
 assert.doesNotMatch(block('router.post("/logout"'), /revokeAllAgentCredentials\(userId\)/, "çıkış ajan bağlantılarını korur");
 assert.match(block('router.post("/mfa/disable"', 700), /mfa\.disable[\s\S]*revokeAllAgentCredentials\(req\.user\.id\)/, "MFA kapatma");

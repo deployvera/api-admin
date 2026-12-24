@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { assertActorRepositoryAccess } from "./source-actor-access.js";
@@ -31,4 +32,5 @@ const update = src.slice(src.indexOf("const repoChanged = repoUrl !== deployment
 for (const p of ["GITHUB", "GITLAB", "GITEA"]) assert.match(update, new RegExp(`assertActingUserRepositoryAccess\\("${p}", userId,`), `update ${p}`);
 assert.doesNotMatch(update, /repoChanged \? \(authenticatedResourceActor\(\) \?\? userId\) : userId/, "yalnız actor denetimi kalmamalı");
 assert.match(src, /if \(!publicOnly && source === "public" && internalGiteaCloneUrl\(repoUrl\)/, "yönetici public-only yolu Gitea'ya dönüşmez");
+assert.match(appSource, /source: "public",\s*\}, \{ publicOnly: true \}\)/);
 console.log("PASS: collaborator için actor + sahip depo erişimi (create/update); yönetici public-only müşteri Gitea jetonunu kullanmaz");

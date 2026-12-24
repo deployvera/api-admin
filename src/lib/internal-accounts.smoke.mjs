@@ -1,4 +1,5 @@
 // Örnek Workspace geçici hesaplar: doğrulama, süre, erişim kapısı, süre dolum işi ve uç bağlantıları. Veritabanısız.
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
@@ -158,6 +159,7 @@ ok("account service validation and error codes");
 }
 ok("access gate: expiry, disabled, cache, invalidation");
 
+const index0 = appSource;
 // süre dolum işi
 {
   const log = [];
@@ -214,6 +216,7 @@ ok("expiry job stops deployments, audits, never deletes");
 ok("expiry job: inner rejections and audit failure keep the account retryable; all services scanned");
 
 // Uç bağlantıları (kaynak denetimi)
+const index = appSource;
 const migration = await readFile(new URL("../../db/209_internal_accounts.sql", import.meta.url), "utf8");
 const migration212 = await readFile(new URL("../../db/212_internal_accounts_role_permanent.sql", import.meta.url), "utf8");
 for (const route of [

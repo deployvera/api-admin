@@ -1,4 +1,5 @@
 // Internal: pm2/winsvc sahipliği. Sahip olmayan 404, toplu atama, yönetici listesinde sahip, ulaşılamayan makine "unknown", etkinlik kaydı. Veritabanısız.
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { makeBridgeItemOwners } from "./bridge-item-owners.js";
@@ -180,6 +181,7 @@ function harness({ unreachable = [] } = {}) {
   const req = { method: "POST", originalUrl: "/api/my/host-services/action", params: {}, activityTarget: { type: "host_service", id: "workspace/pm2/api/restart" } };
   assert.equal(activityAction(requestPath(req)), "HOST_SERVICE_ACTION");
   assert.deepEqual(activityTarget(req), { type: "host_service", id: "workspace/pm2/api/restart" });
+  const index = appSource;
   assert.match(index, /router\.post\("\/my\/host-services\/action", internalModeOnly, requireAuth, hostServiceActionLimiter/);
   assert.match(index, /router\.get\("\/my\/host-services", internalModeOnly, requireAuth/);
   assert.match(index, /router\.get\("\/my\/host-services\/logs", internalModeOnly, requireAuth/);

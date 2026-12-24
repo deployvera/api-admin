@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { holdPushIfStopped } from "./user-stop.js";
@@ -14,6 +15,7 @@ assert.deepEqual(calls[1].values, ["app-uuid", ""]);
 
 
 const deployments = readFileSync(new URL("./deployments.js", import.meta.url), "utf8");
+const index = appSource;
 
 // Her müşteri push yolu tutma kontrolünden geçer; doğrudan PUSH tetiklemesi yalnız yardımcıda (ve altyapı hedeflerinde).
 const directPush = (deployments + "\n" + index).split("\n").filter((line) => /triggerDeploy|triggerCoolifyDeploy/.test(line) && /source: "PUSH"/.test(line));

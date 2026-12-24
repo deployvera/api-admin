@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { engineCron, engineExtras, envForEngine, makeReadinessReport, readReadinessInput, readinessBlockers, readinessWarnings, tasksForEngine, volumesForEngine } from "./runtime-readiness.js";
@@ -178,6 +179,7 @@ assert.deepEqual(envForEngine([{ key: "SHELL", value: "/bin/sh", is_buildtime: t
 }
 
 // Uç: komşu yönetici okuma uçlarıyla aynı koruma, denetim kaydı, önbelleksiz yanıt.
+const index = appSource;
 const route = index.slice(index.indexOf('router.get("/admin/runtime-readiness"')).slice(0, 700);
 assert.match(route, /^router\.get\("\/admin\/runtime-readiness", admin\.requireAdminRead,/);
 assert.match(route, /admin\.logAdmin\(req, "RUNTIME_READINESS_VIEW"/);

@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { customerView } from "./tickets.js";
@@ -6,6 +7,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 const migration = await read("../../db/258_ticket_customer_seen.sql");
 const code = migration.split("\n").filter((line) => !line.trimStart().startsWith("--")).join("\n");
 const tickets = await read("./tickets.js");
+const index = appSource;
 
 // Müşteri yükü: sütun hiçbir zaman dönmez.
 const row = { id: "t1", subject: "x", customer_last_seen_at: new Date() };

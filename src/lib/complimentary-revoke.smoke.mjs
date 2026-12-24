@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const sql = (await readFile(new URL("../../db/255_complimentary_notice_and_conversion.sql", import.meta.url), "utf8"))
@@ -29,6 +30,7 @@ assert.doesNotMatch(body("complimentary_service_reminders_due"), /GRACE/, "24 sa
 const claim = body("complimentary_revoke_claim_notice");
 assert.match(claim, /complimentary_revoke_notified_at IS NULL/, "e-posta tek seferlik");
 
+const index = appSource;
 assert.match(index, /"\/admin\/services\/:id\/revoke-complimentary", admin\.requireAdminActionReauth/, "yeniden doğrulama zorunlu");
 assert.match(index, /SERVICE_COMPLIMENTARY_REVOKE/, "denetim kaydı");
 const route = index.slice(index.indexOf('"/admin/services/:id/revoke-complimentary"'));

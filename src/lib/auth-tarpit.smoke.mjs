@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import { createTarpit, ipKey, identifierKey } from "./auth-tarpit.js";
@@ -150,6 +151,7 @@ assert.equal(identifierKey(" ALI@example.com "), identifierKey("ali@example.com"
 
 // Kablolama: kimlik uçlarının hepsi kapıdan geçiyor (kapı hız sınırlarının önünde).
 import { readFileSync } from "node:fs";
+const src = appSource;
 for (const route of ["/login", "/verify-otp", "/login/mfa", "/reset-password", "/login/change-password", "/register", "/forgot-password", "/admin/unlock"]) {
   const line = src.split("\n").find((l) => l.startsWith(`router.post("${route}",`));
   assert.ok(line && /tarpit/.test(line), `${route} tarpit kapısından geçmeli`);

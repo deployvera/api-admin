@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { parseCityQuery, maskPersonEmail } from "./city-drilldown.js";
@@ -11,6 +12,7 @@ assert.equal(maskPersonEmail("john@gmail.com"), "j***@gmail.com");
 assert.equal(maskPersonEmail("nonsense"), "***");
 
 // Rota: yalnız kilidi açık yönetici; çağrı denetlenir; denetim e-posta/şehir/IP içermez.
+const index = appSource;
 const block = index.match(/router\.get\("\/admin\/analytics\/audience\/city"[\s\S]*?\n\}\);/)?.[0] ?? "";
 assert.match(block, /admin\.requireAdminRead/);
 assert.match(block, /admin\.logAdmin\(req, "ANALYTICS_CITY_VIEW"[\s\S]*count: report\.people\.length/);

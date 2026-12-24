@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
@@ -57,6 +58,7 @@ assert.deepEqual(buildFqdnList(["http://a", "http://A"], "http://a"), ["http://a
 
 // index.js: tüm kullanıcı alan adı/erişim yolları kilitli, yönetici uçları kapılı
 {
+  const src = appSource;
   const guarded = [
     ['patch', '/deployments/:id/exposure'], ['put', '/deployments/:id/public-port'], ['delete', '/deployments/:id/public-port'],
     ['post', '/deployments/:id/domain/verification'], ['patch', '/deployments/:id/domain'], ['delete', '/deployments/:id/domain'],

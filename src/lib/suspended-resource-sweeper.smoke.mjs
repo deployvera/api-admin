@@ -1,4 +1,5 @@
 // Askıdaki hesabın kaynakları: kayıtlı duruma değil Coolify'daki gerçek duruma göre durdurulur.
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { sweepSuspendedAccountResources, isRunningStatus } from "./suspended-resource-sweeper.js";
@@ -66,6 +67,7 @@ await suspendServicesForUser("u1", "ACTIVE", { listServices: async () => [], swe
 assert.equal(swept, null);
 
 // Bağlantılar: admin askıya alma rotası, otomatik karantina ve periyodik tur.
+const index = appSource;
 assert.match(index, /sweepAccount: \(userId\) => sweepSuspendedAccountResources\(\{ userId \}\)/);
 assert.match(index, /scheduleSuspendedResourceSweep\(\);/);
 const containment = fs.readFileSync(new URL("./deployment-risk-containment.js", import.meta.url), "utf8");

@@ -1,3 +1,4 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
@@ -26,6 +27,7 @@ assert.match(migration, /REVOKE ALL ON FUNCTION user_ip_history_prune/);
 assert.match(migration, /SERVER_ONLY/);
 
 // Route: her görüntüleme denetime yazılmalı ve ham IP denetim kaydına girmemeli.
+const index = appSource;
 assert.match(index, /"USER_IP_HISTORY_VIEW"/);
 assert.match(index, /"IP_ACCOUNTS_LOOKUP"[\s\S]{0,200}createHash\("sha256"\)/);
 

@@ -1,6 +1,8 @@
+import { appSource } from "./app-source.test-helper.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
+const index = appSource;
 const start = index.indexOf('router.post("/admin/managed-databases/:id/session"');
 assert.ok(start > 0, "yönetici veritabanı oturum ucu var");
 const route = index.slice(start, index.indexOf('router.get("/admin/platform-database/logs"', start));
